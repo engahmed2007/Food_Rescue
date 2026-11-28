@@ -1,0 +1,175 @@
+{
+  "rows_after_feature_building": 27840,
+  "split": {
+    "train": "< 2026-06-24",
+    "validation": "2026-06-24 → 2026-08-22",
+    "test_normal_90d": "2026-08-23 → 2026-11-20",
+    "test_events": "2026-02-18 → 2026-03-22 (رمضان + عيد الفطر 2026)"
+  },
+  "best_hyperparameters": {
+    "loss": "poisson",
+    "learning_rate": 0.05,
+    "max_depth": 6,
+    "max_iter": 300,
+    "l2_regularization": 1.0
+  },
+  "test_normal": {
+    "التخمين البسيط: نفس اليوم الأسبوع اللي فات": {
+      "type": "baseline",
+      "MAE": 11.22,
+      "RMSE": 20.335,
+      "WAPE_%": 113.69,
+      "R2": -0.4303
+    },
+    "متوسط آخر 4 أسابيع لنفس اليوم": {
+      "type": "baseline",
+      "MAE": 8.306,
+      "RMSE": 14.536,
+      "WAPE_%": 84.17,
+      "R2": 0.2691
+    },
+    "متوسط التاريخ لنفس اليوم": {
+      "type": "baseline",
+      "MAE": 7.391,
+      "RMSE": 13.077,
+      "WAPE_%": 74.89,
+      "R2": 0.4085
+    },
+    "الانحدار الخطي (ريدج)": {
+      "type": "model",
+      "MAE": 7.242,
+      "RMSE": 12.477,
+      "WAPE_%": 73.38,
+      "R2": 0.4615
+    },
+    "الغابة العشوائية": {
+      "type": "model",
+      "MAE": 6.908,
+      "RMSE": 12.072,
+      "WAPE_%": 69.99,
+      "R2": 0.4959
+    },
+    "التعزيز المتدرّج": {
+      "type": "model",
+      "MAE": 6.807,
+      "RMSE": 11.987,
+      "WAPE_%": 68.97,
+      "R2": 0.503
+    }
+  },
+  "test_events": {
+    "التخمين البسيط: نفس اليوم الأسبوع اللي فات": {
+      "type": "baseline",
+      "MAE": 11.865,
+      "RMSE": 24.649,
+      "WAPE_%": 120.32,
+      "R2": -0.2359
+    },
+    "متوسط آخر 4 أسابيع لنفس اليوم": {
+      "type": "baseline",
+      "MAE": 10.363,
+      "RMSE": 21.249,
+      "WAPE_%": 105.09,
+      "R2": 0.0816
+    },
+    "متوسط التاريخ لنفس اليوم": {
+      "type": "baseline",
+      "MAE": 10.073,
+      "RMSE": 19.907,
+      "WAPE_%": 102.15,
+      "R2": 0.1939
+    },
+    "الانحدار الخطي (ريدج)": {
+      "type": "model",
+      "MAE": 9.039,
+      "RMSE": 16.134,
+      "WAPE_%": 91.66,
+      "R2": 0.4705
+    },
+    "الغابة العشوائية": {
+      "type": "model",
+      "MAE": 7.877,
+      "RMSE": 12.94,
+      "WAPE_%": 79.88,
+      "R2": 0.6594
+    },
+    "التعزيز المتدرّج": {
+      "type": "model",
+      "MAE": 6.96,
+      "RMSE": 12.623,
+      "WAPE_%": 70.58,
+      "R2": 0.6759
+    }
+  },
+  "interval_quantiles": [
+    0.2,
+    0.8
+  ],
+  "interval_coverage_test_%": 79.6,
+  "aggregated": {
+    "seller_day": {
+      "model": {
+        "MAE": 15.524,
+        "RMSE": 24.48,
+        "WAPE_%": 43.26,
+        "R2": 0.6863
+      },
+      "best_baseline": {
+        "MAE": 16.872,
+        "RMSE": 26.856,
+        "WAPE_%": 47.01,
+        "R2": 0.6224
+      }
+    },
+    "seller_week": {
+      "model": {
+        "MAE": 38.259,
+        "RMSE": 60.389,
+        "WAPE_%": 16.58,
+        "R2": 0.9275
+      },
+      "best_baseline": {
+        "MAE": 45.538,
+        "RMSE": 79.2,
+        "WAPE_%": 19.74,
+        "R2": 0.8754
+      }
+    }
+  },
+  "mae_by_seller_type": {
+    "Bakery": 4.97,
+    "Cafe": 1.76,
+    "Dairy Shop": 3.15,
+    "Grocery Store": 5.47,
+    "Restaurant": 4.01,
+    "Supermarket": 16.52
+  },
+  "mae_by_weekday": {
+    "0": 7.33,
+    "1": 7.46,
+    "2": 7.47,
+    "3": 7.2,
+    "4": 5.08,
+    "5": 5.94,
+    "6": 7.1
+  },
+  "top_features": {
+    "sold_lag_7": 8.186,
+    "is_weekend": 1.371,
+    "dow": 1.044,
+    "same_dow_mean_4": 0.557,
+    "roll_std_28": 0.347,
+    "seller_type": 0.284,
+    "rate_mean_28": 0.231,
+    "sold_same_dow_mean_4": 0.217,
+    "produced_mean_28": 0.182,
+    "sold_mean_28": 0.181
+  },
+  "oracle_bound": {
+    "oracle_MAE_median_predictor": 5.905,
+    "oracle_MAE_mean_predictor": 6.247,
+    "model_MAE": 6.807,
+    "naive_MAE": 11.22,
+    "share_of_possible_gain_captured_%": 83.0
+  }
+}

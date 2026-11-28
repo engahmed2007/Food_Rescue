@@ -1,0 +1,45 @@
+{
+  "test_window": "2026-08-23 → 2026-11-20",
+  "offers_train": 11811,
+  "offers_test": 1865,
+  "sell_through_accuracy": {
+    "model": {
+      "MAE": 0.0958,
+      "R2": 0.8146
+    },
+    "baseline_mean_by_discount": {
+      "MAE": 0.2872,
+      "R2": 0.0833
+    },
+    "baseline_global_mean": {
+      "MAE": 0.3077,
+      "R2": 0.0
+    }
+  },
+  "policies_on_1200_test_offers": {
+    "خصم التاجر الفعلي (في السجل)": {
+      "revenue_per_offer": 135.25,
+      "units_rescued_%": 45.41
+    },
+    "خصم ثابت 30%": {
+      "revenue_per_offer": 143.78,
+      "units_rescued_%": 41.27
+    },
+    "خصم ثابت 50%": {
+      "revenue_per_offer": 136.68,
+      "units_rescued_%": 55.41
+    },
+    "اقتراح النموذج: أعلى دخل": {
+      "revenue_per_offer": 154.09,
+      "units_rescued_%": 48.74
+    },
+    "اقتراح النموذج: أقصى إنقاذ للأكل (90%)": {
+      "revenue_per_offer": 120.38,
+      "units_rescued_%": 70.45
+    },
+    "الحل المثالي (حد أقصى نظري)": {
+      "revenue_per_offer": 157.7,
+      "units_rescued_%": 52.25
+    }
+  }
+}

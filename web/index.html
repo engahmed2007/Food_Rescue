@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Food Rescue - اكتشف الطعام الفائض بأسعار مخفضة وقلل الهدر الغذائي.">
+  <title>Food Rescue | أنقذ وجبة</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="Food Rescue الصفحة الرئيسية">
+      <span class="brand-mark">♻</span>
+      <span>Food<span class="brand-accent">Rescue</span></span>
+    </a>
+    <nav class="main-nav" aria-label="التنقل الرئيسي">
+      <a class="active" href="#home">الرئيسية</a>
+      <a href="#products">اكتشف المنتجات</a>
+      <a href="#how-it-works">كيف يعمل؟</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-button cart-button" id="openCart" aria-label="فتح السلة">🛒 <span>السلة</span><b id="cartCount">0</b></button>
+      <button class="button button-outline hidden" id="openAdmin" type="button">🛡️ لوحة الإدارة</button>
+      <button class="button button-outline hidden" id="openOrders" type="button">📦 طلباتي</button>
+      <button class="button button-outline" id="loginButton">تسجيل الدخول</button>
+    </div>
+    <button class="mobile-menu" id="mobileMenu" aria-label="فتح القائمة">☰</button>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-copy">
+        <span class="eyebrow"><span class="eyebrow-dot"></span> أكل كويس.. بسعر أحسن</span>
+        <h1>أنقذ وجبة،<br><span>ووفّر فلوسك.</span></h1>
+        <p>اكتشف الأكل الفائض الطازج من المخابز والمطاعم والمتاجر القريبة منك، بأسعار أقل وهدر أقل.</p>
+        <div class="hero-actions">
+          <a href="#products" class="button button-primary">اكتشف المنتجات <span>←</span></a>
+          <a href="#how-it-works" class="text-link">اعرف إزاي بنشتغل</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong>حتى 50%</strong><span>خصومات على المنتجات</span></div>
+          <div><strong>أكل يستاهل</strong><span>بدل ما يترمي</span></div>
+        </div>
+      </div>
+      <div class="hero-art">
+        <div class="hero-image-wrap">
+          <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1000&q=85" alt="خضروات وفواكه طازجة">
+        </div>
+        <div class="floating-card discount-card"><span class="floating-icon">%</span><div><strong>خصومات مميزة</strong><small>وفر مع كل طلب</small></div></div>
+        <div class="floating-card planet-card"><span>🌱</span><div><strong>اختيار أذكى</strong><small>قلل هدر الطعام</small></div></div>
+        <span class="hero-spark spark-one">✳</span><span class="hero-spark spark-two">✦</span>
+      </div>
+    </section>
+
+    <section class="benefits" aria-label="مميزات المنصة">
+      <div class="benefit"><span class="benefit-icon">🥬</span><div><strong>منتجات متنوعة</strong><small>من متاجر قريبة منك</small></div></div>
+      <div class="benefit"><span class="benefit-icon">🏷️</span><div><strong>أسعار أقل</strong><small>وفّر في كل طلب</small></div></div>
+      <div class="benefit"><span class="benefit-icon">🌍</span><div><strong>هدر أقل</strong><small>مساهمة بسيطة بأثر كبير</small></div></div>
+    </section>
+
+    <section class="products-section section-wrap" id="products">
+      <div class="section-heading">
+        <div><span class="section-kicker">اختيارات اليوم</span><h2>لقّي حاجتك المفضلة</h2><p>منتجات تستاهل فرصة تانية بسعر مناسب.</p></div>
+        <a href="#products" class="view-all" id="showAll">عرض المنتجات كلها <span>←</span></a>
+      </div>
+      <div class="toolbar">
+        <label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="دور على منتج أو متجر..." aria-label="البحث عن المنتجات"></label>
+        <div class="nearby-controls">
+          <button class="button button-outline button-small" id="nearbyButton" type="button">📍 الأقرب ليّا</button>
+          <select class="hidden" id="radiusSelect" aria-label="المسافة">
+            <option value="0">كل المسافات</option>
+            <option value="3">حتى 3 كم</option>
+            <option value="5">حتى 5 كم</option>
+            <option value="10">حتى 10 كم</option>
+            <option value="25">حتى 25 كم</option>
+          </select>
+        </div>
+        <div class="category-filters" id="categoryFilters">
+          <button class="filter-chip active" data-category="الكل">الكل</button>
+          <button class="filter-chip" data-category="مخبوزات">مخبوزات</button>
+          <button class="filter-chip" data-category="خضروات">خضروات</button>
+          <button class="filter-chip" data-category="فواكه">فواكه</button>
+          <button class="filter-chip" data-category="ألبان">ألبان</button>
+        </div>
+      </div>
+      <div class="product-grid" id="productGrid" aria-live="polite"></div>
+      <div class="empty-state hidden" id="emptyState"><span>🔎</span><h3>ملقيناش منتجات</h3><p>جرّب تغيّر كلمة البحث أو التصنيف.</p></div>
+    </section>
+
+    <section class="how-section" id="how-it-works">
+      <div class="section-wrap">
+        <div class="section-heading centered"><div><span class="section-kicker">بكل بساطة</span><h2>ثلاث خطوات، ووجبة اتنقذت</h2><p>التجربة سهلة من أول البحث لحد الاستلام.</p></div></div>
+        <div class="steps-grid">
+          <article class="step-card"><span class="step-number">01</span><div class="step-icon">🔎</div><h3>اكتشف المنتجات</h3><p>اختار من المنتجات المتاحة من البائعين المشاركين.</p></article>
+          <article class="step-card"><span class="step-number">02</span><div class="step-icon">🛒</div><h3>ضيف للسلة</h3><p>راجع الكمية والسعر قبل ما تأكد طلبك.</p></article>
+          <article class="step-card"><span class="step-number">03</span><div class="step-icon">📦</div><h3>استلم طلبك</h3><p>اختار التوصيل أو الاستلام حسب المتاح عند البائع.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="seller-cta section-wrap">
+      <div><span class="section-kicker">أنت صاحب مشروع؟</span><h2>خلّي الفائض فرصة جديدة.</h2><p>اعرض منتجاتك الفائضة وساعد في تقليل هدر الطعام.</p></div>
+      <button class="button button-light" id="sellerButton">انضم كبائع <span>←</span></button>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="brand footer-brand" href="#"><span class="brand-mark">♻</span><span>Food<span class="brand-accent">Rescue</span></span></a>
+    <p>مع بعض نقدر نقلل هدر الطعام، وجبة ورا وجبة.</p>
+    <small>© <span id="year"></span> Food Rescue — نموذج أولي للمشروع الجامعي.</small>
+  </footer>
+
+  <div class="modal-backdrop hidden" id="cartModal" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+    <div class="modal">
+      <div class="modal-heading"><div><span class="section-kicker">مراجعة الطلب</span><h2 id="cartTitle">سلة التسوق</h2></div><button class="close-button" id="closeCart" aria-label="إغلاق">×</button></div>
+      <div id="cartItems" class="cart-items"></div>
+      <div class="cart-total"><span>الإجمالي</span><strong id="cartTotal">0 ج.م</strong></div>
+      
+<div class="checkout-options">
+
+  <h3>طريقة الاستلام</h3>
+
+  <label for="fulfillmentMethod">اختار طريقة الاستلام</label>
+  <select id="fulfillmentMethod">
+    <option value="Pickup">استلام من البائع</option>
+    <option value="Delivery">توصيل للعنوان</option>
+  </select>
+
+  <div id="deliveryAddressSection" hidden>
+    <label for="deliveryAddress">عنوان التوصيل</label>
+    <select id="deliveryAddress">
+      <option value="">جاري تحميل العناوين...</option>
+    </select>
+    <p id="addressMessage" role="status"></p>
+  </div>
+
+  <h3>طريقة الدفع</h3>
+
+  <label for="paymentMethod">اختار طريقة الدفع</label>
+  <select id="paymentMethod">
+    <option value="Cash">الدفع نقدًا عند الاستلام</option>
+    <option value="Card" disabled>بطاقة بنكية (قريبًا)</option>
+    <option value="Wallet" disabled>محفظة إلكترونية (قريبًا)</option>
+  </select>
+
+  <label for="customerNotes">ملاحظات الطلب (اختياري)</label>
+  <textarea
+    id="customerNotes"
+    placeholder="اكتب أي ملاحظات على الطلب"
+    rows="3"
+  ></textarea>
+
+</div>
+
+      <button class="button button-primary full-width" id="checkoutButton">تأكيد الطلب</button>
+      <p class="modal-note">الدفع حاليًا نقدًا عند الاستلام. تقدر تتابع أو تلغي طلبك من زر "طلباتي".</p>
+    </div>
+  </div>
+
+
+  <!-- My orders -->
+  <div class="modal-backdrop hidden" id="ordersModal" role="dialog" aria-modal="true" aria-labelledby="ordersTitle">
+    <div class="modal modal-wide">
+      <div class="modal-heading">
+        <div><span class="section-kicker">متابعة الطلبات</span><h2 id="ordersTitle">طلباتي</h2></div>
+        <button class="close-button" id="closeOrders" type="button" aria-label="إغلاق">×</button>
+      </div>
+      <div id="ordersList" class="orders-list"></div>
+    </div>
+  </div>
+
+  <!-- Review seller -->
+  <div class="modal-backdrop hidden" id="reviewModal" role="dialog" aria-modal="true" aria-labelledby="reviewTitle">
+    <div class="modal form-modal">
+      <div class="modal-heading">
+        <div><span class="section-kicker">رأيك يهمنا</span><h2 id="reviewTitle">قيّم البائع</h2></div>
+        <button class="close-button" id="closeReview" type="button" aria-label="إغلاق">×</button>
+      </div>
+      <form id="reviewForm">
+        <p>تقييمك لـ <strong id="reviewSellerName"></strong></p>
+        <div class="star-input" id="starInput" role="radiogroup" aria-label="التقييم من 1 إلى 5">
+          <button type="button" data-rating="1" role="radio" aria-checked="false" aria-label="نجمة">★</button>
+          <button type="button" data-rating="2" role="radio" aria-checked="false" aria-label="نجمتان">★</button>
+          <button type="button" data-rating="3" role="radio" aria-checked="false" aria-label="3 نجوم">★</button>
+          <button type="button" data-rating="4" role="radio" aria-checked="false" aria-label="4 نجوم">★</button>
+          <button type="button" data-rating="5" role="radio" aria-checked="false" aria-label="5 نجوم">★</button>
+        </div>
+        <label for="reviewComment">تعليقك (اختياري)</label>
+        <textarea id="reviewComment" rows="3" maxlength="500" placeholder="احكي تجربتك"></textarea>
+        <p id="reviewMessage" class="form-message" role="status" aria-live="polite"></p>
+        <button class="button button-primary full-width" id="reviewSubmit" type="submit">إرسال التقييم</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Become a seller -->
+  <div class="modal-backdrop hidden" id="sellerApplyModal" role="dialog" aria-modal="true" aria-labelledby="sellerApplyTitle">
+    <div class="modal form-modal">
+      <div class="modal-heading">
+        <div><span class="section-kicker">انضم لينا</span><h2 id="sellerApplyTitle">انضم كبائع</h2></div>
+        <button class="close-button" id="closeSellerApply" type="button" aria-label="إغلاق">×</button>
+      </div>
+      <p id="sellerStatusBox" class="form-message" role="status"></p>
+      <form id="sellerApplyForm" class="hidden">
+        <p>املا بيانات نشاطك، والإدارة هتراجع الطلب قبل ما تقدر تنشر عروضك.</p>
+        <label for="sellerName">اسم النشاط</label>
+        <input id="sellerName" type="text" maxlength="120" required placeholder="مثال: مخبز الأمل">
+        <label for="sellerType">نوع النشاط</label>
+        <select id="sellerType">
+          <option value="مخبز">مخبز</option>
+          <option value="مطعم">مطعم</option>
+          <option value="كافيه">كافيه</option>
+          <option value="سوبرماركت">سوبرماركت</option>
+          <option value="محل بقالة">محل بقالة</option>
+          <option value="محل ألبان">محل ألبان</option>
+          <option value="أخرى">أخرى</option>
+        </select>
+        <label for="sellerDescription">وصف مختصر (اختياري)</label>
+        <textarea id="sellerDescription" rows="3" maxlength="500"></textarea>
+        <p id="sellerApplyMessage" class="form-message" role="status" aria-live="polite"></p>
+        <button class="button button-primary full-width" id="sellerApplySubmit" type="submit">إرسال طلب الانضمام</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Seller dashboard -->
+  <div class="modal-backdrop hidden" id="dashboardModal" role="dialog" aria-modal="true" aria-labelledby="dashboardTitle">
+    <div class="modal modal-wide form-modal">
+      <div class="modal-heading">
+        <div><span class="section-kicker" id="dashboardSeller"></span><h2 id="dashboardTitle">لوحة البائع</h2></div>
+        <button class="close-button" id="closeDashboard" type="button" aria-label="إغلاق">×</button>
+      </div>
+
+      <div class="dash-tabs" id="dashboardTabs">
+        <button type="button" class="filter-chip active" data-tab="offers">عروضي</button>
+        <button type="button" class="filter-chip" data-tab="orders">الطلبات <b class="tab-badge hidden" id="ordersBadge">0</b></button>
+        <button type="button" class="filter-chip" data-tab="forecast">التوقعات 📈</button>
+        <button type="button" class="filter-chip" data-tab="locations">الفروع</button>
+      </div>
+
+      <section id="tab-offers">
+        <button class="button button-primary button-small" id="toggleOfferForm" type="button">+ عرض جديد</button>
+
+        <form id="offerForm" class="hidden">
+          <label for="offerName">اسم المنتج</label>
+          <input id="offerName" type="text" maxlength="150" required>
+
+          <label for="offerDescription">وصف (اختياري)</label>
+          <textarea id="offerDescription" rows="2" maxlength="1000"></textarea>
+
+          <div class="form-grid">
+            <div><label for="offerCategory">التصنيف</label><select id="offerCategory"></select></div>
+            <div><label for="offerLocation">الفرع</label><select id="offerLocation"></select></div>
+            <div><label for="offerOriginal">السعر الأصلي (ج.م)</label><input id="offerOriginal" type="number" min="0.01" step="0.01" required></div>
+            <div><label for="offerDiscounted">السعر بعد الخصم (ج.م)</label><input id="offerDiscounted" type="number" min="0" step="0.01" required></div>
+            <div><label for="offerQuantity">الكمية</label><input id="offerQuantity" type="number" min="1" max="10000" step="1" required></div>
+            <div><label for="offerExpiry">ينتهي في</label><input id="offerExpiry" type="datetime-local" required></div>
+            <div><label for="offerPickup">آخر موعد للاستلام (اختياري)</label><input id="offerPickup" type="datetime-local"></div>
+            <div><label for="offerImage">رابط صورة (اختياري)</label><input id="offerImage" type="url" placeholder="https://..."></div>
+          </div>
+
+          <p id="offerMessage" class="form-message" role="status" aria-live="polite"></p>
+          <button class="button button-primary full-width" id="offerSubmit" type="submit">نشر العرض</button>
+        </form>
+
+        <div id="offersList" class="orders-list"></div>
+      </section>
+
+      <section id="tab-orders" class="hidden">
+        <div id="sellerOrdersList" class="orders-list"></div>
+      </section>
+
+      <section id="tab-forecast" class="hidden">
+        <div id="forecastBox"></div>
+      </section>
+
+      <section id="tab-locations" class="hidden">
+        <form id="locationForm">
+          <div class="form-grid">
+            <div><label for="locName">اسم الفرع</label><input id="locName" type="text" maxlength="120" required placeholder="الفرع الرئيسي"></div>
+            <div><label for="locCity">المدينة</label><input id="locCity" type="text" maxlength="80" required></div>
+            <div><label for="locDistrict">المنطقة</label><input id="locDistrict" type="text" maxlength="80"></div>
+            <div><label for="locStreet">الشارع</label><input id="locStreet" type="text" maxlength="120"></div>
+            <div><label for="locBuilding">رقم المبنى</label><input id="locBuilding" type="text" maxlength="20"></div>
+            <div></div>
+            <div><label for="locLat">خط العرض (اختياري)</label><input id="locLat" type="text" inputmode="decimal"></div>
+            <div><label for="locLng">خط الطول (اختياري)</label><input id="locLng" type="text" inputmode="decimal"></div>
+          </div>
+          <button class="button button-outline button-small" id="locGeo" type="button">📍 استخدم موقعي الحالي</button>
+          <p id="locMessage" class="form-message" role="status" aria-live="polite"></p>
+          <button class="button button-primary full-width" id="locSubmit" type="submit">إضافة الفرع</button>
+        </form>
+        <div id="locationsList" class="orders-list"></div>
+      </section>
+    </div>
+  </div>
+
+  <!-- Admin panel -->
+  <div class="modal-backdrop hidden" id="adminModal" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
+    <div class="modal modal-wide form-modal">
+      <div class="modal-heading">
+        <div><span class="section-kicker">الإدارة</span><h2 id="adminTitle">لوحة الإدارة</h2></div>
+        <button class="close-button" id="closeAdmin" type="button" aria-label="إغلاق">×</button>
+      </div>
+
+      <div class="dash-tabs" id="adminTabs">
+        <button type="button" class="filter-chip active" data-admin-tab="overview">نظرة عامة</button>
+        <button type="button" class="filter-chip" data-admin-tab="sellers">التجار <b class="tab-badge hidden" id="badgeSellers">0</b></button>
+        <button type="button" class="filter-chip" data-admin-tab="drivers">السواقين <b class="tab-badge hidden" id="badgeDrivers">0</b></button>
+        <button type="button" class="filter-chip" data-admin-tab="deliveries">التوصيلات <b class="tab-badge hidden" id="badgeDeliveries">0</b></button>
+        <button type="button" class="filter-chip" data-admin-tab="refunds">الاستردادات <b class="tab-badge hidden" id="badgeRefunds">0</b></button>
+      </div>
+
+      <section id="admin-overview"></section>
+      <section id="admin-sellers" class="hidden"></section>
+      <section id="admin-drivers" class="hidden"></section>
+      <section id="admin-deliveries" class="hidden"></section>
+      <section id="admin-refunds" class="hidden"></section>
+    </div>
+  </div>
+
+
+  <!-- Account page (opens when the customer clicks their avatar) -->
+  <div class="account-page hidden form-modal" id="accountPage" role="dialog" aria-modal="true" aria-labelledby="accountName">
+    <div class="account-shell">
+      <header class="account-top">
+        <button class="button button-outline button-small" id="accountBack" type="button">→ رجوع للمتجر</button>
+        <div class="account-id">
+          <span class="avatar avatar-big" id="accountAvatar" aria-hidden="true">؟</span>
+          <div>
+            <h1 id="accountName"></h1>
+            <small id="accountEmail"></small>
+          </div>
+        </div>
+        <button class="button button-danger button-small" id="accountLogout" type="button">تسجيل الخروج</button>
+      </header>
+
+      <nav class="mode-switch" id="modeSwitch" aria-label="اختار وضع الحساب">
+        <button type="button" class="mode active" data-mode="customer"><span>🛒</span> أنا زبون</button>
+        <button type="button" class="mode" data-mode="seller"><span>🏪</span> أنا بائع <b class="mode-status hidden" id="sellerModeStatus"></b></button>
+        <button type="button" class="mode" data-mode="driver"><span>🛵</span> أنا سائق <b class="mode-status hidden" id="driverModeStatus"></b></button>
+        <button type="button" class="mode hidden" data-mode="admin" id="modeAdmin"><span>🛡️</span> الإدارة</button>
+      </nav>
+
+      <main class="account-body">
+        <section data-mode-panel="customer">
+          <div class="dash-tabs" id="customerTabs">
+            <button type="button" class="filter-chip active" data-ctab="profile">بياناتي</button>
+            <button type="button" class="filter-chip" data-ctab="security">الإيميل وكلمة المرور</button>
+            <button type="button" class="filter-chip" data-ctab="addresses">عناويني</button>
+            <button type="button" class="filter-chip" data-ctab="orders">طلباتي</button>
+          </div>
+
+          <div id="cust-profile">
+            <form class="account-card" id="profileForm">
+              <h3>بياناتي</h3>
+              <label for="profileName">الاسم</label>
+              <input id="profileName" type="text" maxlength="100" required autocomplete="name">
+              <label for="profilePhone">رقم الموبايل</label>
+              <input id="profilePhone" type="tel" inputmode="tel" maxlength="20" autocomplete="tel">
+              <label for="profileEmailShown">الإيميل الحالي</label>
+              <input id="profileEmailShown" type="email" disabled>
+              <p class="form-message" id="profileMessage" role="status" aria-live="polite"></p>
+              <button class="button button-primary" id="profileSubmit" type="submit">حفظ التعديلات</button>
+            </form>
+          </div>
+
+          <div id="cust-security" class="hidden">
+            <form class="account-card" id="emailForm">
+              <h3>تغيير الإيميل</h3>
+              <p class="hint">هنبعت رسالة تأكيد على الإيميل الجديد، والإيميل بيتغيّر بعد ما تضغط على الرابط اللي فيها.</p>
+              <label for="newEmail">الإيميل الجديد</label>
+              <input id="newEmail" type="email" required autocomplete="email">
+              <p class="form-message" id="emailMessage" role="status" aria-live="polite"></p>
+              <button class="button button-primary" id="emailSubmit" type="submit">إرسال رسالة التأكيد</button>
+            </form>
+
+            <form class="account-card" id="passwordForm">
+              <h3>تغيير كلمة المرور</h3>
+              <label for="pwCurrent">كلمة المرور الحالية</label>
+              <input id="pwCurrent" type="password" required autocomplete="current-password">
+              <label for="pwNew">كلمة المرور الجديدة (8 حروف على الأقل)</label>
+              <input id="pwNew" type="password" minlength="8" required autocomplete="new-password">
+              <label for="pwConfirm">تأكيد كلمة المرور الجديدة</label>
+              <input id="pwConfirm" type="password" minlength="8" required autocomplete="new-password">
+              <p class="form-message" id="passwordMessage" role="status" aria-live="polite"></p>
+              <button class="button button-primary" id="passwordSubmit" type="submit">تغيير كلمة المرور</button>
+            </form>
+          </div>
+
+          <div id="cust-addresses" class="hidden">
+            <div id="addressList" class="orders-list"></div>
+            <section id="addressManager" class="address-manager" dir="rtl">
+  <h2>عناويني</h2>
+  <p>أضف عنوانك لاستخدامه عند طلب التوصيل.</p>
+
+  <form id="addressForm">
+    <label for="addressLabel">اسم العنوان</label>
+    <input
+      id="addressLabel"
+      type="text"
+      placeholder="مثال: المنزل"
+    >
+
+    <label for="addressCity">المحافظة / المدينة</label>
+    <input id="addressCity" type="text" required>
+
+    <label for="addressDistrict">المنطقة</label>
+    <input id="addressDistrict" type="text">
+
+    <label for="addressStreet">الشارع</label>
+    <input id="addressStreet" type="text">
+
+    <label for="addressBuilding">رقم المبنى</label>
+    <input id="addressBuilding" type="text">
+
+    <label for="addressFloor">الدور</label>
+    <input id="addressFloor" type="text">
+
+    <label for="addressApartment">رقم الشقة</label>
+    <input id="addressApartment" type="text">
+
+    <label for="addressNotes">ملاحظات التوصيل</label>
+    <textarea id="addressNotes" rows="3"></textarea>
+
+    <button type="submit">حفظ العنوان</button>
+    <button type="button" id="addressCancelEdit" class="hidden">إلغاء التعديل</button>
+    <p id="saveAddressMessage" role="status"></p>
+  </form>
+</section>
+          </div>
+
+          <div id="cust-orders" class="hidden">
+            <div class="account-card">
+              <h3>طلباتي</h3>
+              <p class="hint">تابع حالة طلباتك، وألغِ الطلب قبل ما التاجر يبدأ التجهيز، وقيّم البائع بعد الاستلام.</p>
+              <button class="button button-primary" id="accountOpenOrders" type="button">📦 عرض طلباتي</button>
+            </div>
+          </div>
+        </section>
+
+        <section data-mode-panel="seller" class="hidden"><div id="sellerPanel"></div></section>
+        <section data-mode-panel="driver" class="hidden"><div id="driverPanel"></div></section>
+        <section data-mode-panel="admin" class="hidden">
+          <div class="account-card">
+            <h3>الإدارة</h3>
+            <p class="hint">إحصائيات الأثر، وتوثيق التجار والسواقين، وتعيين السواقين، ومراجعة الاستردادات.</p>
+            <button class="button button-primary" id="accountOpenAdmin" type="button">🛡️ فتح لوحة الإدارة</button>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>  
+  
+  <!-- Login / Signup Modal -->
+  <div class="modal-backdrop hidden" id="authModal"
+       role="dialog" aria-modal="true" aria-labelledby="authTitle">
+    <div class="modal auth-modal">
+      <div class="modal-heading">
+        <div>
+          <span class="section-kicker">أهلاً بيك في Food Rescue</span>
+          <h2 id="authTitle">تسجيل الدخول</h2>
+        </div>
+        <button class="close-button" id="closeAuth" type="button"
+                aria-label="إغلاق">×</button>
+      </div>
+
+      <div class="auth-tabs">
+        <button type="button" class="filter-chip active" id="showLogin">
+          تسجيل الدخول
+        </button>
+        <button type="button" class="filter-chip" id="showSignup">
+          إنشاء حساب
+        </button>
+      </div>
+
+      <form id="authForm">
+        <div id="nameField" class="hidden">
+          <label for="authName">الاسم الكامل</label>
+          <input id="authName" type="text" autocomplete="name"
+                 placeholder="اكتب اسمك" />
+        </div>
+
+        <div>
+          <label for="authEmail">البريد الإلكتروني</label>
+          <input id="authEmail" type="email" autocomplete="email"
+                 placeholder="name@example.com" required />
+        </div>
+
+        <div>
+          <label for="authPassword">كلمة المرور</label>
+          <input id="authPassword" type="password"
+                 autocomplete="current-password"
+                 placeholder="6 أحرف على الأقل" minlength="6" required />
+        </div>
+
+        <p id="authMessage" role="status" aria-live="polite"></p>
+
+        <button class="button button-primary full-width" id="authSubmit"
+                type="submit">تسجيل الدخول</button>
+      </form>
+    </div>
+  </div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.2/dist/umd/supabase.js"></script>
+<script src="supabase.js"></script>
+
+
+<!-- قسم إضافة عنوان جديد -->
+
+<script src="app.js"></script>
+<script src="orders.js"></script>
+<script src="seller.js"></script>
+<script src="admin.js"></script>
+<script src="account.js"></script>
+</body>
+</html>
