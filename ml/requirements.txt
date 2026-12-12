@@ -1,6 +1,6 @@
 pandas>=2.2
 numpy>=1.26
-scikit-learn>=1.4
+scikit-learn==1.9.1  # لازم نفس النسخة اللي اتحفظ بيها النموذج
 matplotlib>=3.9
 joblib>=1.3
 hijridate>=2.3

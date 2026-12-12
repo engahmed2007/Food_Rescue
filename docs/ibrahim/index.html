@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>جزء إبراهيم | Food Rescue</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@600;700;800;900&family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ملف إبراهيم للطباعة A4: لوحات البائع والسائق والأدمن، الكود والشرح */
+:root{
+  --deep:#071d15; --green-dark:#0f3d2e; --green:#13694a; --soft:#e4f2ea; --tint:#f2f8f4;
+  --lime:#d4f07a; --lime-ink:#2b3a07; --orange:#c2621f; --orange-soft:#fbeadd;
+  --ink:#0b1a13; --ink-2:#34493f; --muted:#5f7068; --line:#dfe6e0; --paper:#ffffff;
+  --display:'Alexandria','Cairo',sans-serif; --body:'Cairo',sans-serif;
+}
+@page{size:A4;margin:15mm 14mm 17mm}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--paper)}
+body{font-family:var(--body);color:var(--ink);font-size:11.6px;line-height:1.75;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+h1,h2,h3,h4{font-family:var(--display);margin:0;line-height:1.4;letter-spacing:-.2px}
+p{margin:0}
+ul,ol{margin:0;padding:0 18px 0 0}
+li{margin:2px 0}
+code,.ltr{direction:ltr;unicode-bidi:isolate;font-family:Consolas,'Cascadia Mono',monospace;font-size:.9em;background:var(--tint);border:1px solid var(--line);border-radius:5px;padding:0 4px;color:var(--green-dark)}
+.new-page{break-before:page}
+.avoid{break-inside:avoid}
+.kicker{font-family:var(--display);font-weight:700;font-size:11.5px;color:var(--green);display:inline-flex;align-items:center;gap:8px}
+.kicker::before{content:"";width:22px;height:3px;border-radius:3px;background:currentColor}
+h2.section-title{font-size:21px;color:var(--deep);margin:2px 0 8px}
+h3.sub{font-size:14.5px;color:var(--deep);margin:12px 0 5px;display:flex;align-items:center;gap:8px;break-after:avoid}
+h3.sub .n{font-size:11px;background:var(--deep);color:var(--lime);border-radius:7px;padding:1px 7px}
+.lead{font-size:12.6px;color:var(--ink-2)}
+.card{border:1px solid var(--line);border-radius:11px;padding:9px 12px;background:#fff}
+.card h4{font-size:12.6px;color:var(--deep);margin-bottom:4px;display:flex;align-items:center;gap:8px}
+.card h4 .dot{width:8px;height:8px;border-radius:50%;background:var(--green);flex:none}
+.card.soft{background:var(--tint);border-color:#d3e6da}
+.card.dark{background:var(--deep);border-color:var(--deep);color:#e4efe8}
+.card.dark h4{color:var(--lime)}
+.card.warn{background:var(--orange-soft);border-color:#f1cfb4}
+.card.warn h4{color:#8a3d0c}
+.card.warn h4 .dot{background:var(--orange)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px}
+.stack{display:grid;gap:9px;align-content:start}
+table{width:100%;border-collapse:collapse;font-size:11px}
+th,td{border-bottom:1px solid var(--line);padding:5px 7px;text-align:right;vertical-align:top}
+thead th{background:var(--deep);color:#fff;font-weight:700;font-family:var(--display);font-size:10.8px}
+thead th:first-child{border-radius:0 8px 0 0}
+thead th:last-child{border-radius:8px 0 0 0}
+tbody tr:nth-child(even) td{background:#fafcfa}
+.tag{display:inline-block;font-size:10px;font-weight:800;border-radius:20px;padding:0 8px;background:var(--lime);color:var(--lime-ink);white-space:nowrap}
+.tag.g{background:var(--soft);color:var(--green-dark)}
+.tag.o{background:var(--orange-soft);color:#8a3d0c}
+.mini{font-size:10.4px;color:var(--muted)}
+.brand{display:inline-flex;align-items:center;gap:8px;direction:ltr;font-family:var(--display);font-weight:800}
+.mark{width:28px;height:28px;border-radius:8px;background:var(--deep);color:var(--lime);display:grid;place-items:center}
+.mark svg{width:19px;height:19px}
+
+/* ---------- الكود ---------- */
+figure.code{margin:6px 0 8px;border-radius:10px;overflow:hidden;background:#0b1f17;break-inside:avoid;border:1px solid #0b1f17}
+figure.code figcaption{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:4px 11px;background:#12322a;color:#a9c9b8;font-size:10px;font-weight:700}
+figure.code figcaption .f{direction:ltr;font-family:Consolas,monospace;color:var(--lime)}
+figure.code pre{margin:0;padding:8px 12px 9px;direction:ltr;text-align:left;font-family:Consolas,'Cascadia Mono',monospace;font-size:9.3px;line-height:1.48;color:#d9efe2;white-space:pre-wrap;word-break:break-word}
+pre .k{color:#d4f07a}
+pre .s{color:#f4c58f}
+pre .c{color:#7f9e8f;font-style:italic}
+pre .n{color:#9fd7ff}
+pre .f{color:#8fe3c0}
+pre bdi{unicode-bidi:isolate}
+pre bdi.ar{font-family:'Cairo',sans-serif;font-style:normal;font-size:1.06em;letter-spacing:0}
+.explain{display:grid;gap:3px;margin:2px 0 6px}
+.explain div{display:grid;grid-template-columns:22px 1fr;gap:7px;align-items:start}
+.explain b.i{width:20px;height:20px;border-radius:6px;background:var(--deep);color:var(--lime);display:grid;place-items:center;font-size:10.5px;font-family:var(--display)}
+
+/* ---------- سلاسل الحالات ---------- */
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin:4px 0}
+.flow span{padding:2px 9px;border-radius:14px;background:var(--tint);border:1px solid var(--line);font-weight:800;font-size:10.6px;color:var(--ink-2)}
+.flow span.on{background:var(--deep);color:var(--lime);border-color:var(--deep)}
+.flow span.bad{background:var(--orange-soft);color:#8a3d0c;border-color:#f1cfb4}
+.flow i{font-style:normal;color:var(--orange);font-weight:800}
+.flow small{font-size:9.6px;color:var(--muted)}
+
+/* ---------- الغلاف ---------- */
+.cover{height:265mm;border-radius:18px;background:var(--deep);color:#fff;position:relative;overflow:hidden;padding:40px 40px 34px;display:flex;flex-direction:column}
+.cover::before{content:"";position:absolute;width:520px;height:520px;border-radius:50%;background:radial-gradient(closest-side,rgba(212,240,122,.22),transparent 70%);top:-180px;left:-160px}
+.cover .photo{position:absolute;inset:auto 0 0 0;height:42%;background:url(../../presentation/assets/seller.jpg) center/cover;opacity:.9}
+.cover .photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--deep) 0%,rgba(7,29,21,.85) 12%,rgba(7,29,21,.2) 50%,rgba(7,29,21,.6) 100%)}
+.cover .brand{font-size:22px;color:#fff;position:relative}
+.cover .brand .mark{background:var(--lime);color:var(--deep);width:38px;height:38px;border-radius:11px}
+.cover .brand .mark svg{width:25px;height:25px}
+.cover .brand b{color:var(--lime)}
+.cover h1{font-size:50px;line-height:1.25;margin-top:52px;position:relative;font-weight:900}
+.cover h1 span{color:var(--lime)}
+.cover p{font-size:15px;color:#bcd2c5;margin-top:14px;max-width:540px;position:relative;line-height:1.9}
+.cover .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px;position:relative}
+.cover .chips span{border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);border-radius:20px;padding:3px 12px;font-size:12px;font-weight:700}
+.cover .chips span.l{background:var(--lime);color:var(--lime-ink);border-color:var(--lime)}
+.cover .toc{position:relative;margin-top:26px;display:grid;grid-template-columns:1fr 1fr;gap:6px 24px;max-width:560px;font-size:12.5px;color:#dce9e1}
+.cover .toc b{color:var(--lime);font-family:var(--display);margin-left:6px}
+.cover .bottom{margin-top:auto;position:relative;display:flex;justify-content:space-between;align-items:flex-end;font-size:12px;color:#cfe0d6}
+
+/* ---------- رأس كل لوحة ---------- */
+.board-head{display:grid;grid-template-columns:120px 1fr;gap:14px;align-items:stretch;background:var(--deep);color:#fff;border-radius:14px;overflow:hidden;margin-bottom:10px}
+.board-head .pic{background-size:cover;background-position:center}
+.board-head div.t{padding:12px 4px 12px 16px}
+.board-head h2{font-size:22px;color:#fff}
+.board-head p{font-size:12px;color:#cfe0d6;margin-top:2px}
+.board-head .meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:7px}
+.board-head .meta span{font-size:10.5px;font-weight:800;border-radius:12px;padding:1px 9px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14)}
+.board-head .meta span.l{background:var(--lime);color:var(--lime-ink);border-color:var(--lime)}
+.shot{border-radius:10px;overflow:hidden;border:1px solid var(--line);align-self:start}
+.shot img{display:block;width:100%}
+.qa{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.qa div{border:1px solid var(--line);border-radius:10px;padding:7px 10px;background:#fff;break-inside:avoid}
+.qa b{display:block;color:var(--deep);font-size:11.4px}
+.qa span{display:block;color:var(--ink-2);font-size:11px;line-height:1.6}
+.qa b::before{content:"س: ";color:var(--orange)}
+.qa span::before{content:"ج: ";color:var(--green);font-weight:800}
+.expected{margin-top:5px;padding:5px 9px;border-radius:8px;background:var(--soft);color:var(--green-dark);font-weight:700;font-size:11px}
+.say li b{color:var(--deep)}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="leaf" viewBox="0 0 32 32"><path d="M24 8c-8 0-14 3.5-15.3 11.6-.3 2 .4 3.9 1.6 5.1 1.2-3.6 3.6-6.8 7.7-9.4-3.4 3-5.4 6-6.2 9.4C20 25 24.4 19.6 24 8Z" fill="currentColor"/></symbol>
+</svg>
+
+<!-- ======================= الغلاف ======================= -->
+<section class="cover">
+  <div class="photo"></div>
+  <span class="brand"><span class="mark"><svg><use href="#leaf"/></svg></span>Food<b>Rescue</b></span>
+  <h1>جزء إبراهيم<br><span>لوحات البائع والسائق والأدمن</span></h1>
+  <p>كل اللي محتاج تعرفه عن جزءك: كل لوحة بتعمل إيه، والكود بتاعها سطر سطر، وبتكلّم القاعدة إزاي، وتقول إيه قدام اللجنة، وتعرض إيه لايف، والأسئلة المتوقعة وإجاباتها.</p>
+  <div class="chips"><span class="l">3 لوحات • 3 ملفات</span><span>الشريحة 14 • 2.5 دقيقة</span><span>seller.js • account.js • admin.js</span></div>
+  <div class="toc">
+    <div><b>1</b>جزءك في صفحة</div>
+    <div><b>2</b>الطوب اللي الكود متبني منه</div>
+    <div><b>3</b>لوحة البائع</div>
+    <div><b>4</b>وضع السائق</div>
+    <div><b>5</b>لوحة الإدارة</div>
+    <div><b>6</b>الحالات ومين بيغيّرها</div>
+    <div><b>7</b>كل عملية بتكلّم القاعدة</div>
+    <div><b>8</b>الديمو والتمرين والأسئلة</div>
+  </div>
+  <div class="bottom"><span>مشروع تخرج • تخصص علم البيانات</span><span>نوفمبر 2026</span></div>
+</section>
+
+<!-- ======================= 1. جزءك في صفحة ======================= -->
+<section class="new-page">
+  <span class="kicker">1 · جزءك في صفحة</span>
+  <h2 class="section-title">إنت جانب التشغيل: الأدوات اللي بتشغّل المنصة كل يوم</h2>
+  <p class="lead">الزبون بيشوف الموقع (ده جزء أسماء). إنت مسؤول عن التلات شاشات اللي ورا الكواليس: <b>التاجر</b> بينزّل العروض ويجهّز الطلبات، و<b>السائق</b> بيوصّل، و<b>الأدمن</b> بيوثّق ويتابع ويحل المشاكل.</p>
+
+  <table class="avoid" style="margin-top:10px">
+    <thead><tr><th style="width:17%">اللوحة</th><th style="width:18%">مين بيستخدمها</th><th>بتتفتح منين</th><th style="width:21%">الملف</th><th style="width:22%">فيها إيه</th></tr></thead>
+    <tbody>
+      <tr><td><b>لوحة البائع</b></td><td>تاجر موثّق</td><td>زرار "انضم كتاجر" في الرئيسية، أو حسابي ← بائع ← "افتح لوحة البائع"</td><td><code>web/seller.js</code><br><span class="mini">966 سطر</span></td><td>عروضي، الطلبات، التوقعات، الفروع</td></tr>
+      <tr><td><b>وضع السائق</b></td><td>سائق موثّق</td><td>حسابي ← سائق</td><td><code>web/account.js</code><br><span class="mini">السطور 674–906</span></td><td>الانضمام، حالتي، التوصيلات</td></tr>
+      <tr><td><b>لوحة الإدارة</b></td><td>الأدمن بس</td><td>زرار "الإدارة" (بيظهر للأدمن بس)</td><td><code>web/admin.js</code><br><span class="mini">481 سطر</span></td><td>الأثر، التجار، السواقين، التوصيلات، الاستردادات</td></tr>
+    </tbody>
+  </table>
+
+  <h3 class="sub">الطلب بيلف على التلات لوحات</h3>
+  <div class="card soft avoid">
+    <div class="flow"><span>الزبون يطلب</span><i>←</i><span class="on">البائع: ابدأ التجهيز</span><i>←</i><span class="on">البائع: الطلب جاهز</span><i>←</i><span class="on">الأدمن: يعيّن سائق</span><i>←</i><span class="on">السائق: استلمت ← في الطريق ← تم التسليم</span><i>←</i><span>الطلب يكتمل لوحده</span></div>
+    <p class="mini" style="margin-top:4px">لو الطلب "استلام من الفرع"، مفيش سائق: البائع بيدوس "تم تسليم الطلب للزبون" بنفسه. واللوحات الملوّنة فوق كلها جزءك.</p>
+  </div>
+
+  <h3 class="sub">القاعدة الذهبية في جزءك</h3>
+  <div class="grid2">
+    <div class="card dark avoid"><h4>اللوحة بتعرض وبتبعت، والقاعدة هي اللي بتقرر</h4>
+      <p>كل زرار في لوحاتك بيبعت طلب لـ Supabase بتوكن المستخدم نفسه. القاعدة بتتأكد بنفسها: إنت صاحب العرض ده؟ إنت أدمن؟ الحالة دي ينفع تتغيّر؟ ولو لا، بترفض.</p>
+      <p style="margin-top:5px">يعني إخفاء زرار "الإدارة" عن غير الأدمن ده <b style="color:var(--lime)">للشكل بس</b>. الحماية الحقيقية جوه القاعدة (جزء أحمد رجب).</p></div>
+    <div class="card avoid"><h4><span class="dot"></span>الشاشة بتكلّم القاعدة إزاي</h4>
+      <div class="flow" style="margin-top:6px"><span>الزرار في اللوحة</span><i>←</i><span><bdi>window.db</bdi></span><i>←</i><span>Supabase (RLS + الدوال)</span><i>←</i><span>الجداول</span></div>
+      <ul style="margin-top:6px">
+        <li><b>قراءة وكتابة عادية:</b> <code>db.from("products").select()</code> و <code>.insert()</code> و <code>.update()</code>.</li>
+        <li><b>عمليات الأدمن:</b> دوال جوه القاعدة بننادي عليها بـ <code>db.rpc("admin_review_seller")</code>.</li>
+        <li><b>الاتصال نفسه</b> معمول مرة واحدة في <code>web/supabase.js</code> (جزء أحمد ممدوح).</li>
+      </ul></div>
+  </div>
+
+  <h3 class="sub">خارج جزءك، ابعت السؤال لمين</h3>
+  <table class="avoid">
+    <tbody>
+      <tr><td style="width:48%">نموذج "اقترح لي سعر" وتوقعات الفائض نفسهم (إزاي بيتحسبوا)</td><td><b>أحمد حاتم</b> · <code>pricing.js</code> و <code>ml/</code></td></tr>
+      <tr><td>ليه القاعدة رفضت، والصلاحيات (RLS)، ودوال الأدمن من جوه</td><td><b>أحمد رجب</b></td></tr>
+      <tr><td>الجداول وأعمدتها</td><td><b>أسماء أحمد</b></td></tr>
+      <tr><td>العلاقات بين الجداول، والطلب بيتقسم إزاي</td><td><b>أحمد ممدوح</b></td></tr>
+      <tr><td>صفحات الزبون (العروض، السلة، طلباتي)</td><td><b>أسماء</b></td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ======================= 2. الطوب ======================= -->
+<section class="new-page">
+  <span class="kicker">2 · الطوب اللي الكود متبني منه</span>
+  <h2 class="section-title">8 حاجات بتتكرر في التلات ملفات: افهمهم مرة، وهتفهم الباقي كله</h2>
+
+  <div class="grid2">
+    <div class="stack">
+      <div class="avoid"><h3 class="sub"><span class="n">1</span>الملف كله جوه دالة بتشتغل لوحدها</h3>
+        <script type="text/plain" class="src" data-file="seller.js" data-lines="6–10">
+(function () {
+  "use strict";
+  const $ = id => document.getElementById(id);
+  // ... كل كود اللوحة هنا
+})();</script>
+        <p>المتغيرات زي <code>seller</code> ما بتتسربش لباقي الموقع، و <code>"use strict"</code> بيطلّع الأخطاء بدري. و <code>$("x")</code> اختصار لـ <code>document.getElementById("x")</code>.</p></div>
+
+      <div class="avoid"><h3 class="sub"><span class="n">2</span>القاعدة بالإنجليزي، والشاشة بالعربي</h3>
+        <script type="text/plain" class="src" data-file="seller.js" data-lines="23–31">
+const FULFILLMENT = {
+  Pending: "جديد", Preparing: "قيد التحضير",
+  Ready: "جاهز", Completed: "تم التسليم", Cancelled: "ملغي"
+};
+const label = (map, key) => map[key] || key || "";</script>
+        <p>الحالة بتتخزن في القاعدة كلمة إنجليزي ثابتة، وده بيترجمها للعربي وقت العرض.</p></div>
+
+      <div class="avoid"><h3 class="sub"><span class="n">3</span>القراءة: جدول ومعاه الجداول المربوطة بيه</h3>
+        <script type="text/plain" class="src" data-file="seller.js" data-lines="251–261">
+const { data, error } = await window.db
+  .from("products")
+  .select(`product_id, product_name, status,
+           categories ( category_name ),
+           seller_locations ( location_name )`)
+  .eq("seller_id", seller.seller_id)
+  .order("product_id", { ascending: false })
+  .limit(100);</script>
+        <p>الأقواس جوه <code>select</code> بتجيب اسم الصنف واسم الفرع في نفس الطلب، عن طريق العلاقات بين الجداول.</p></div>
+    </div>
+
+    <div class="stack">
+      <div class="avoid"><h3 class="sub"><span class="n">4</span>الكتابة الآمنة: شرطين وبعدين نتأكد</h3>
+        <script type="text/plain" class="src" data-file="seller.js" data-lines="316–333">
+const { data, error } = await window.db
+  .from("products")
+  .update(values)
+  .eq("product_id", productId)
+  .eq("seller_id", seller.seller_id)   // عرضك إنت بس
+  .select("product_id");
+if (error) { showToast(friendlyError(error, "...")); return; }
+if (!data || !data.length) { showToast("ما اتعدلش العرض."); return; }</script>
+        <p>لو القاعدة منعت التعديل (مش عرضك مثلًا)، ساعات بترجع <b>صفر صفوف</b> من غير خطأ. عشان كده بنطلب <code>.select()</code> ونتأكد إن فيه صف اتعدل فعلًا.</p></div>
+
+      <div class="avoid"><h3 class="sub"><span class="n">5</span>عمليات الأدمن دوال جوه القاعدة</h3>
+        <script type="text/plain" class="src" data-file="admin.js" data-lines="302–307">
+const { error } = await window.db.rpc("admin_review_seller",
+  { p_seller_id: id, p_status: status });</script>
+        <p>الدالة بتتأكد إن اللي بينادي أدمن، وبتعمل التغيير كله مرة واحدة. أي حد تاني بترفضه.</p></div>
+
+      <div class="avoid"><h3 class="sub"><span class="n">6</span>زرار واحد بيسمع لكل الكروت</h3>
+        <script type="text/plain" class="src" data-file="seller.js" data-lines="340–345">
+$("offersList").addEventListener("click", event => {
+  const hide = event.target.closest("[data-hide]");
+  if (hide) updateOffer(Number(hide.dataset.hide), { status: "Hidden" }, "...");
+});</script>
+        <p>بدل ما نحط سامع على كل زرار، بنحط واحد على القايمة كلها. رقم العرض متخزن في الزرار نفسه <code>data-hide="12"</code>.</p></div>
+    </div>
+  </div>
+
+  <div class="grid2" style="margin-top:4px">
+    <div class="card avoid"><h4><span class="dot"></span>7 · <code>escapeHtml</code> في كل حاجة جاية من المستخدم</h4>
+      <p>اسم المحل أو العنوان ممكن حد يكتب فيه كود (<code>&lt;script&gt;</code>). قبل ما نحطه في الصفحة بنحوّله لنص عادي، فما يتنفذش. ده بيحمي من هجمة اسمها XSS.</p></div>
+    <div class="card avoid"><h4><span class="dot"></span>8 · رسايل الأخطاء بالعربي</h4>
+      <p><code>friendlyError(error)</code> في <code>app.js</code> بيترجم رسالة القاعدة لجملة مفهومة، و <code>showToast</code> بيعرضها تحت الشاشة. أمثلة من جزءك في آخر القسم 6.</p></div>
+  </div>
+</section>
+
+<!-- ======================= 3. لوحة البائع ======================= -->
+<section class="new-page">
+  <div class="board-head avoid">
+    <div class="pic" style="background-image:url(../../presentation/assets/seller.jpg)"></div>
+    <div class="t"><span class="kicker" style="color:var(--lime)">3 · لوحة البائع</span>
+      <h2>التاجر بينزّل عروضه ويجهّز طلباته</h2>
+      <p>كلها في <code style="background:rgba(255,255,255,.1);color:var(--lime);border-color:transparent">web/seller.js</code>، وبتفتح كنافذة فوق الموقع فيها 4 تبويبات.</p>
+      <div class="meta"><span class="l">عروضي</span><span>الطلبات</span><span>التوقعات</span><span>الفروع</span></div></div>
+  </div>
+
+  <h3 class="sub"><span class="n">3.1</span>مين يدخل اللوحة: <code>openSellerFlow</code></h3>
+  <div class="grid2">
+    <script type="text/plain" class="src" data-file="seller.js" data-lines="95–115">
+async function openSellerFlow() {
+  const userId = await window.frUserId();
+  if (!userId) {                // مش مسجّل دخول
+    showToast("سجّل الدخول الأول عشان تنضم كبائع.");
+    openAuthModal("login");
+    return;
+  }
+  seller = await fetchSeller();   // من جدول sellers
+  if (!seller) showApply(null);   // نموذج الانضمام
+  else if (seller.verification_status === "Verified")
+    await openDashboard();        // اللوحة
+  else showApply(seller);         // مستني أو مرفوض
+}</script>
+    <div class="stack">
+      <table class="avoid">
+        <thead><tr><th>حالة الحساب</th><th>بيشوف إيه</th></tr></thead>
+        <tbody>
+          <tr><td>مش مسجّل دخول</td><td>نافذة تسجيل الدخول</td></tr>
+          <tr><td>مالوش ملف بائع</td><td>نموذج "انضم كبائع" (الاسم، النوع، الوصف)</td></tr>
+          <tr><td><span class="tag o">Pending</span></td><td>"طلبك قيد المراجعة من الإدارة"</td></tr>
+          <tr><td><span class="tag o">Rejected</span></td><td>"للأسف تم رفض الطلب"</td></tr>
+          <tr><td><span class="tag">Verified</span></td><td>لوحة البائع كاملة</td></tr>
+        </tbody>
+      </table>
+      <p class="mini">طلب الانضمام بيتسجل بـ <code>db.from("sellers").insert({ user_id, business_name, business_type, description })</code> (السطور 147–152)، والحالة بتبدأ Pending لحد ما الأدمن يوثّق. والدالة دي متسجلة في <code>window.frOpenSellerFlow</code> عشان صفحة "حسابي" تناديها هي كمان.</p>
+    </div>
+  </div>
+
+  <h3 class="sub"><span class="n">3.2</span>التبويبات: <code>switchTab</code></h3>
+  <div class="grid2" style="grid-template-columns:1.35fr 1fr">
+  <script type="text/plain" class="src" data-file="seller.js" data-lines="191–204">
+function switchTab(name) {
+  // نظهر التبويب ده ونخفي الباقي، وبعدين:
+  if (name === "offers") loadOffers();
+  if (name === "orders") loadSellerOrders();
+  if (name === "forecast") loadForecast();
+  if (name === "locations") renderLocations();
+}</script>
+  <ul style="margin-top:8px">
+    <li>كل تبويب بيحمّل بياناته وقت ما يتفتح بس، فاللوحة بتفتح بسرعة.</li>
+    <li>أول ما اللوحة تفتح بتحمّل الأصناف والفروع مع بعض (<code>Promise.all</code>) وتفتح على "عروضي".</li>
+    <li>وبتعدّ الطلبات الجديدة للعلامة اللي على تبويب الطلبات.</li>
+  </ul>
+  </div>
+
+  <h3 class="sub"><span class="n">3.3</span>عروضي: إخفاء وإظهار وتعديل الكمية</h3>
+  <div class="grid2">
+    <script type="text/plain" class="src" data-file="seller.js" data-lines="353–373">
+const value = Number(answer);              // الكمية الجديدة
+if (!Number.isInteger(value) || value < 0 || value > 10000) {
+  showToast("اكتب رقم صحيح من 0 إلى 10000.");
+  return;
+}
+const values = { quantity_available: value };
+if (value === 0) {
+  values.status = "Sold Out";              // خلصت
+} else if (qty.dataset.status === "Sold Out" && qty.dataset.expired !== "1") {
+  values.status = "Available";             // رجعت تتباع
+}
+updateOffer(Number(qty.dataset.qty), values, "تم تعديل الكمية");</script>
+    <div class="stack">
+      <table class="avoid">
+        <thead><tr><th>حالة العرض</th><th>معناها</th><th>الأزرار</th></tr></thead>
+        <tbody>
+          <tr><td><span class="tag">Available</span> متاح</td><td>ظاهر للزبون</td><td>الكمية · إخفاء</td></tr>
+          <tr><td><span class="tag g">Hidden</span> مخفي</td><td>التاجر خفاه</td><td>الكمية · إظهار (لو لسه وقته ما خلصش والكمية أكبر من صفر)</td></tr>
+          <tr><td><span class="tag o">Sold Out</span> نفدت</td><td>الكمية بقت صفر</td><td>الكمية</td></tr>
+          <tr><td><span class="tag o">Expired</span> انتهى</td><td>وقته خلص</td><td>الكمية</td></tr>
+        </tbody>
+      </table>
+      <p class="mini">مفيش "حذف" للعرض: الإخفاء بيحافظ على الطلبات القديمة اللي فيها العرض ده. وبعد أي تعديل بنحمّل عروض اللوحة تاني، ونحدّث عروض الموقع (<code>loadProducts</code>) عشان الزبون يشوف التغيير على طول.</p>
+    </div>
+  </div>
+
+  <h3 class="sub new-page" style="margin-top:0"><span class="n">3.4</span>عرض جديد: الفحص قبل ما نبعت</h3>
+  <div class="grid2">
+    <table class="avoid">
+      <thead><tr><th style="width:30%">الخانة</th><th>الشرط</th></tr></thead>
+      <tbody>
+        <tr><td>اسم المنتج</td><td>حرفين على الأقل</td></tr>
+        <tr><td>السعر الأصلي</td><td>أكبر من صفر</td></tr>
+        <tr><td>السعر بعد الخصم</td><td>من صفر لحد السعر الأصلي</td></tr>
+        <tr><td>الكمية</td><td>رقم صحيح من 1 لـ 10000</td></tr>
+        <tr><td>ينتهي في</td><td>وقت في المستقبل</td></tr>
+        <tr><td>آخر موعد للاستلام</td><td>اختياري، ولازم يكون قبل وقت الانتهاء</td></tr>
+        <tr><td>رابط الصورة</td><td>اختياري، ولازم يبدأ بـ http أو https</td></tr>
+        <tr><td>الفرع</td><td>لازم يكون عندك فرع نشط، وإلا بنوديك تبويب الفروع الأول</td></tr>
+      </tbody>
+    </table>
+    <script type="text/plain" class="src" data-file="seller.js" data-lines="545–568">
+const { data: product, error } = await window.db
+  .from("products")
+  .insert({
+    seller_id: seller.seller_id,
+    location_id: Number($("offerLocation").value),
+    category_id: Number($("offerCategory").value),
+    product_name: name,
+    original_price: original,
+    discounted_price: discounted,
+    quantity_available: quantity,
+    expiry_datetime: expiry.toISOString(),
+    status: "Available"
+  })
+  .select("product_id")
+  .single();                           // رقم العرض الجديد
+if (imageUrl) {
+  await window.db.from("product_images")
+    .insert({ product_id: product.product_id, image_url: imageUrl, is_primary: true });
+}</script>
+  </div>
+  <p class="mini">الفحص في الشاشة عشان الرسالة تطلع بسرعة وبالعربي. والقاعدة كمان عندها قواعدها، فلو حد عدّى الشاشة القاعدة ترفض.</p>
+
+  <h3 class="sub"><span class="n">3.5</span>"اقترح لي سعر": الشاشة بتسأل النموذج وبتعرض اختيارين</h3>
+  <div class="grid2">
+    <div class="stack">
+      <script type="text/plain" class="src" data-file="seller.js" data-lines="441–448 · 484–490">
+const result = await window.FRPricing.suggest({
+  sellerId: seller.seller_id,
+  sellerType: seller.business_type,
+  category: category?.category_name,
+  originalPrice: original,
+  quantity: Math.min(Math.round(quantity), 10000),
+  expiry
+});
+// بيرجّع اختيارين: max_revenue و max_rescue
+
+// لو غيّرت السعر أو الكمية أو الوقت: نحسب تاني بعد 300ms
+["offerOriginal", "offerQuantity", "offerExpiry", "offerCategory"].forEach(id => {
+  $(id).addEventListener("input", () => {
+    clearTimeout(smartTimer);
+    smartTimer = setTimeout(() => runSmartPrice({ quiet: true }), 300);
+  });
+});</script>
+      <ul>
+        <li><b>أعلى دخل</b>: الخصم اللي يجيب أكبر فلوس للتاجر.</li>
+        <li><b>أقصى إنقاذ</b>: الخصم اللي يبيع أكبر كمية من الأكل.</li>
+        <li>الضغط على أي اختيار بيكتب السعر في "السعر بعد الخصم"، <b>والقرار في الآخر للتاجر</b>.</li>
+        <li>الـ 300ms دي اسمها debounce: ما نحسبش مع كل حرف، نستنى لحد ما يقف عن الكتابة.</li>
+      </ul>
+    </div>
+    <div class="shot avoid"><img src="../../presentation/assets/site-seller-pricing.png" alt=""></div>
+  </div>
+  <p class="mini">النموذج نفسه (<code>pricing.js</code>) جزء أحمد حاتم. جزءك هو الشاشة اللي بتبعتله البيانات وبتعرض الرد.</p>
+</section>
+
+<section class="new-page">
+  <h3 class="sub" style="margin-top:0"><span class="n">3.6</span>التوقعات: كام هيفضل من كل صنف الأسبوع الجاي</h3>
+  <div class="grid2">
+    <div class="stack">
+      <script type="text/plain" class="src" data-file="seller.js" data-lines="607–613">
+const { data, error } = await window.db
+  .from("surplus_forecasts")
+  .select("forecast_date, category_id, predicted, low, high, generated_at, categories ( category_name )")
+  .eq("seller_id", seller.seller_id)   // محلك بس
+  .gte("forecast_date", todayIso())    // من النهارده
+  .order("forecast_date", { ascending: true });</script>
+      <p>من الصفوف دي الشاشة بتحسب:</p>
+      <ul>
+        <li><b>3 أرقام فوق:</b> إجمالي الفائض المتوقع، وأعلى يوم، وأكتر صنف هيفيض.</li>
+        <li><b>أعمدة:</b> الفائض المتوقع كل يوم لكل الأصناف.</li>
+        <li><b>جدول ملوّن:</b> صنف × يوم، وكل ما الرقم يكبر اللون يغمق. ولو وقفت بالماوس على الرقم بيظهر النطاق (low–high).</li>
+      </ul>
+      <script type="text/plain" class="src" data-file="seller.js" data-lines="713–722">
+// الضغط على رقم: نجهّز عرض بالكمية دي
+let expiry = new Date(`${dateIso}T22:00:00`); // 10 بالليل
+if (expiry.getTime() < Date.now() + 30 * 60000)
+  expiry = new Date(Date.now() + 3 * 3600000); // أو بعد 3 ساعات
+$("offerCategory").value = String(categoryId);
+$("offerQuantity").value = String(Math.round(quantity));</script>
+    </div>
+    <div class="shot avoid"><img src="../../presentation/assets/site-seller-forecast.png" alt=""></div>
+  </div>
+  <p class="mini">الجدول ده بيتملا كل يوم من سكريبت التوقع (جزء أحمد حاتم)، والقاعدة بتخلّي كل تاجر يقرا توقعات محله بس.</p>
+
+  <h3 class="sub"><span class="n">3.7</span>الفروع: لازم فرع قبل أي عرض</h3>
+  <div class="grid2">
+    <script type="text/plain" class="src" data-file="seller.js" data-lines="792–813">
+if ((lat === null) !== (lng === null)) { // الاتنين أو ولا واحد
+  message.textContent = "اكتب خط العرض وخط الطول مع بعض، أو سيبهم فاضيين.";
+  return;
+}
+if (lat !== null && (!(lat >= -90 && lat <= 90) || !(lng >= -180 && lng <= 180))) {
+  message.textContent = "الإحداثيات غير صحيحة.";
+  return;
+}
+await window.db.from("seller_locations").insert({
+  seller_id: seller.seller_id, location_name: name, city,
+  latitude: lat, longitude: lng, is_active: true
+});</script>
+    <ul>
+      <li>كل عرض بيتاخد من فرع، فزرار "عرض جديد" بيوديك تبويب الفروع لو مفيش فرع نشط.</li>
+      <li>زرار "حدد موقعي" بيستخدم <code>navigator.geolocation</code> ويملا خط العرض والطول.</li>
+      <li>الإحداثيات هي اللي بتخلّي "الأقرب ليّا" في صفحة الزبون يحسب المسافة.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="new-page">
+  <h3 class="sub" style="margin-top:0"><span class="n">3.8</span>الطلبات: خطوة خطوة لحد التسليم</h3>
+  <div class="grid2">
+    <div class="stack">
+      <script type="text/plain" class="src" data-file="seller.js" data-lines="833–848">
+const NEXT_STEP = {
+  Pending:   { to: "Preparing", text: "ابدأ التجهيز" },
+  Preparing: { to: "Ready",     text: "الطلب جاهز" }
+};
+
+async function refreshOrdersBadge() { // عدد الجديد
+  const { count } = await window.db
+    .from("seller_orders")
+    .select("seller_order_id", { count: "exact", head: true })
+    .eq("seller_id", seller.seller_id)
+    .eq("fulfillment_status", "Pending");
+}</script>
+      <p class="mini"><code>head: true</code> معناها "هات العدد بس من غير الصفوف"، فالطلب خفيف جدًا.</p>
+      <script type="text/plain" class="src" data-file="seller.js" data-lines="854–865">
+const { data } = await window.db
+  .from("seller_orders")   // جزء محلك
+  .select(`seller_order_id, fulfillment_method, fulfillment_status,
+           items_subtotal, delivery_fee, created_at,
+           orders ( order_number, customer_notes ),
+           order_items ( quantity, unit_price, products ( product_name ) ),
+           addresses ( city, district, street, building_number )`)
+  .eq("seller_id", seller.seller_id)
+  .order("created_at", { ascending: false })
+  .limit(50);</script>
+    </div>
+    <div class="stack">
+      <table class="avoid">
+        <thead><tr><th>الحالة دلوقتي</th><th>الزرار اللي بيظهر</th></tr></thead>
+        <tbody>
+          <tr><td><span class="tag o">Pending</span> جديد</td><td>"ابدأ التجهيز"</td></tr>
+          <tr><td><span class="tag o">Preparing</span> قيد التحضير</td><td>"الطلب جاهز"</td></tr>
+          <tr><td><span class="tag">Ready</span> + استلام</td><td>"تم تسليم الطلب للزبون"</td></tr>
+          <tr><td><span class="tag">Ready</span> + توصيل</td><td>مفيش زرار: "في انتظار السائق، والطلب هيكتمل أوتوماتيك بعد التوصيل"</td></tr>
+          <tr><td>Completed / Cancelled</td><td>مفيش أزرار</td></tr>
+        </tbody>
+      </table>
+      <script type="text/plain" class="src" data-file="seller.js" data-lines="948–953">
+await window.db
+  .from("seller_orders")
+  .update({ fulfillment_status: button.dataset.to })
+  .eq("seller_order_id", Number(button.dataset.advance))
+  .eq("seller_id", seller.seller_id)     // طلب محلك بس
+  .select("seller_order_id");</script>
+      <div class="card soft avoid"><h4><span class="dot"></span>ليه بنستخدم <code>seller_orders</code> مش <code>orders</code>؟</h4>
+        <p>الزبون ممكن يطلب من كذا محل في سلة واحدة. كل محل بيشوف ويجهّز الجزء بتاعه بس، وحالة طلب الزبون والدفع الكاش بيتحدّثوا لوحدهم وراه. (تفاصيل العلاقات عند أحمد ممدوح.)</p></div>
+    </div>
+  </div>
+  <p class="mini">الشاشة بتعرض الخطوة الجاية بس، فمفيش طريقة من اللوحة ترجّع طلب لحالة قبلها. والـ API كمان بيرفض الرجوع لورا (<code>FLOW</code> في <code>api/app/routers/seller.py</code>).</p>
+</section>
+
+<!-- ======================= 4. وضع السائق ======================= -->
+<section class="new-page">
+  <div class="board-head avoid">
+    <div class="pic" style="background-image:url(../../presentation/assets/driver.jpg)"></div>
+    <div class="t"><span class="kicker" style="color:var(--lime)">4 · وضع السائق</span>
+      <h2>السائق بيستلم التوصيلة ويحدّث حالتها</h2>
+      <p>جوه صفحة "حسابي" في <code style="background:rgba(255,255,255,.1);color:var(--lime);border-color:transparent">web/account.js</code> (السطور 674–906)، مش لوحة منفصلة.</p>
+      <div class="meta"><span class="l">الانضمام</span><span>حالتي</span><span>التوصيلات</span></div></div>
+  </div>
+
+  <h3 class="sub"><span class="n">4.1</span>تلات حالات للشاشة: <code>renderDriverPanel</code></h3>
+  <div class="grid3">
+    <div class="card avoid"><h4><span class="dot"></span>مالوش ملف سائق</h4><p>نموذج "انضم كسائق توصيل": الاسم، والموبايل، ووسيلة التوصيل.</p></div>
+    <div class="card avoid"><h4><span class="dot"></span>Pending أو Rejected</h4><p>رسالة "قيد المراجعة من الإدارة" أو "تم رفض الطلب".</p></div>
+    <div class="card avoid"><h4><span class="dot"></span>Verified</h4><p>حالتي (متاح، مشغول، مش متاح) + التوصيلات (الجارية والمنتهية).</p></div>
+  </div>
+
+  <div class="grid2" style="margin-top:4px">
+    <div class="stack">
+      <h3 class="sub"><span class="n">4.2</span>طلب الانضمام</h3>
+      <script type="text/plain" class="src" data-file="account.js" data-lines="749–763">
+if (!/^[0-9+\s-]{7,20}$/.test(phone)) {   // من 7 لـ 20 رمز
+  say(message, "اكتب رقم موبايل صحيح.");
+  return;
+}
+await window.db.from("delivery_drivers").insert({
+  user_id: profile.user_id,
+  full_name: name,
+  phone,
+  vehicle_type: $("acDriverVehicle").value
+});</script>
+      <h3 class="sub"><span class="n">4.3</span>حالتي: متاح أو مشغول</h3>
+      <script type="text/plain" class="src" data-file="account.js" data-lines="781–791">
+const { data, error } = await window.db
+  .from("delivery_drivers")
+  .update({ availability_status: event.target.value })
+  .eq("driver_id", driver.driver_id)
+  .select("driver_id");
+if (error || !data || !data.length) {
+  event.target.value = driver.availability_status; // نرجّع القديم
+  return;
+}</script>
+      <p class="mini">الأدمن بيشوف الحالة دي وهو بيعيّن، والسائق اللي مش متاح بيظهرله "(مش متاح)" جنب اسمه.</p>
+    </div>
+    <div class="stack">
+      <h3 class="sub"><span class="n">4.4</span>التوصيلات وأزرارها</h3>
+      <script type="text/plain" class="src" data-file="account.js" data-lines="839–845">
+if (d.delivery_status === "Assigned") {
+  actions = btn(d, "Picked Up", "استلمت الطلب من البائع", "primary");
+} else if (d.delivery_status === "Picked Up") {
+  actions = btn(d, "In Transit", "أنا في الطريق", "outline")
+          + btn(d, "Delivered", "تم التسليم", "primary");
+} else if (d.delivery_status === "In Transit") {
+  actions = btn(d, "Delivered", "تم التسليم", "primary")
+          + btn(d, "Failed", "تعذر التوصيل", "danger");
+}</script>
+      <script type="text/plain" class="src" data-file="account.js" data-lines="885–895">
+if (to === "Delivered" && !window.confirm("اتأكد إنك سلّمت الطلب للزبون.")) return;
+if (to === "Failed" && !window.confirm("هتسجّل إن التوصيل ما تمش. متأكد؟")) return;
+await window.db
+  .from("deliveries")
+  .update({ delivery_status: to })
+  .eq("delivery_id", Number(button.dataset.delivery))
+  .eq("driver_id", driver.driver_id)      // توصيلاتك إنت بس
+  .select("delivery_id");</script>
+      <ul>
+        <li>كل توصيلة فيها <b>استلم من</b> (المحل وفرعه) و<b>سلّم إلى</b> (عنوان الزبون وملاحظاته)، من جداول مربوطة في نفس الطلب.</li>
+        <li><b>الجارية</b>: Assigned و Picked Up و In Transit. <b>المنتهية</b>: الباقي.</li>
+        <li>القاعدة بترفض أي قفزة غلط في الحالة (رسالة "مش ممكن تغيّر الحالة بالشكل ده").</li>
+        <li>لما السائق يدوس "تم التسليم"، طلب المحل بيكتمل لوحده.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= 5. لوحة الإدارة ======================= -->
+<section class="new-page">
+  <div class="board-head avoid">
+    <div class="pic" style="background-image:url(../../presentation/assets/admin.jpg)"></div>
+    <div class="t"><span class="kicker" style="color:var(--lime)">5 · لوحة الإدارة</span>
+      <h2>الأدمن بيتابع الأثر ويوثّق ويعيّن ويرد الفلوس</h2>
+      <p>كلها في <code style="background:rgba(255,255,255,.1);color:var(--lime);border-color:transparent">web/admin.js</code>، و 5 تبويبات كلها بتكلّم دوال جوه القاعدة.</p>
+      <div class="meta"><span class="l">نظرة عامة</span><span>التجار</span><span>السواقين</span><span>التوصيلات</span><span>الاستردادات</span></div></div>
+  </div>
+
+  <div class="grid2">
+    <div class="stack">
+      <h3 class="sub"><span class="n">5.1</span>مين يشوف زرار الإدارة: <code>checkAdmin</code></h3>
+      <script type="text/plain" class="src" data-file="admin.js" data-lines="36–57">
+async function checkAdmin() {
+  adminButton.classList.add("hidden");
+  const { data: auth } = await window.db.auth.getUser();
+  if (!auth?.user) return;
+  const { data } = await window.db
+    .from("users").select("role")
+    .eq("auth_id", auth.user.id).limit(1);
+  if (data && data[0] && data[0].role === "Admin")
+    adminButton.classList.remove("hidden");
+}
+window.db.auth.onAuthStateChange(() => setTimeout(checkAdmin, 0));</script>
+      <p class="mini">بنتأكد تاني مع كل تسجيل دخول أو خروج. وتاني: ده إخفاء للزرار بس، والدوال نفسها بترفض أي حد مش أدمن.</p>
+
+      <h3 class="sub"><span class="n">5.2</span>الأرقام: دالة واحدة بترجّع كل حاجة</h3>
+      <script type="text/plain" class="src" data-file="admin.js" data-lines="103–126">
+const { data } = await window.db.rpc("admin_impact_stats");
+stats = data;
+setBadge("badgeSellers", stats.pending_sellers);          // العلامات على التبويبات
+setBadge("badgeDrivers", stats.pending_drivers);
+setBadge("badgeDeliveries", stats.unassigned_deliveries);
+setBadge("badgeRefunds", stats.pending_refunds);</script>
+    </div>
+    <div class="stack">
+      <table class="avoid" style="margin-top:12px">
+        <thead><tr><th>الرقم في الشاشة</th><th>الحقل اللي راجع</th></tr></thead>
+        <tbody>
+          <tr><td>قطعة أكل اتنقذت</td><td><code>items_rescued</code></td></tr>
+          <tr><td>وفّرها الزبائن</td><td><code>money_saved</code></td></tr>
+          <tr><td>طلب مكتمل / جاري / ملغي</td><td><code>orders_completed</code> <code>orders_active</code> <code>orders_cancelled</code></td></tr>
+          <tr><td>عرض متاح دلوقتي</td><td><code>active_offers</code></td></tr>
+          <tr><td>تاجر موثّق / عميل</td><td><code>verified_sellers</code> <code>customers</code></td></tr>
+          <tr><td>قطعة محجوزة</td><td><code>items_reserved</code></td></tr>
+          <tr><td>متوسط التقييم</td><td><code>avg_rating</code> <code>reviews_count</code></td></tr>
+          <tr><td>أعمدة آخر 7 أيام</td><td><code>daily_orders</code></td></tr>
+          <tr><td>"محتاج انتباهك"</td><td><code>pending_sellers</code> <code>pending_drivers</code> <code>unassigned_deliveries</code> <code>pending_refunds</code></td></tr>
+        </tbody>
+      </table>
+      <div class="card soft avoid"><h4><span class="dot"></span>"محتاج انتباهك"</h4>
+        <p>قايمة بالحاجات المعلّقة بس (اللي عددها أكبر من صفر)، والضغط على أي واحدة بيفتح التبويب بتاعها. لو مفيش: "كل حاجة تمام".</p></div>
+      <p class="mini">"اتنقذت" محسوبة من الطلبات <b>المكتملة</b> بس، عشان الرقم يبقى أكل وصل فعلًا مش مجرد حجز.</p>
+    </div>
+  </div>
+</section>
+
+<section class="new-page">
+  <div class="stack" style="gap:0">
+    <div class="stack">
+      <h3 class="sub" style="margin-top:0"><span class="n">5.3</span>توثيق التجار والسواقين</h3>
+      <script type="text/plain" class="src" data-file="admin.js" data-lines="212–219 · 297–307">
+function reviewButtons(kind, id, status) {
+  if (status === "Pending") return approve + reject;     // توثيق + رفض
+  if (status === "Verified") return reject               // إلغاء التوثيق
+    .replace(">رفض<", ">إلغاء التوثيق<");
+  return approve;                                       // المرفوض ممكن يتوثّق
+}
+
+async function review(kind, id, status) {
+  if (!window.confirm("متأكد؟")) return;
+  await window.db.rpc(
+    kind === "seller" ? "admin_review_seller" : "admin_review_driver",
+    kind === "seller" ? { p_seller_id: id, p_status: status }
+                      : { p_driver_id: id, p_status: status });
+  await loadStats();                    // العلامات تتحدّث
+}</script>
+      <p>فوق كل قايمة 3 فلاتر: قيد المراجعة، وموثّق، ومرفوض. والتاجر بيظهر معاه اسم صاحبه وإيميله وموبايله من جدول <code>users</code>.</p>
+    </div>
+    <div class="stack">
+      <h3 class="sub"><span class="n">5.4</span>تعيين سائق لكل توصيلة</h3>
+      <script type="text/plain" class="src" data-file="admin.js" data-lines="341–365 · 404–407">
+const [deliveries, drivers] = await Promise.all([
+  window.db.from("deliveries")
+    .select(`delivery_id, addresses ( city, district, street ),
+             seller_orders ( fulfillment_status, orders ( order_number ),
+                             sellers ( business_name ) )`)
+    .eq("delivery_status", "Unassigned"),
+  window.db.from("delivery_drivers")
+    .select("driver_id, full_name, availability_status")
+    .eq("verification_status", "Verified")
+]);
+const open = deliveries.data
+  .filter(d => d.seller_orders?.fulfillment_status !== "Cancelled");
+
+await window.db.rpc("admin_assign_driver",
+  { p_delivery_id: deliveryId, p_driver_id: Number(select.value) });</script>
+      <ul>
+        <li>الطلبين بيتبعتوا <b>مع بعض</b> (<code>Promise.all</code>) فالتبويب بيفتح أسرع.</li>
+        <li>التوصيلات اللي طلبها اتلغى بتتشال من القايمة.</li>
+        <li>لكل توصيلة: من (المحل) وإلى (العنوان) وقايمة السواقين الموثّقين.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3 class="sub"><span class="n">5.5</span>الاستردادات</h3>
+  <div class="grid2">
+    <script type="text/plain" class="src" data-file="admin.js" data-lines="426–432 · 462–468">
+const { data } = await window.db
+  .from("refunds")
+  .select(`refund_id, amount, reason, created_at,
+           payments ( payment_method, orders ( order_number ) )`)
+  .eq("refund_status", "Pending");
+
+if (!window.confirm("اتأكد إنك رديت المبلغ للزبون فعلًا قبل ما تأكد.")) return;
+await window.db.rpc("admin_complete_refund", { p_refund_id: refundId });</script>
+    <div class="card avoid"><h4><span class="dot"></span>الاسترداد بييجي منين؟</h4>
+      <p>لما زبون يلغي طلب كان اتدفع، دالة الإلغاء بتسجّل طلب استرداد حالته Pending. الأدمن بيرد الفلوس فعلًا، وبعدين يدوس "تم رد المبلغ" فالحالة تبقى Completed.</p>
+      <p class="mini" style="margin-top:4px">الفلوس مش بتترد أوتوماتيك لأن الدفع دلوقتي كاش. الزرار ده تسجيل إن الأدمن رجّعها.</p></div>
+  </div>
+</section>
+
+<!-- ======================= 6. الحالات ======================= -->
+<section class="new-page">
+  <span class="kicker">6 · الحالات ومين بيغيّرها</span>
+  <h2 class="section-title">4 حاجات ليها حالات، وكل خطوة ليها صاحب</h2>
+
+  <div class="card avoid"><h4><span class="dot"></span>العرض <code>products.status</code></h4>
+    <div class="flow"><span class="on">Available متاح</span><i>⇄</i><span>Hidden مخفي</span><small>(التاجر: إخفاء / إظهار)</small></div>
+    <div class="flow"><span class="on">Available</span><i>←</i><span class="bad">Sold Out نفدت</span><small>(التاجر خلّى الكمية صفر، وترجع متاحة لو زوّدها والوقت لسه ما خلصش)</small></div>
+    <div class="flow"><span class="on">Available</span><i>←</i><span class="bad">Expired انتهى</span><small>(القاعدة لوحدها كل 5 دقايق لما الوقت يخلص)</small></div>
+  </div>
+
+  <div class="card avoid" style="margin-top:8px"><h4><span class="dot"></span>طلب المحل <code>seller_orders.fulfillment_status</code></h4>
+    <div class="flow"><span>Pending جديد</span><i>←</i><span>Preparing قيد التحضير</span><i>←</i><span>Ready جاهز</span><i>←</i><span class="on">Completed تم التسليم</span></div>
+    <p class="mini">الخطوات التلاتة الأولى التاجر. الأخيرة: التاجر لو استلام، أو لوحدها لما السائق يسلّم لو توصيل. و <span class="tag o">Cancelled</span> من الزبون، وده مسموح بس وهو لسه Pending.</p>
+  </div>
+
+  <div class="card avoid" style="margin-top:8px"><h4><span class="dot"></span>التوصيلة <code>deliveries.delivery_status</code></h4>
+    <div class="flow"><span>Unassigned</span><i>←</i><span>Assigned</span><small>(الأدمن)</small><i>←</i><span>Picked Up</span><i>←</i><span>In Transit</span><i>←</i><span class="on">Delivered</span><small>أو</small><span class="bad">Failed</span></div>
+    <p class="mini">من Assigned لآخرها السائق. وممكن من Picked Up على Delivered على طول. والقاعدة بترفض أي قفزة تانية.</p>
+  </div>
+
+  <div class="card avoid" style="margin-top:8px"><h4><span class="dot"></span>التوثيق <code>verification_status</code> (للتجار والسواقين)</h4>
+    <div class="flow"><span>Pending</span><i>←</i><span class="on">Verified</span><small>أو</small><span class="bad">Rejected</span><small>(الأدمن)</small></div>
+    <p class="mini">والأدمن يقدر يلغي توثيق موثّق (يبقى Rejected)، أو يوثّق واحد كان مرفوض.</p>
+  </div>
+
+  <div class="card warn avoid" style="margin-top:10px"><h4><span class="dot"></span>لو اتسألت "إيه اللي بيمنع التاجر يلعب في طلب مش بتاعه؟"</h4>
+    <p>تلات طبقات: (1) الشاشة بتعرض طلبات محله بس وبتبعت <code>.eq("seller_id", ...)</code> مع كل تعديل. (2) قواعد RLS في القاعدة بتسمح لكل تاجر بصفوف محله بس، حتى لو حد بعت الطلب من برّه الشاشة. (3) لو التعديل ما لمسش أي صف، الشاشة بتقول "ما اتحدثش الطلب" بدل ما تقول تم.</p>
+  </div>
+
+  <h3 class="sub">رسايل القاعدة اللي ممكن تظهر في جزءك</h3>
+  <table class="avoid">
+    <thead><tr><th style="width:42%">رسالة القاعدة (إنجليزي)</th><th>اللي بيظهر للمستخدم</th></tr></thead>
+    <tbody>
+      <tr><td><code>driver not found or not verified</code></td><td>السائق غير موجود أو غير موثّق.</td></tr>
+      <tr><td><code>delivery not found or already in progress</code></td><td>التوصيلة اتعيّنت قبل كده أو بدأت بالفعل.</td></tr>
+      <tr><td><code>refund not found or already processed</code></td><td>الاسترداد تم قبل كده أو غير موجود.</td></tr>
+      <tr><td><code>Invalid delivery status change</code></td><td>مش ممكن تغيّر الحالة بالشكل ده.</td></tr>
+      <tr><td><code>duplicate key</code></td><td>العملية دي اتعملت قبل كده. (مثلًا طلب انضمام مرتين)</td></tr>
+      <tr><td><code>violates foreign key</code></td><td>ده مرتبط ببيانات تانية (زي طلب قديم) فمش ممكن يتحذف.</td></tr>
+      <tr><td><code>row-level security</code> / <code>permission denied</code></td><td>مش مسموحلك بالعملية دي.</td></tr>
+    </tbody>
+  </table>
+  <p class="mini" style="margin-top:4px">الترجمة دي في <code>errorTranslations</code> في أول <code>web/app.js</code>.</p>
+</section>
+
+<!-- ======================= 7. كل عملية ======================= -->
+<section class="new-page">
+  <span class="kicker">7 · كل عملية بتكلّم القاعدة</span>
+  <h2 class="section-title">جدول واحد فيه كل حاجة جزءك بيعملها في القاعدة</h2>
+  <table>
+    <thead><tr><th style="width:13%">اللوحة</th><th style="width:34%">العملية</th><th style="width:31%">الجدول أو الدالة</th><th>النوع</th></tr></thead>
+    <tbody>
+      <tr><td rowspan="12"><b>البائع</b></td><td>أعرف أنا تاجر ولا لأ</td><td><code>sellers</code></td><td>قراءة</td></tr>
+      <tr><td>طلب انضمام</td><td><code>sellers</code></td><td>إضافة</td></tr>
+      <tr><td>الأصناف والفروع للقوايم</td><td><code>categories</code> <code>seller_locations</code></td><td>قراءة</td></tr>
+      <tr><td>عروضي</td><td><code>products</code> + الصنف والفرع</td><td>قراءة</td></tr>
+      <tr><td>إخفاء / إظهار / الكمية</td><td><code>products</code></td><td>تعديل</td></tr>
+      <tr><td>عرض جديد + صورته</td><td><code>products</code> <code>product_images</code></td><td>إضافة</td></tr>
+      <tr><td>اقترح لي سعر</td><td>نموذج جوه المتصفح (<code>FRPricing</code>)</td><td>من غير قاعدة</td></tr>
+      <tr><td>التوقعات</td><td><code>surplus_forecasts</code> + الصنف</td><td>قراءة</td></tr>
+      <tr><td>فرع جديد</td><td><code>seller_locations</code></td><td>إضافة</td></tr>
+      <tr><td>عدد الطلبات الجديدة</td><td><code>seller_orders</code> (العدد بس)</td><td>قراءة</td></tr>
+      <tr><td>الطلبات</td><td><code>seller_orders</code> + الطلب والمنتجات والعنوان</td><td>قراءة</td></tr>
+      <tr><td>تقديم الطلب خطوة</td><td><code>seller_orders</code></td><td>تعديل</td></tr>
+      <tr><td rowspan="4"><b>السائق</b></td><td>أعرف أنا سائق ولا لأ</td><td><code>delivery_drivers</code></td><td>قراءة</td></tr>
+      <tr><td>طلب انضمام</td><td><code>delivery_drivers</code></td><td>إضافة</td></tr>
+      <tr><td>حالتي (متاح / مشغول)</td><td><code>delivery_drivers</code></td><td>تعديل</td></tr>
+      <tr><td>توصيلاتي + تحديث حالتها</td><td><code>deliveries</code> + العنوان والمحل والفرع</td><td>قراءة وتعديل</td></tr>
+      <tr><td rowspan="8"><b>الإدارة</b></td><td>أنا أدمن؟</td><td><code>users.role</code></td><td>قراءة</td></tr>
+      <tr><td>الأرقام والعلامات</td><td><code>admin_impact_stats()</code></td><td>دالة</td></tr>
+      <tr><td>قايمة التجار / السواقين</td><td><code>sellers</code> + <code>users</code> · <code>delivery_drivers</code></td><td>قراءة</td></tr>
+      <tr><td>توثيق / رفض</td><td><code>admin_review_seller()</code> <code>admin_review_driver()</code></td><td>دالة</td></tr>
+      <tr><td>التوصيلات المستنية + السواقين</td><td><code>deliveries</code> <code>delivery_drivers</code></td><td>قراءة</td></tr>
+      <tr><td>تعيين سائق</td><td><code>admin_assign_driver()</code></td><td>دالة</td></tr>
+      <tr><td>الاستردادات المعلّقة</td><td><code>refunds</code> + الدفع والطلب</td><td>قراءة</td></tr>
+      <tr><td>تأكيد الاسترداد</td><td><code>admin_complete_refund()</code></td><td>دالة</td></tr>
+    </tbody>
+  </table>
+
+</section>
+
+<!-- ======================= 8. الديمو والتمرين والأسئلة ======================= -->
+<section class="new-page">
+  <span class="kicker">8 · الديمو والتمرين</span>
+  <h2 class="section-title">تقول إيه، وتعرض إيه، في دقيقتين ونص</h2>
+  <div class="grid2">
+    <div class="card avoid say"><h4><span class="dot"></span>اللي هتقوله (الشريحة 14)</h4>
+      <ul>
+        <li>"التاجر بيفتح لوحته بعد ما <b>الأدمن يوثّقه</b>، يضيف فرع، وبعدين ينشر عرض في دقيقة."</li>
+        <li>"وهو بيضيف العرض بيدوس <b>اقترح لي سعر</b>، والنموذج بيدّيله اختيارين: أعلى دخل، أو أقصى إنقاذ للأكل. والقرار ليه."</li>
+        <li>"تبويب <b>التوقعات</b> بيقوله هيفضل معاه كام من كل صنف الأسبوع الجاي، ودوسة على الرقم بتجهّز العرض."</li>
+        <li>"الطلب بيمشي في اتجاه واحد: جديد، تحضير، جاهز، تسليم. والسائق لما يسلّم، الطلب بيكتمل لوحده."</li>
+        <li>"الأدمن عنده أرقام الأثر، وكل حاجة محتاجة قرار في مكان واحد."</li>
+      </ul></div>
+    <div class="card dark avoid"><h4>الديمو اللايف</h4>
+      <ol>
+        <li>حساب البائع ← لوحة البائع ← عروضي ← "+ عرض جديد".</li>
+        <li>السعر 28، الكمية 30، ينتهي بعد 5 ساعات ← "اقترح لي سعر" ← "أعلى دخل" (السعر بيتملا لوحده).</li>
+        <li>تبويب التوقعات ← دوس على رقم ← نموذج العرض بيتجهّز بالكمية.</li>
+        <li>تبويب الطلبات ← "ابدأ التجهيز" على طلب جديد.</li>
+        <li>حساب الأدمن ← نظرة عامة ← "محتاج انتباهك" ← توثيق تاجر مستني.</li>
+      </ol>
+      <p style="margin-top:6px;color:#cfe0d6">خطة بديلة: لو النت وقع، اعرض صور الشاشات اللي في الملف ده، أو الفيديو الاحتياطي.</p></div>
+  </div>
+
+  <h3 class="sub">الحسابات اللي لازم تبقى جاهزة</h3>
+  <table class="avoid">
+    <thead><tr><th style="width:20%">الحساب</th><th>إزاي يتعمل</th></tr></thead>
+    <tbody>
+      <tr><td><b>بائع موثّق</b></td><td>حساب جديد ← "انضم كبائع" ← الأدمن يوثّقه ← تضيف فرع (بالإحداثيات).</td></tr>
+      <tr><td><b>سائق موثّق</b></td><td>حساب جديد ← حسابي ← سائق ← "إرسال طلب الانضمام" ← الأدمن يوثّقه.</td></tr>
+      <tr><td><b>أدمن</b></td><td>من Supabase: جدول <code>users</code> ← عمود <code>role</code> ← <code>Admin</code> للحساب ده (مع أحمد رجب).</td></tr>
+      <tr><td><b>طلب جاهز للديمو</b></td><td>من حساب زبون: اطلب من محل البائع (مرة استلام ومرة توصيل) قبل المناقشة.</td></tr>
+    </tbody>
+  </table>
+
+  <h3 class="sub">تمرين بإيدك قبل المناقشة</h3>
+  <div class="grid2">
+    <div class="card soft avoid"><h4><span class="dot"></span>تمرين 1: دورة طلب كاملة (توصيل)</h4>
+      <ol>
+        <li>زبون: اطلب من محلك بالتوصيل.</li>
+        <li>بائع: ابدأ التجهيز ← الطلب جاهز.</li>
+        <li>أدمن: التوصيلات ← اختار السائق ← تعيين.</li>
+        <li>سائق: استلمت ← أنا في الطريق ← تم التسليم.</li>
+        <li>بائع: افتح الطلبات تاني.</li>
+      </ol>
+      <div class="expected">المتوقع: الطلب عند البائع بقى "تم التسليم" من غير ما يدوس حاجة، وعند الزبون "مكتمل".</div></div>
+    <div class="card soft avoid"><h4><span class="dot"></span>تمرين 2: اقرا الكود</h4>
+      <p>من غير ما تبص في الملف ده، لاقي في الكود:</p>
+      <ol>
+        <li>السطر اللي بيخلّي الكمية صفر = "نفدت".</li>
+        <li>الدالة اللي بتحدد الأدمن يشوف الزرار ولا لأ.</li>
+        <li>المكان اللي بيختار وقت الانتهاء لما تدوس على رقم توقع.</li>
+      </ol>
+      <div class="expected">الإجابات: <span class="ltr">seller.js:367</span> · <span class="ltr">checkAdmin (admin.js:36)</span> · <span class="ltr">prefillOffer (seller.js:714)</span></div></div>
+  </div>
+</section>
+
+<section class="new-page">
+  <span class="kicker">الأسئلة المتوقعة</span>
+  <h2 class="section-title">14 سؤال وإجابتهم</h2>
+  <div class="qa">
+    <div><b>التاجر بيشوف لوحته إمتى؟</b><span>بعد ما الأدمن يوثّق طلب انضمامه. قبلها بيشوف "قيد المراجعة"، ولو اترفض بيشوف "تم رفض الطلب".</span></div>
+    <div><b>لو حد غيّر الكود وفتح لوحة الأدمن؟</b><span>هيشوف الشاشة فاضية. كل الأرقام والعمليات دوال جوه القاعدة بتتأكد إنه أدمن وبترفض غير كده.</span></div>
+    <div><b>التاجر ممكن يعدّل عرض تاجر تاني؟</b><span>لا. الشاشة بتبعت رقم محله مع كل تعديل، وقواعد RLS في القاعدة بتسمح بصفوف محله بس.</span></div>
+    <div><b>ليه مفيش زرار حذف للعرض؟</b><span>العرض ممكن يكون في طلبات قديمة، فبنخفيه بس عشان الطلبات دي تفضل سليمة.</span></div>
+    <div><b>ليه البائع ما يرجّعش الطلب لحالة قبلها؟</b><span>الخطوات في اتجاه واحد عشان الزبون يتابع حالة صح. الشاشة بتعرض الخطوة الجاية بس، والـ API بيرفض الرجوع.</span></div>
+    <div><b>الطلب بيكتمل إزاي لو توصيل؟</b><span>لما السائق يدوس "تم التسليم"، طلب المحل بيتحوّل "تم التسليم" لوحده، وحالة طلب الزبون بتتحدّث.</span></div>
+    <div><b>"اقترح لي سعر" بيشتغل إزاي؟</b><span>الشاشة بتبعت السعر والكمية والوقت والصنف لنموذج شغال جوه المتصفح، وبيرجّع اختيارين. تفاصيل النموذج عند أحمد حاتم.</span></div>
+    <div><b>التوقعات جاية منين؟</b><span>من جدول surplus_forecasts اللي بيتحدّث كل يوم من نموذج التوقع، وكل تاجر بيشوف توقعات محله بس.</span></div>
+    <div><b>السائق بيتعيّن إزاي؟</b><span>الأدمن بيختار سائق موثّق للتوصيلة من تبويب التوصيلات، وبتظهر عند السائق في "الجارية".</span></div>
+    <div><b>ليه الأدمن مش بيعيّن أوتوماتيك؟</b><span>في النسخة دي القرار للأدمن عشان يختار الأقرب أو المتاح. التعيين الأوتوماتيك خطوة جاية ممكنة.</span></div>
+    <div><b>أرقام الأدمن بتتحسب إزاي؟</b><span>دالة admin_impact_stats بتحسبها من القاعدة وقت ما تفتح اللوحة، و"اتنقذت" من الطلبات المكتملة بس.</span></div>
+    <div><b>الاسترداد بيتعمل إزاي؟</b><span>الإلغاء بعد الدفع بيسجّل استرداد معلّق، والأدمن بيرد الفلوس ويأكد من لوحته.</span></div>
+    <div><b>ليه حطيتوا escapeHtml في كل حتة؟</b><span>عشان لو حد كتب كود في اسم محله أو عنوانه، يظهر كنص عادي وما يتنفذش في متصفح حد تاني (XSS).</span></div>
+    <div><b>اللوحات شغالة على الموبايل؟</b><span>أيوه، نفس الشاشات شغالة في الموقع على الموبايل وجوه تطبيق الأندرويد، لأن التطبيق بيشغّل نفس الموقع.</span></div>
+  </div>
+
+  <h3 class="sub">قاموس الكلمات</h3>
+  <table class="avoid">
+    <tbody>
+      <tr><td style="width:22%"><b>RLS</b></td><td>قواعد جوه كل جدول بتحدد كل مستخدم يشوف ويعدّل أنهي صفوف.</td></tr>
+      <tr><td><b>RPC / دالة</b></td><td>كود متخزن جوه القاعدة بنناديه بالاسم: <code>db.rpc("admin_assign_driver")</code>.</td></tr>
+      <tr><td><b>select بأقواس</b></td><td>بيجيب الجداول المربوطة في نفس الطلب: <code>orders ( order_number )</code>.</td></tr>
+      <tr><td><b>head: true</b></td><td>هات العدد بس من غير الصفوف.</td></tr>
+      <tr><td><b>Promise.all</b></td><td>ابعت كذا طلب مع بعض واستنى لحد ما كلهم يرجعوا.</td></tr>
+      <tr><td><b>Debounce</b></td><td>استنى شوية بعد آخر كتابة قبل ما تحسب (300ms في التسعير).</td></tr>
+      <tr><td><b>Event delegation</b></td><td>سامع واحد على القايمة كلها بدل سامع لكل زرار.</td></tr>
+      <tr><td><b>XSS</b></td><td>هجمة بتحط كود في بيانات المستخدم عشان يتنفذ عند حد تاني، و <code>escapeHtml</code> بيمنعها.</td></tr>
+      <tr><td><b>Toast</b></td><td>الرسالة الصغيرة اللي بتظهر تحت الشاشة وتختفي.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<script>
+// بيحوّل كل كتلة كود لـ <figure> ملوّن (كلمات، نصوص، تعليقات، أرقام)
+(function () {
+  const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  const re = /(\/\/[^\n]*)|("(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*'|`(?:[^`\\]|\\.)*`)|\b(const|let|async|await|function|return|if|else|try|catch|finally|new|throw|for|of|true|false|null|typeof)\b|\b(\d+(?:\.\d+)?)\b|(\.[a-zA-Z_]\w*)(?=\()/g;
+  // العربي جوه الكود: خط عربي واتجاه من اليمين صريح، عشان ترتيب الكلام ما يتقلبش
+  const AR = /[؀-ۿ]/;
+  const iso = t => AR.test(t) ? `<bdi dir="rtl" class="ar">${esc(t)}</bdi>` : `<bdi dir="ltr">${esc(t)}</bdi>`;
+  function highlight(code) {
+    let out = "", last = 0, m;
+    while ((m = re.exec(code))) {
+      out += esc(code.slice(last, m.index));
+      if (m[1]) out += `<span class="c">// ${iso(m[1].slice(2).trim())}</span>`;
+      else if (m[2]) { const q = m[2][0]; out += `<span class="s">${q}${iso(m[2].slice(1, -1))}${q}</span>`; }
+      else if (m[3]) out += `<span class="k">${m[3]}</span>`;
+      else if (m[4]) out += `<span class="n">${m[4]}</span>`;
+      else if (m[5]) out += `<span class="f">${esc(m[5])}</span>`;
+      last = re.lastIndex;
+    }
+    return out + esc(code.slice(last));
+  }
+  function dedent(text) {
+    const lines = text.replace(/^\n+|\s+$/g, "").split("\n");
+    const pad = Math.min(...lines.filter(l => l.trim()).map(l => l.match(/^ */)[0].length));
+    return lines.map(l => l.slice(pad)).join("\n");
+  }
+  document.querySelectorAll("script.src").forEach(s => {
+    const fig = document.createElement("figure");
+    fig.className = "code";
+    fig.innerHTML = `<figcaption><span class="f">web/${s.dataset.file}</span><span>السطور ${s.dataset.lines}</span></figcaption><pre>${highlight(dedent(s.textContent))}</pre>`;
+    s.replaceWith(fig);
+  });
+})();
+</script>
+</body>
+</html>

@@ -8,6 +8,7 @@
   "use strict";
 
   const $ = id => document.getElementById(id);
+  const icon = window.frIcon;
 
   const adminButton = $("openAdmin");
   const adminModal = $("adminModal");
@@ -15,13 +16,13 @@
   const fmtMoney = value =>
     `${Number(value || 0).toFixed(2).replace(/\.?0+$/, "")} ج.م`;
 
-  const fmtNumber = value => Number(value || 0).toLocaleString("ar-EG");
+  const fmtNumber = value => Number(value || 0).toLocaleString("ar-EG-u-nu-latn");
 
   const fmtDate = value => {
     const d = new Date(value);
     return isNaN(d)
       ? ""
-      : d.toLocaleString("ar-EG", { dateStyle: "medium", timeStyle: "short" });
+      : d.toLocaleString("ar-EG-u-nu-latn", { dateStyle: "medium", timeStyle: "short" });
   };
 
   const STATUS_LABEL = { Pending: "قيد المراجعة", Verified: "موثّق", Rejected: "مرفوض" };
@@ -103,7 +104,7 @@
 
     if (error) {
       console.error("Stats error:", error);
-      showToast(friendlyError(error, "تعذر تحميل الإحصائيات."));
+      showToast(friendlyError(error, "تعذر تحميل الإحصائيات."), "error");
       return;
     }
 
@@ -125,10 +126,10 @@
     setBadge("badgeRefunds", stats.pending_refunds);
   }
 
-  function kpi(icon, value, text) {
+  function kpi(name, value, text) {
     return `
       <div class="kpi">
-        <span class="kpi-icon" aria-hidden="true">${icon}</span>
+        <span class="kpi-icon" aria-hidden="true">${icon(name)}</span>
         <strong>${escapeHtml(value)}</strong>
         <small>${escapeHtml(text)}</small>
       </div>`;
@@ -147,12 +148,12 @@
 
     const bars = days.map(d => {
       const height = Math.round((Number(d.orders) / max) * 100);
-      const day = new Date(d.day + "T00:00:00").toLocaleDateString("ar-EG", { weekday: "short" });
+      const day = new Date(d.day + "T00:00:00").toLocaleDateString("ar-EG-u-nu-latn", { weekday: "short" });
 
       return `
         <div class="bar">
           <span class="bar-value">${fmtNumber(d.orders)}</span>
-          <div class="bar-fill" style="height:${height}%"></div>
+          <div class="bar-track"><div class="bar-fill" style="height:${Math.max(2, height)}%"></div></div>
           <small>${escapeHtml(day)}</small>
         </div>`;
     }).join("");
@@ -167,19 +168,19 @@
     box.innerHTML = `
       <h3 class="admin-title">الأثر</h3>
       <div class="kpi-grid">
-        ${kpi("🍽️", fmtNumber(stats.items_rescued), "قطعة أكل اتنقذت (طلبات مكتملة)")}
-        ${kpi("💰", fmtMoney(stats.money_saved), "وفّرها الزبائن")}
-        ${kpi("✅", fmtNumber(stats.orders_completed), "طلب مكتمل")}
-        ${kpi("🛍️", fmtNumber(stats.active_offers), "عرض متاح دلوقتي")}
-        ${kpi("🏪", fmtNumber(stats.verified_sellers), "تاجر موثّق")}
-        ${kpi("👥", fmtNumber(stats.customers), "عميل")}
+        ${kpi("utensils", fmtNumber(stats.items_rescued), "قطعة أكل اتنقذت (طلبات مكتملة)")}
+        ${kpi("wallet", fmtMoney(stats.money_saved), "وفّرها الزبائن")}
+        ${kpi("circle-check", fmtNumber(stats.orders_completed), "طلب مكتمل")}
+        ${kpi("tag", fmtNumber(stats.active_offers), "عرض متاح دلوقتي")}
+        ${kpi("store", fmtNumber(stats.verified_sellers), "تاجر موثّق")}
+        ${kpi("users", fmtNumber(stats.customers), "عميل")}
       </div>
 
       <div class="kpi-grid kpi-grid-small">
-        ${kpi("⏳", fmtNumber(stats.orders_active), "طلب جاري")}
-        ${kpi("🚫", fmtNumber(stats.orders_cancelled), "طلب ملغي")}
-        ${kpi("📦", fmtNumber(stats.items_reserved), "قطعة محجوزة")}
-        ${kpi("⭐", stats.avg_rating ? Number(stats.avg_rating).toLocaleString("ar-EG") : "—",
+        ${kpi("hourglass", fmtNumber(stats.orders_active), "طلب جاري")}
+        ${kpi("ban", fmtNumber(stats.orders_cancelled), "طلب ملغي")}
+        ${kpi("package", fmtNumber(stats.items_reserved), "قطعة محجوزة")}
+        ${kpi("star", stats.avg_rating ? Number(stats.avg_rating).toLocaleString("ar-EG-u-nu-latn") : "—",
               `متوسط التقييم (${fmtNumber(stats.reviews_count)} تقييم)`)}
       </div>
 
@@ -192,7 +193,7 @@
             <button type="button" class="todo-item" data-goto="${tab}">
               <b>${fmtNumber(count)}</b> ${escapeHtml(text)} <span aria-hidden="true">←</span>
             </button>`).join("")}</div>`
-        : '<p class="orders-empty">كل حاجة تمام، مفيش حاجة معلّقة 🎉</p>'}
+        : '<p class="orders-empty">كل حاجة تمام، مفيش حاجة معلّقة</p>'}
     `;
   }
 
@@ -241,9 +242,9 @@
     const rows = data.map(s => `
       <article class="offer-row">
         <div class="offer-main">
-          <strong>🏪 ${escapeHtml(s.business_name)}</strong>
+          <strong>${icon("store")} ${escapeHtml(s.business_name)}</strong>
           <small>${escapeHtml(s.business_type || "")}${s.description ? " · " + escapeHtml(s.description) : ""}</small>
-          <small>👤 ${escapeHtml(s.users?.full_name || "")} · ${escapeHtml(s.users?.email || "")} ${s.users?.phone ? "· " + escapeHtml(s.users.phone) : ""}</small>
+          <small>${icon("user")} ${escapeHtml(s.users?.full_name || "")} · ${escapeHtml(s.users?.email || "")} ${s.users?.phone ? "· " + escapeHtml(s.users.phone) : ""}</small>
           <small>${escapeHtml(fmtDate(s.created_at))}</small>
         </div>
         <span class="badge badge-${s.verification_status === "Verified" ? "completed" : s.verification_status === "Rejected" ? "cancelled" : "pending"}">
@@ -279,7 +280,7 @@
     const rows = data.map(d => `
       <article class="offer-row">
         <div class="offer-main">
-          <strong>🛵 ${escapeHtml(d.full_name)}</strong>
+          <strong>${icon("bike")} ${escapeHtml(d.full_name)}</strong>
           <small>${escapeHtml(d.phone || "")} · ${escapeHtml(d.vehicle_type || "")}</small>
           <small>${escapeHtml(d.users?.email || "")}</small>
         </div>
@@ -307,11 +308,11 @@
 
     if (error) {
       console.error("Review error:", error);
-      showToast(friendlyError(error, "تعذر تنفيذ العملية."));
+      showToast(friendlyError(error, "تعذر تنفيذ العملية."), "error");
       return;
     }
 
-    showToast(status === "Verified" ? "تم التوثيق ✅" : "تم الرفض");
+    if (status === "Verified") showToast("تم التوثيق", "ok"); else showToast("تم الرفض");
     await loadStats();
     if (kind === "seller") loadSellers(); else loadDrivers();
   }
@@ -364,7 +365,7 @@
     const open = deliveries.data.filter(d => d.seller_orders?.fulfillment_status !== "Cancelled");
 
     if (!open.length) {
-      box.innerHTML = '<p class="orders-empty">مفيش توصيلات مستنية سائق 🎉</p>';
+      box.innerHTML = '<p class="orders-empty">مفيش توصيلات مستنية سائق</p>';
       return;
     }
 
@@ -382,8 +383,8 @@
         <article class="offer-row">
           <div class="offer-main">
             <strong>${escapeHtml(d.seller_orders?.orders?.order_number || "")}</strong>
-            <small>🏪 من: ${escapeHtml(d.seller_orders?.sellers?.business_name || "")}</small>
-            <small>📍 إلى: ${escapeHtml([a.city, a.district, a.street, a.building_number].filter(Boolean).join(" - "))}</small>
+            <small>${icon("store")} من: ${escapeHtml(d.seller_orders?.sellers?.business_name || "")}</small>
+            <small>${icon("map-pin")} إلى: ${escapeHtml([a.city, a.district, a.street, a.building_number].filter(Boolean).join(" - "))}</small>
           </div>
           <select aria-label="اختار السائق" data-driver-for="${Number(d.delivery_id)}">${options}</select>
           <button class="button button-small button-primary" type="button" data-assign="${Number(d.delivery_id)}">تعيين</button>
@@ -407,12 +408,12 @@
 
     if (error) {
       console.error("Assign error:", error);
-      showToast(friendlyError(error, "تعذر تعيين السائق."));
+      showToast(friendlyError(error, "تعذر تعيين السائق."), "error");
       button.disabled = false;
       return;
     }
 
-    showToast("تم تعيين السائق ✅");
+    showToast("تم تعيين السائق", "ok");
     await loadStats();
     loadDeliveries();
   });
@@ -439,7 +440,7 @@
     }
 
     if (!data.length) {
-      box.innerHTML = '<p class="orders-empty">مفيش استردادات معلّقة 🎉</p>';
+      box.innerHTML = '<p class="orders-empty">مفيش استردادات معلّقة</p>';
       return;
     }
 
@@ -468,12 +469,12 @@
 
     if (error) {
       console.error("Refund error:", error);
-      showToast(friendlyError(error, "تعذر تأكيد الاسترداد."));
+      showToast(friendlyError(error, "تعذر تأكيد الاسترداد."), "error");
       button.disabled = false;
       return;
     }
 
-    showToast("تم تأكيد الاسترداد ✅");
+    showToast("تم تأكيد الاسترداد", "ok");
     await loadStats();
     loadRefunds();
   });

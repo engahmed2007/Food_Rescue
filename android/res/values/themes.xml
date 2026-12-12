@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- خلفية غامقة من أول لحظة (من غير شاشة بيضا)، وشريط الحالة بنفس لون البراند -->
+    <style name="AppTheme" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/deep</item>
+        <item name="android:statusBarColor">@color/deep</item>
+        <item name="android:navigationBarColor">@color/deep</item>
+        <item name="android:colorPrimary">@color/deep</item>
+        <item name="android:colorPrimaryDark">@color/deep</item>
+        <item name="android:colorAccent">#13694A</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+</resources>

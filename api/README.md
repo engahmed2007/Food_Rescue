@@ -63,5 +63,18 @@ uvicorn app.main:app --reload
 - **`GET /seller/forecast?days=7&category_id=`**: بيقرأ جدول `surplus_forecasts` للتاجر نفسه (من النهارده)، ويرجّع لكل صنف الرقم المتوقع ونطاقه (`low`/`high`). التوقعات بتتولّد برّه الـ API بسكريبت التدريب وتتحمّل في الجدول (`forecasts_to_sql.py`). لو مفيش توقعات للأيام دي بيرجّع `items` فاضية ومعاها `message`.
 - **`POST /seller/offers/recommend-discount`**: بياخد `category_id` و`original_price` و`quantity` و`expiry_datetime` (واختياري `rain` و`temp_c`) ويرجّع اقتراحين: `max_revenue` (أعلى دخل) و`max_rescue` (أقصى إنقاذ للأكل)، مع `notes` بحدود النموذج. ما بيعملش عرض، التاجر هو اللي يقرر.
 - ملفات النموذج في `ml_models/` (`pricing.py` و`pricing_model.joblib`). لازم `pricing.py` يفضل جنب الملف، لأن النموذج المحفوظ بيشاور عليه.
+- **نسخة scikit-learn مثبّتة على `1.9.1`** في `requirements.txt`: دي النسخة اللي النموذج اتحفظ بيها، وأي نسخة تانية ممكن تكسر التحميل.
+- **نوع النشاط بالعربي:** الموقع بيسجّل `business_type` بالعربي ("مخبز"، "محل ألبان"...)، والـ API بيحوّله للأنواع اللي النموذج يعرفها (`normalize_seller_type`). قبل كده كان كل التجار بيتعاملوا كـ "نوع غير معروف".
+- الموقع نفسه مش محتاج الـ API عشان التسعير: نفس النموذج متصدّر لـ `web/models/pricing-model.json` وشغال في المتصفح. الـ endpoint ده للتطبيق.
+
+## النشر بـ Docker
+
+```bash
+docker build -t food-surplus-api .
+docker run -p 8000:8000 -e SUPABASE_URL=https://bwveumzokoapdsyytfrn.supabase.co \
+  -e SUPABASE_ANON_KEY=<publishable key> -e CORS_ORIGINS=https://<your-site> food-surplus-api
+```
+
+بيشتغل على Render و Railway و Fly.io و Cloud Run، والبورت بيتاخد من متغير `PORT` لو موجود.
 - **صلاحية القراءة:** لازم في جدول `surplus_forecasts` سياسة RLS تسمح للتاجر يقرأ صفوفه بس، وإلا الـ endpoint هيرجّع فاضي أو 403.
 - **تنبيه:** النموذج متدرّب على بيانات محاكاة، و`seller_id` اللي اتدرّب عليها (1, 2, 13...) غالبًا مش نفس أرقام التجار الحقيقيين. للتاجر الجديد النموذج بيشتغل بسلوك عام وبيقولك ده في `notes`. أعد التدريب لما بيانات `products` و`order_items` الفعلية تتجمع.

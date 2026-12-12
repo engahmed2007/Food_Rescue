@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تقرير تطوير Food Rescue</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@600;700;800&family=Cairo:wght@400;600;700;800&display=swap">
+<style>
+/* Layout: عمود تقرير واحد بعرض قراءة مريح، بأقسام مرقّمة لأنها ترتيب فعلي (الحالة ← الشغل ← المطلوب) */
+:root{
+  --bg:#f7f7f1; --surface:#ffffff; --ink:#10231a; --muted:#5d6e65; --line:#e1e8e2;
+  --accent:#13694a; --accent-ink:#0f3d2e; --lime:#d4f07a; --lime-ink:#2c3a07;
+  --good-bg:#e4f3ea; --good:#14673f; --warn-bg:#fff2cc; --warn:#7a5a00; --bad-bg:#fde3e1; --bad:#a3261b;
+  --shadow:0 1px 2px rgba(16,35,26,.05),0 8px 24px rgba(16,35,26,.06);
+  --display:'Alexandria','Cairo',system-ui,sans-serif;
+  --body:'Cairo',system-ui,'Segoe UI',sans-serif;
+  --mono:ui-monospace,'Cascadia Code',Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0b1511; --surface:#121f19; --ink:#e4eee8; --muted:#9bb0a4; --line:#22352b;
+  --accent:#62c491; --accent-ink:#d4f07a; --lime:#c3e366; --lime-ink:#1d2905;
+  --good-bg:#143224; --good:#7fd6a6; --warn-bg:#352a0a; --warn:#f0cd6a; --bad-bg:#3a1714; --bad:#f19a90;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0b1511; --surface:#121f19; --ink:#e4eee8; --muted:#9bb0a4; --line:#22352b;
+  --accent:#62c491; --accent-ink:#d4f07a; --lime:#c3e366; --lime-ink:#1d2905;
+  --good-bg:#143224; --good:#7fd6a6; --warn-bg:#352a0a; --warn:#f0cd6a; --bad-bg:#3a1714; --bad:#f19a90;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25); color-scheme:dark}
+
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.85;direction:rtl;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:960px;margin:0 auto;padding-block:40px 72px}
+h1,h2,h3{font-family:var(--display);line-height:1.35;text-wrap:balance;margin:0}
+h1{font-size:clamp(30px,5vw,46px);letter-spacing:-.5px}
+h2{font-size:clamp(22px,3vw,28px);display:flex;align-items:baseline;gap:12px}
+h2 .n{font-size:14px;color:var(--accent);font-family:var(--mono);font-weight:700}
+h3{font-size:17px}
+p{margin:0}
+a{color:var(--accent)}
+code,.path{font-family:var(--mono);font-size:.86em;direction:ltr;unicode-bidi:isolate;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:1px 6px;overflow-wrap:anywhere}
+.eyebrow{font-size:13px;font-weight:800;color:var(--accent);letter-spacing:.3px}
+.meta{color:var(--muted);font-size:14px;margin-top:6px}
+.lead{font-size:18px;margin-top:18px;max-width:66ch}
+section{margin-top:56px;display:grid;gap:18px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:22px}
+
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:28px}
+.fact{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 18px;display:grid;gap:2px}
+.fact b{font-family:var(--display);font-size:28px;color:var(--accent);font-variant-numeric:tabular-nums;line-height:1.3}
+.fact span{font-size:13px;color:var(--muted);line-height:1.6}
+
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:16px;background:var(--surface)}
+table{width:100%;border-collapse:collapse;min-width:640px;font-size:14.5px}
+th,td{padding:14px 16px;text-align:right;vertical-align:top;border-bottom:1px solid var(--line)}
+thead th{font-size:12.5px;color:var(--muted);font-weight:700;background:var(--bg)}
+tbody tr:last-child td{border-bottom:0}
+td:first-child{font-weight:800;white-space:nowrap}
+.chip{display:inline-block;font-size:12px;font-weight:800;border-radius:20px;padding:1px 10px;margin-bottom:4px}
+.chip.good{background:var(--good-bg);color:var(--good)}
+.chip.warn{background:var(--warn-bg);color:var(--warn)}
+.chip.bad{background:var(--bad-bg);color:var(--bad)}
+
+.compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.compare.mobile{grid-template-columns:repeat(2,minmax(0,260px));justify-content:center}
+figure{margin:0;display:grid;gap:8px;min-width:0}
+figure img{width:100%;height:auto;border-radius:14px;border:1px solid var(--line);display:block;background:var(--surface)}
+figcaption{font-size:13px;color:var(--muted);font-weight:700}
+figcaption b{color:var(--ink)}
+.tag{font-size:11.5px;font-weight:800;border-radius:6px;padding:1px 8px;background:var(--lime);color:var(--lime-ink);margin-inline-start:6px}
+
+ul.list{margin:0;padding:0 20px 0 0;display:grid;gap:8px}
+ul.list li::marker{color:var(--accent)}
+.split{display:grid;grid-template-columns:1.1fr .9fr;gap:22px;align-items:start}
+.split>*{min-width:0}
+.note{border-inline-start:3px solid var(--accent);background:var(--surface);border-radius:12px;padding:14px 18px;font-size:14.5px;color:var(--muted)}
+.note b{color:var(--ink)}
+
+ol.todo{list-style:none;margin:0;padding:0;display:grid;gap:12px;counter-reset:t}
+ol.todo li{counter-increment:t;display:grid;grid-template-columns:36px 1fr;gap:14px;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+ol.todo li::before{content:counter(t);width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:var(--surface);font-weight:800;font-family:var(--display)}
+ol.todo li.opt::before{background:var(--line);color:var(--muted)}
+ol.todo strong{display:block}
+ol.todo p{font-size:14.5px;color:var(--muted);margin-top:2px}
+
+details.full{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:0 18px}
+details.full summary{cursor:pointer;padding:14px 0;font-weight:800}
+details.full .scroll{max-height:720px;overflow:auto;border-radius:12px;margin-bottom:16px}
+pre.tree{font-family:var(--mono);font-size:13px;line-height:1.7;direction:ltr;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;overflow-x:auto;margin:0}
+footer{margin-top:56px;color:var(--muted);font-size:13px;border-top:1px solid var(--line);padding-top:18px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+@media (max-width:760px){
+  .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .split,.compare{grid-template-columns:1fr}
+  .compare.mobile{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+</style>
+</head>
+<body>
+
+<div class="wrap" lang="ar" dir="rtl">
+
+<header>
+  <div class="eyebrow">مشروع ابتكار · Food Rescue</div>
+  <h1>تقرير تطوير Food Rescue</h1>
+  <p class="meta">28 نوفمبر 2026 · مراجعة كاملة للموقع والـ API ونماذج الذكاء الاصطناعي</p>
+  <p class="lead">الموقع كان شغال ومتصل بقاعدة البيانات. بس كان فيه 4 مشاكل بتمنع أهم حاجة في الفكرة، وهي أدوات الذكاء الاصطناعي، إنها توصل للتاجر. المشاكل دي اتصلحت كلها، والصفحة الرئيسية اتعاد تصميمها من الأول، وكل حاجة اتختبرت في متصفح حقيقي.</p>
+  <div class="facts">
+    <div class="fact"><b>73/73</b><span>فحص ناجح (متصفح + API + النموذج)</span></div>
+    <div class="fact"><b>100%</b><span>تطابق التسعير الذكي بين Python والمتصفح</span></div>
+    <div class="fact"><b>7 أيام</b><span>توقعات جديدة من 28 نوفمبر لـ 4 ديسمبر</span></div>
+    <div class="fact"><b>0</b><span>تعديلات على قاعدة البيانات الحقيقية أثناء الشغل</span></div>
+  </div>
+</header>
+
+<section aria-labelledby="s1">
+  <h2 id="s1"><span class="n">01</span> كان شغال ولا لأ؟</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>الجزء</th><th>لقيته إزاي</th><th>دلوقتي</th></tr></thead>
+      <tbody>
+        <tr><td>الصفحة الرئيسية</td>
+          <td><span class="chip warn">شغالة</span><br>بتجيب العروض الأربعة من Supabase، بس صور المنتجات كانت مربعات رمادي مكتوب عليها الاسم بالإنجليزي، ومفيش ترتيب ولا أرقام حيّة.</td>
+          <td><span class="chip good">اتعاد تصميمها</span><br>أرقام حيّة من القاعدة، وعرض مباشر، وترتيب، وتجربة تسعير ذكي، وأسئلة شائعة.</td></tr>
+        <tr><td>قاعدة البيانات</td>
+          <td><span class="chip good">شغالة</span><br>Supabase بيرد، والمفتاح اللي في الموقع هو المفتاح العام، ومفيش أي مفتاح سري في الملفات.</td>
+          <td>من غير تغيير.</td></tr>
+        <tr><td>توقعات الفائض</td>
+          <td><span class="chip bad">فاضية</span><br>التوقعات اتعملت مرة واحدة لأسبوع 21-27 نوفمبر، وخلصت. فتبويب التوقعات عند التاجر بقى فاضي.</td>
+          <td><span class="chip good">اتصلحت</span><br>سكريبت بيحدّثها من النهارده، وتحديث يومي تلقائي.</td></tr>
+        <tr><td>التسعير الذكي</td>
+          <td><span class="chip bad">مش واصل للتاجر</span><br>موجود في الـ API بس. والـ API مش منشور، والموقع ما بيكلمهوش أصلًا.</td>
+          <td><span class="chip good">شغال في الموقع</span><br>جوه لوحة التاجر، وكمان تجربة مفتوحة في الصفحة الرئيسية.</td></tr>
+        <tr><td>الـ API</td>
+          <td><span class="chip warn">فيه خطأ</span><br>نوع النشاط متسجّل بالعربي ("مخبز") والنموذج بيفهم إنجليزي بس، فكل التجار كانوا بيتعاملوا كنوع غير معروف.</td>
+          <td><span class="chip good">40/40 اختبار</span><br>الخطأ اتصلح وعليه اختبار، وفيه Dockerfile للنشر.</td></tr>
+        <tr><td>نسخة scikit-learn</td>
+          <td><span class="chip warn">مش مثبّتة</span><br>المكتوب <code>&gt;=1.4</code>، والنموذج محفوظ بـ 1.9.1. أي نسخة تانية ممكن تكسر تحميله.</td>
+          <td>مثبّتة على <code>1.9.1</code>.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section aria-labelledby="s2">
+  <h2 id="s2"><span class="n">02</span> الصفحة الرئيسية: قبل وبعد</h2>
+  <div class="compare">
+    <figure><img src="img/before-desktop.png" alt="الصفحة الرئيسية القديمة على الكمبيوتر" loading="lazy"><figcaption><b>قبل</b> · كمبيوتر</figcaption></figure>
+    <figure><img src="img/after-desktop.png" alt="الصفحة الرئيسية الجديدة على الكمبيوتر" loading="lazy"><figcaption><b>بعد</b> · كمبيوتر</figcaption></figure>
+  </div>
+  <div class="compare mobile">
+    <figure><img src="img/before-mobile.png" alt="الصفحة القديمة على الموبايل" loading="lazy"><figcaption><b>قبل</b> · موبايل</figcaption></figure>
+    <figure><img src="img/after-mobile.png" alt="الصفحة الجديدة على الموبايل" loading="lazy"><figcaption><b>بعد</b> · موبايل</figcaption></figure>
+  </div>
+  <div class="split">
+    <div class="card">
+      <h3>الجديد في الصفحة (الإصدار الثاني: موشن وأيقونات)</h3>
+      <ul class="list" style="margin-top:10px">
+        <li><b>افتتاحية براند</b> قصيرة (اللوجو بيترسم) مرة واحدة في الجلسة، و<b>سكرول ناعم</b> (Lenis).</li>
+        <li><b>Hero غامق</b> بخلفية Aurora متحركة (canvas)، والعنوان بيدخل كلمة كلمة، و<b>كروت عروض حيّة</b> من القاعدة بتتبدّل لوحدها وبتميل مع الماوس، و<b>دايرة عدّ تنازلي</b> لأقرب عرض.</li>
+        <li><b>قسم رحلة مثبّت</b> بيتحرك أفقيًا مع السكرول، وخط مسار بيترسم وشنطة ماشية عليه (GSAP ScrollTrigger + MotionPath).</li>
+        <li><b>أيقونات Lucide</b> في الموقع كله (الصفحة ولوحة التاجر والإدارة وحسابي) بدل الإيموجي: 59 أيقونة كـ sprite جوه الصفحة.</li>
+        <li><b>أرقام بتتعدّ</b> مع السكرول، ودايرة الـ 1/3 بتتملى، ورسم بياني حيّ لمنحنى الدخل في تجربة التسعير.</li>
+        <li>أزرار مغناطيسية، وتوهّج بيتبع المؤشر على الأقسام الغامقة، وشريط فئات متحرك، وفوتر بنص outline متحرك.</li>
+        <li>كل الحركة بتتقفل تلقائيًا مع إعداد "تقليل الحركة"، ولو مكتبة الحركة ما اتحمّلتش الصفحة بتظهر كاملة عادي.</li>
+      </ul>
+    </div>
+    <figure><img src="img/journey.png" alt="قسم الرحلة المثبّت" loading="lazy"><figcaption><b>قسم الرحلة</b> · في نص السكرول الأفقي</figcaption></figure>
+  </div>
+  <div class="compare">
+    <figure><img src="img/impact.png" alt="قسم الأثر" loading="lazy"><figcaption><b>الأثر</b> · دايرة 1/3 وأرقام حيّة من العروض</figcaption></figure>
+    <figure><img src="img/pricing-demo.png" alt="تجربة التسعير الذكي" loading="lazy"><figcaption><b>التسعير الذكي</b> · منحنى الدخل بيتحرك مع المدخلات</figcaption></figure>
+  </div>
+</section>
+
+<section aria-labelledby="s3">
+  <h2 id="s3"><span class="n">03</span> التسعير الذكي بقى جوه الموقع</h2>
+  <div class="split">
+    <div style="display:grid;gap:14px">
+      <p>النموذج (Gradient Boosting من 142 شجرة) اتصدّر لملف حجمه 188 KB، واتكتب له محرّك JavaScript بيمشي في الشجر بنفس قواعد scikit-learn، حتى في حالة تاجر جديد أو صنف مش معروف. يعني التاجر بياخد الاقتراح فورًا من غير ما نحتاج سيرفر Python، ومفيش أي بيانات بتخرج من المتصفح.</p>
+      <p>في نموذج "عرض جديد"، التاجر بيكتب السعر والكمية ووقت الانتهاء ويدوس <b>"اقترح لي سعر"</b>. بيطلعله اختيارين: <b>أعلى دخل</b> و<b>أقصى إنقاذ للأكل</b>. ولو داس على أي واحد منهم، السعر بيتحط في الخانة لوحده، والاقتراح بيتحدّث لو غيّر الكمية أو الوقت.</p>
+      <div class="note"><b>التحقق:</b> قارنت توقعات المتصفح بتوقعات scikit-learn الأصلية على 400 عرض عشوائي، وأكبر فرق كان أقل من 0.000001. وقارنت 120 اقتراح خصم في الوضعين، وطلعوا متطابقين. الاختبار ده محفوظ في المشروع وبيشتغل في CI.</div>
+    </div>
+    <figure><img src="img/smart-pricing.png" alt="التسعير الذكي في نموذج إضافة عرض" loading="lazy"><figcaption><b>لوحة التاجر</b> · عرض عيش بـ 28 ج.م، 80 قطعة، فاضل 5 ساعات<span class="tag">حساب تجريبي</span></figcaption></figure>
+  </div>
+</section>
+
+<section aria-labelledby="s4">
+  <h2 id="s4"><span class="n">04</span> توقعات الفائض بقت بتتحدّث لوحدها</h2>
+  <div class="split">
+    <div style="display:grid;gap:14px">
+      <p>النموذج بيحتاج مبيعات آخر 7 أيام عشان يتوقع الأسبوع الجاي، والبيانات كانت واقفة عند 20 نوفمبر. السكريبت الجديد <code>refresh_forecasts.py</code> بيكمّل البيانات لحد امبارح بنفس قواعد المحاكاة، وبيتوقع 7 أيام من النهارده. والنتيجة ملفين: CSV، وملف SQL جاهز تلصقوه في Supabase.</p>
+      <p>النموذج نفسه ما اتغيّرش، وأرقام الدقة المكتوبة في التقرير العلمي زي ما هي. والأيام اللي اتكمّلت محفوظة في ملف لوحدها (<code>surplus_live.csv</code>) وماشية مع نفس سلوك البيانات: نسبة الفائض 12.5% مقابل 12.1% في آخر 4 أسابيع.</p>
+      <div class="note"><b>التحديث اليومي:</b> فيه GitHub Action بيشغّل السكريبت كل يوم حوالي الساعة 5 الصبح، وبيرفع التوقعات لوحده لو ضفتوا رابط قاعدة البيانات كـ secret.</div>
+    </div>
+    <figure><img src="img/forecast.png" alt="تبويب توقعات الفائض في لوحة التاجر" loading="lazy"><figcaption><b>تبويب التوقعات</b> · الأعمدة بقت بطول الرقم الفعلي (كانت كلها شبه بعض)<span class="tag">أرقام تجريبية من الاختبار</span></figcaption></figure>
+  </div>
+</section>
+
+<section aria-labelledby="s5">
+  <h2 id="s5"><span class="n">05</span> إصلاحات تانية</h2>
+  <div class="card">
+    <ul class="list">
+      <li><b>الرسم البياني بالأعمدة</b> في لوحة التاجر ولوحة الإدارة كان بيطلّع الأعمدة كلها تقريبًا بنفس الطول، مهما كانت الأرقام.</li>
+      <li><b>بعد تأكيد الطلب</b> الصفحة كانت بتعمل reload كاملة. دلوقتي بتحدّث العروض وتفتح "طلباتي" على طول.</li>
+      <li><b>السلة</b> بتاخد آخر سعر ومخزون بعد أي تحديث، وبتشيل العرض اللي خلص، وبتقول للزبون هيوفّر كام.</li>
+      <li><b>نموذج العناوين</b> كان بتصميم مختلف عن باقي الموقع، فاتظبط على نفس الشكل، وعنوانه بقى بيتغيّر لـ"تعديل العنوان" وقت التعديل.</li>
+      <li><b>رسايل النجاح والخطأ</b> في النماذج بقت بلونين مختلفين (أخضر وأحمر) بدل لون واحد.</li>
+      <li><b>الأرقام في التواريخ</b> كانت بالهندي (١١/٢٨) والأسعار بالعربي (28)، فبقت كلها بنفس الشكل.</li>
+    </ul>
+  </div>
+</section>
+
+<section aria-labelledby="s6">
+  <h2 id="s6"><span class="n">06</span> الاختبارات</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>الاختبار</th><th>بيغطي إيه</th><th>النتيجة</th></tr></thead>
+      <tbody>
+        <tr><td>الصفحة الرئيسية في متصفح</td><td>العروض من القاعدة، والأرقام الحيّة، والترتيب، والبحث، والتسعير، والسلة، وتسجيل الدخول، والموبايل، ومفيش أخطاء JavaScript</td><td><span class="chip good">17/17</span></td></tr>
+        <tr><td>لوحة التاجر وصفحة حسابي</td><td>فتح اللوحة، و"اقترح لي سعر"، والتوقعات، وتجهيز عرض من التوقع، والعناوين، وإن مفيش أي كتابة في القاعدة</td><td><span class="chip good">13/13</span></td></tr>
+        <tr><td>تطابق نموذج التسعير</td><td>المتصفح قصاد scikit-learn (400 توقع + 120 اقتراح)، وحساب يوم الأسبوع ورمضان بتوقيت القاهرة</td><td><span class="chip good">3/3</span></td></tr>
+        <tr><td>الـ API</td><td>الحسابات، والعروض، والطلبات، والتاجر، والسائق، والإدارة، والذكاء الاصطناعي</td><td><span class="chip good">40/40</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note"><b>حدود الاختبار:</b> اختبار لوحة التاجر بيستخدم ردود وهمية للحساب، عشان مفيش عندي حساب تاجر موثّق، وعشان ما أكتبش بيانات تجريبية في قاعدتكم الحقيقية. ولنفس السبب ما جربتش تسجيل حساب أو عمل طلب حقيقي من أوله لآخره. الخطوة دي محتاجة حد منكم يجربها بحساب حقيقي بعد النشر.</div>
+</section>
+
+<section aria-labelledby="s7">
+  <h2 id="s7"><span class="n">07</span> المطلوب منكم</h2>
+  <ol class="todo">
+    <li><div><strong>تحميل التوقعات الجديدة في Supabase</strong><p>افتحوا SQL Editor والصقوا محتوى <code>ml/results/forecast_next7.sql</code> وشغّلوه. ومن غير الخطوة دي، تبويب التوقعات هيفضل فاضي على الموقع الحقيقي.</p></div></li>
+    <li><div><strong>صلاحية قراءة التوقعات وملفات القاعدة</strong><p>اتأكدوا إن فيه سياسة RLS على <code>surplus_forecasts</code> بتخلي كل تاجر يقرأ صفوفه بس. وصدّروا تعريف القاعدة (الجداول والسياسات والدوال) وحطوه في المشروع، لأنه مش موجود في الملفات اللي وصلتني، وأمان الموقع كله معتمد عليه.</p></div></li>
+    <li><div><strong>نشر الموقع الجديد</strong><p>الملف <code>dist/food-rescue-web.zip</code> جاهز للرفع على Netlify أو Vercel أو أي استضافة static. وبعد النشر، ضيفوا رابط الموقع في Supabase ← Authentication ← URL Configuration.</p></div></li>
+    <li><div><strong>تجربة رحلة كاملة بحساب حقيقي</strong><p>تسجيل، وطلب، وتاجر بيجهّز، وتقييم. ده الجزء الوحيد اللي ما ينفعش يتجرب من غير ما يكتب في القاعدة الحقيقية.</p></div></li>
+    <li><div><strong>العروض بالعربي والصور (تحديث 29 نوفمبر)</strong><p>الصقوا <code>supabase/fill_offers_ar.sql</code> في SQL Editor وشغّلوه. بيدّي الـ 68 عرض التجريبي أسماء ووصف بالعربي، وصورة حقيقية لكل عرض، وأسعار واقعية، ومواعيد انتهاء متنوعة. شغّلوه تاني قبل أي عرض تقديمي عشان العروض ترجع متاحة.</p></div></li>
+    <li class="opt"><div><strong>(اختياري) التحديث اليومي ونشر الـ API</strong><p>بعد رفع المشروع على GitHub، ضيفوا secret اسمه <code>SUPABASE_DB_URL</code>. وانشروا الـ API بالـ Dockerfile لو هتعملوا تطبيق موبايل.</p></div></li>
+    <li class="opt"><div><strong>المرحلة الجاية</strong><p>إعادة تدريب النموذجين على بيانات بيع حقيقية أول ما تتجمع، لأن الاتنين متدرّبين على محاكاة. وبعدها نظام ترشيحات للزبون.</p></div></li>
+  </ol>
+</section>
+
+<section aria-labelledby="s8">
+  <h2 id="s8"><span class="n">08</span> مكان الملفات</h2>
+  <p>المشروع المتعدّل في <span class="path">C:\Users\CNC\Downloads\food-rescue</span>. ملف الـ zip الأصلي والنسخة المفكوكة منه في <span class="path">Downloads\project</span> زي ما هما ما اتلمسوش.</p>
+  <pre class="tree">food-rescue/
+├── web/                 the website (+ pricing.js, landing.js, models/pricing-model.json)
+├── api/                 FastAPI (+ Dockerfile)
+├── ml/                  models + data (+ refresh_forecasts.py, export_pricing_model.py)
+├── tests/               real-browser checks (Edge/Chrome, no dependencies)
+├── supabase/            optional SQL
+├── docs/screenshots/    before / after
+├── dist/                food-rescue-web.zip (ready to deploy)
+├── .github/workflows/   CI + daily forecast refresh
+└── README.md            how to run, test and deploy</pre>
+  <p>المشروع عليه git: أول commit فيه الملفات الأصلية زي ما وصلت، وكل التعديلات لسه من غير commit. يعني <code>git diff</code> بيوريكم كل سطر اتغيّر.</p>
+</section>
+
+<footer>كل بيانات التدريب محاكاة لحد ما تتجمع بيانات بيع فعلية. الأرقام بتثبت إن الطريقة شغالة، ومش وعد بدقة معيّنة في السوق.</footer>
+</div>
+</body>
+</html>

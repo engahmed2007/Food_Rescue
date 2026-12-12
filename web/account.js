@@ -8,6 +8,7 @@
   "use strict";
 
   const $ = id => document.getElementById(id);
+  const icon = window.frIcon;
 
   const page = $("accountPage");
 
@@ -46,7 +47,7 @@
     const d = new Date(value);
     return isNaN(d)
       ? ""
-      : d.toLocaleString("ar-EG", { dateStyle: "medium", timeStyle: "short" });
+      : d.toLocaleString("ar-EG-u-nu-latn", { dateStyle: "medium", timeStyle: "short" });
   };
 
   const options = (list, selected) => list.map(item => {
@@ -273,7 +274,7 @@
       profile.phone = phone || null;
       setDisplayName(name);
       fillHeader();
-      say(message, "تم حفظ بياناتك ✅", true);
+      say(message, "تم حفظ بياناتك", true);
 
     } catch (error) {
       console.error("Profile error:", error);
@@ -366,7 +367,7 @@
       if (error) throw error;
 
       $("passwordForm").reset();
-      say(message, "تم تغيير كلمة المرور ✅", true);
+      say(message, "تم تغيير كلمة المرور", true);
 
     } catch (error) {
       console.error("Password error:", error);
@@ -416,9 +417,9 @@
     list.innerHTML = addresses.map(a => `
       <article class="offer-row">
         <div class="offer-main">
-          <strong>🏠 ${escapeHtml(a.address_label || "عنوان")}</strong>
+          <strong>${icon("house")} ${escapeHtml(a.address_label || "عنوان")}</strong>
           <small>${escapeHtml(addressLine(a))}</small>
-          ${a.delivery_notes ? `<small>📝 ${escapeHtml(a.delivery_notes)}</small>` : ""}
+          ${a.delivery_notes ? `<small>${icon("notebook-pen")} ${escapeHtml(a.delivery_notes)}</small>` : ""}
         </div>
         <div class="offer-actions">
           <button class="button button-small button-outline" type="button" data-edit-address="${Number(a.address_id)}">تعديل</button>
@@ -437,6 +438,7 @@
     addressForm.reset();
     $("addressCancelEdit").classList.add("hidden");
     addressForm.querySelector('button[type="submit"]').textContent = "حفظ العنوان";
+    $("addressFormTitle").textContent = "إضافة عنوان";
     say($("saveAddressMessage"), "");
   }
 
@@ -460,6 +462,7 @@
       $("addressNotes").value = a.delivery_notes || "";
       $("addressCancelEdit").classList.remove("hidden");
       addressForm.querySelector('button[type="submit"]').textContent = "حفظ التعديل";
+      $("addressFormTitle").textContent = `تعديل العنوان: ${a.address_label || a.city || ""}`;
       if (addressForm.scrollIntoView) {
         addressForm.scrollIntoView({ behavior: "smooth", block: "center" });
       }
@@ -480,7 +483,7 @@
 
       if (error) {
         console.error("Address delete error:", error);
-        showToast(friendlyError(error, "تعذر حذف العنوان."));
+        showToast(friendlyError(error, "تعذر حذف العنوان."), "error");
         return;
       }
 
@@ -537,7 +540,7 @@
     }
 
     resetAddressEditing();
-    say(message, "تم حفظ التعديل ✅", true);
+    say(message, "تم حفظ التعديل", true);
     loadAddressList();
     if (typeof loadCustomerAddresses === "function") loadCustomerAddresses();
   }, true);
@@ -582,10 +585,10 @@
 
     const status = seller.verification_status;
     const banner = status === "Verified"
-      ? '<p class="status-banner ok">✅ حسابك كبائع موثّق.</p>'
+      ? `<p class="status-banner ok">${icon("circle-check")} حسابك كبائع موثّق.</p>`
       : status === "Rejected"
         ? '<p class="status-banner bad">للأسف تم رفض طلب الانضمام. تواصل مع الإدارة لمعرفة التفاصيل.</p>'
-        : '<p class="status-banner wait">⏳ طلبك قيد المراجعة من الإدارة. هتقدر تفتح لوحة البائع بعد الموافقة.</p>';
+        : `<p class="status-banner wait">${icon("hourglass")} طلبك قيد المراجعة من الإدارة. هتقدر تفتح لوحة البائع بعد الموافقة.</p>`;
 
     const types = SELLER_TYPES.includes(seller.business_type) || !seller.business_type
       ? SELLER_TYPES
@@ -605,7 +608,7 @@
         <button class="button button-primary" type="submit">حفظ البيانات</button>
       </form>
       ${status === "Verified"
-        ? '<button class="button button-primary full-width" type="button" id="acOpenDashboard">🏪 فتح لوحة البائع (العروض والفروع والطلبات)</button>'
+        ? `<button class="button button-primary full-width" type="button" id="acOpenDashboard">${icon("store")} فتح لوحة البائع (العروض والفروع والطلبات)</button>`
         : ""}`;
   }
 
@@ -640,7 +643,7 @@
 
         if (error) throw error;
 
-        showToast("تم إرسال طلب الانضمام ✅");
+        showToast("تم إرسال طلب الانضمام", "ok");
         await renderSellerPanel();
 
       } else {
@@ -653,7 +656,7 @@
         if (error) throw error;
         if (!data || !data.length) throw new Error("not saved");
 
-        say(message, "تم حفظ البيانات ✅", true);
+        say(message, "تم حفظ البيانات", true);
       }
     } catch (error) {
       console.error("Seller form error:", error);
@@ -664,7 +667,7 @@
   });
 
   $("sellerPanel").addEventListener("click", event => {
-    if (event.target.closest("#acOpenDashboard")) $("sellerButton").click();
+    if (event.target.closest("#acOpenDashboard")) window.frOpenSellerFlow();
   });
 
   // ================================================
@@ -706,12 +709,12 @@
     if (status !== "Verified") {
       box.innerHTML = status === "Rejected"
         ? '<p class="status-banner bad">للأسف تم رفض طلب الانضمام كسائق. تواصل مع الإدارة لمعرفة التفاصيل.</p>'
-        : '<p class="status-banner wait">⏳ طلب انضمامك كسائق قيد المراجعة من الإدارة.</p>';
+        : `<p class="status-banner wait">${icon("hourglass")} طلب انضمامك كسائق قيد المراجعة من الإدارة.</p>`;
       return;
     }
 
     box.innerHTML = `
-      <p class="status-banner ok">✅ حسابك كسائق موثّق.</p>
+      <p class="status-banner ok">${icon("circle-check")} حسابك كسائق موثّق.</p>
       <div class="account-card">
         <h3>حالتي</h3>
         <label for="acAvailability">أنا دلوقتي</label>
@@ -761,7 +764,7 @@
 
       if (error) throw error;
 
-      showToast("تم إرسال طلب الانضمام كسائق ✅");
+      showToast("تم إرسال طلب الانضمام كسائق", "ok");
       await renderDriverPanel();
 
     } catch (error) {
@@ -783,7 +786,7 @@
 
     if (error || !data || !data.length) {
       console.error("Availability error:", error);
-      showToast(error ? friendlyError(error, "تعذر تحديث الحالة.") : "ما اتحدثتش الحالة.");
+      showToast(error ? friendlyError(error, "تعذر تحديث الحالة.") : "ما اتحدثتش الحالة.", "error");
       event.target.value = driver.availability_status;
       return;
     }
@@ -849,9 +852,9 @@
               ${escapeHtml(DELIVERY_LABEL[d.delivery_status] || d.delivery_status)}
             </span>
           </header>
-          <div class="order-line">🏪 استلم من: <b>${escapeHtml(d.seller_orders?.sellers?.business_name || "")}</b>${fromLine ? ` — ${escapeHtml(fromLine)}` : ""}</div>
-          <div class="order-line">📍 سلّم إلى: ${escapeHtml(d.addresses ? addressLine(d.addresses) : "")}</div>
-          ${d.addresses?.delivery_notes ? `<div class="order-line">📝 ${escapeHtml(d.addresses.delivery_notes)}</div>` : ""}
+          <div class="order-line">${icon("store")} استلم من: <b>${escapeHtml(d.seller_orders?.sellers?.business_name || "")}</b>${fromLine ? ` — ${escapeHtml(fromLine)}` : ""}</div>
+          <div class="order-line">${icon("map-pin")} سلّم إلى: ${escapeHtml(d.addresses ? addressLine(d.addresses) : "")}</div>
+          ${d.addresses?.delivery_notes ? `<div class="order-line">${icon("notebook-pen")} ${escapeHtml(d.addresses.delivery_notes)}</div>` : ""}
           ${actions ? `<footer class="order-foot"><div class="offer-actions">${actions}</div></footer>` : ""}
         </article>`;
     }).join("");
@@ -893,12 +896,12 @@
 
     if (error || !data || !data.length) {
       console.error("Delivery update error:", error);
-      showToast(error ? friendlyError(error, "تعذر تحديث التوصيلة.") : "ما اتحدثتش التوصيلة.");
+      showToast(error ? friendlyError(error, "تعذر تحديث التوصيلة.") : "ما اتحدثتش التوصيلة.", "error");
       button.disabled = false;
       return;
     }
 
-    showToast("تم تحديث التوصيلة ✅");
+    showToast("تم تحديث التوصيلة", "ok");
     loadDeliveries();
   });
 })();

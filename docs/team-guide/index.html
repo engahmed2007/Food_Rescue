@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>دليل الفريق | Food Rescue</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@600;700;800;900&family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* دليل للطباعة A4: صفحة غلاف، وبعدين الصفحات العامة، وبعدين صفحة لكل عضو (بتبدأ دايمًا في صفحة جديدة) */
+:root{
+  --deep:#071d15; --green-dark:#0f3d2e; --green:#13694a; --soft:#e4f2ea; --tint:#f2f8f4;
+  --lime:#d4f07a; --lime-ink:#2b3a07; --orange:#c2621f; --orange-soft:#fbeadd;
+  --ink:#0b1a13; --ink-2:#34493f; --muted:#5f7068; --line:#dfe6e0; --paper:#ffffff; --cream:#f7f5ee;
+  --display:'Alexandria','Cairo',sans-serif; --body:'Cairo',sans-serif;
+}
+@page{size:A4;margin:16mm 14mm 18mm}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--paper)}
+body{font-family:var(--body);color:var(--ink);font-size:12.4px;line-height:1.8;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+h1,h2,h3,h4{font-family:var(--display);margin:0;line-height:1.4;letter-spacing:-.2px}
+p{margin:0}
+ul,ol{margin:0;padding:0 18px 0 0}
+li{margin:2px 0}
+code,.ltr{direction:ltr;unicode-bidi:isolate;font-family:Consolas,'Cascadia Mono',monospace;font-size:.92em;background:var(--tint);border:1px solid var(--line);border-radius:5px;padding:0 5px;color:var(--green-dark)}
+.cmd{display:block;direction:ltr;text-align:left;font-family:Consolas,'Cascadia Mono',monospace;font-size:11.4px;background:var(--deep);color:#d9f2e2;border-radius:8px;padding:8px 12px;margin:6px 0;white-space:pre-wrap;word-break:break-all}
+.cmd b{color:var(--lime);font-weight:600;font-family:var(--body);direction:rtl;unicode-bidi:isolate}
+.new-page{break-before:page}
+.avoid{break-inside:avoid}
+.kicker{font-family:var(--display);font-weight:700;font-size:12px;color:var(--green);display:inline-flex;align-items:center;gap:8px}
+.kicker::before{content:"";width:22px;height:3px;border-radius:3px;background:currentColor}
+.section-title{font-size:23px;color:var(--deep);margin:4px 0 12px}
+.lead{font-size:13.5px;color:var(--ink-2)}
+.card{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fff}
+.card h4{font-size:13.5px;color:var(--deep);margin-bottom:6px;display:flex;align-items:center;gap:8px}
+.card h4 .dot{width:8px;height:8px;border-radius:50%;background:var(--green);flex:none}
+.card.soft{background:var(--tint);border-color:#d3e6da}
+.card.dark{background:var(--deep);border-color:var(--deep);color:#e4efe8}
+.card.dark h4{color:var(--lime)}
+.card.warn{background:var(--orange-soft);border-color:#f1cfb4}
+.card.warn h4{color:#8a3d0c}
+.card.warn h4 .dot{background:var(--orange)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stack{display:grid;gap:10px}
+table{width:100%;border-collapse:collapse;font-size:11.8px}
+th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:right;vertical-align:top}
+thead th{background:var(--deep);color:#fff;font-weight:700;font-family:var(--display);font-size:11.5px}
+thead th:first-child{border-radius:0 8px 0 0}
+thead th:last-child{border-radius:8px 0 0 0}
+tbody tr:nth-child(even) td{background:#fafcfa}
+.tag{display:inline-block;font-size:10.5px;font-weight:800;border-radius:20px;padding:0 8px;background:var(--lime);color:var(--lime-ink);white-space:nowrap}
+.tag.g{background:var(--soft);color:var(--green-dark)}
+.tag.o{background:var(--orange-soft);color:#8a3d0c}
+.brand{display:inline-flex;align-items:center;gap:8px;direction:ltr;font-family:var(--display);font-weight:800}
+.mark{width:28px;height:28px;border-radius:8px;background:var(--deep);color:var(--lime);display:grid;place-items:center}
+.mark svg{width:19px;height:19px}
+
+/* ---------- الغلاف ---------- */
+.cover{height:262mm;border-radius:18px;background:var(--deep);color:#fff;position:relative;overflow:hidden;padding:40px 40px 34px;display:flex;flex-direction:column}
+.cover::before{content:"";position:absolute;width:520px;height:520px;border-radius:50%;background:radial-gradient(closest-side,rgba(212,240,122,.22),transparent 70%);top:-180px;left:-160px}
+.cover .photo{position:absolute;inset:auto 0 0 0;height:44%;background:url(../../presentation/assets/cover.jpg) center/cover;opacity:.9}
+.cover .photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--deep) 0%,rgba(7,29,21,.85) 12%,rgba(7,29,21,.2) 50%,rgba(7,29,21,.6) 100%)}
+.cover .brand{font-size:22px;color:#fff;position:relative}
+.cover .brand .mark{background:var(--lime);color:var(--deep);width:38px;height:38px;border-radius:11px}
+.cover .brand .mark svg{width:25px;height:25px}
+.cover .brand b{color:var(--lime)}
+.cover h1{font-size:54px;line-height:1.25;margin-top:56px;position:relative;font-weight:900}
+.cover h1 span{color:var(--lime)}
+.cover p{font-size:16px;color:#bcd2c5;margin-top:14px;max-width:520px;position:relative;line-height:1.9}
+.cover .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:24px;position:relative}
+.cover .chips span{border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);border-radius:20px;padding:3px 12px;font-size:12px;font-weight:700}
+.cover .chips span.l{background:var(--lime);color:var(--lime-ink);border-color:var(--lime)}
+.cover .bottom{margin-top:auto;position:relative;display:flex;justify-content:space-between;align-items:flex-end;font-size:12px;color:#cfe0d6}
+
+/* ---------- سلسلة الأجزاء ---------- */
+.chain{display:flex;flex-wrap:wrap;gap:4px;align-items:center;font-size:11px;font-weight:700}
+.chain span{padding:2px 9px;border-radius:14px;background:var(--tint);border:1px solid var(--line);color:var(--ink-2)}
+.chain span.me{background:var(--deep);border-color:var(--deep);color:var(--lime)}
+.chain i{color:var(--orange);font-style:normal}
+
+/* ---------- رأس صفحة العضو ---------- */
+.member-head{display:grid;grid-template-columns:86px 1fr auto;gap:16px;align-items:center;background:var(--deep);color:#fff;border-radius:16px;padding:16px 20px;margin-bottom:10px}
+.member-head .num{width:86px;height:86px;border-radius:20px;background:var(--lime);color:var(--deep);display:grid;place-items:center;font-family:var(--display);font-weight:900;font-size:40px}
+.member-head h2{font-size:25px;color:#fff}
+.member-head .part{font-size:15px;color:var(--lime);font-weight:700;font-family:var(--display)}
+.member-head .meta{display:grid;gap:4px;justify-items:start;font-size:11.5px;color:#cfe0d6;text-align:left}
+.member-head .meta b{color:#fff}
+.one-line{font-size:13.5px;color:var(--ink-2);margin:6px 0 10px;padding:9px 14px;border-right:4px solid var(--green);background:var(--tint);border-radius:8px}
+.say li{margin:3px 0}
+.say li b{color:var(--deep)}
+.qa{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.qa div{border:1px solid var(--line);border-radius:10px;padding:8px 11px;background:#fff;break-inside:avoid}
+.qa b{display:block;color:var(--deep);font-size:12.2px}
+.qa span{display:block;color:var(--ink-2);font-size:11.8px}
+.qa b::before{content:"س: ";color:var(--orange)}
+.qa span::before{content:"ج: ";color:var(--green);font-weight:800}
+.task ol li{margin:3px 0}
+.expected{margin-top:6px;padding:6px 10px;border-radius:8px;background:var(--soft);color:var(--green-dark);font-weight:700;font-size:11.8px}
+.shot{border-radius:10px;overflow:hidden;border:1px solid var(--line)}
+.shot img{display:block;width:100%}
+.mini{font-size:11px;color:var(--muted)}
+
+/* ---------- صفحة العضو: كل عضو في صفحة واحدة بالظبط ---------- */
+section:has(.member-head){font-size:11.2px;line-height:1.62}
+section:has(.member-head) .member-head{grid-template-columns:62px 1fr auto;padding:11px 16px;gap:13px;margin-bottom:7px;border-radius:14px}
+section:has(.member-head) .member-head .num{width:62px;height:62px;border-radius:16px;font-size:30px}
+section:has(.member-head) .member-head h2{font-size:21px}
+section:has(.member-head) .member-head .part{font-size:13.5px}
+section:has(.member-head) .one-line{font-size:12.2px;margin:6px 0 8px;padding:6px 12px}
+section:has(.member-head) .grid2{gap:8px}
+section:has(.member-head) .stack{gap:8px}
+section:has(.member-head) .card{padding:8px 11px;border-radius:10px}
+section:has(.member-head) .card h4{font-size:12.4px;margin-bottom:3px}
+section:has(.member-head) li{margin:1px 0}
+section:has(.member-head) .cmd{font-size:10.4px;padding:6px 10px;margin:4px 0}
+section:has(.member-head) .expected{font-size:11px;padding:5px 9px;margin-top:5px}
+section:has(.member-head) .shot img{height:150px;object-fit:cover;object-position:top}
+section:has(.member-head) h3{font-size:13.5px!important;margin:9px 0 5px!important;break-after:avoid}
+section:has(.member-head) .qa{gap:6px}
+section:has(.member-head) .qa div{padding:5px 9px}
+section:has(.member-head) .qa b{font-size:11.2px}
+section:has(.member-head) .qa span{font-size:10.9px;line-height:1.55}
+section:has(.member-head) .chain{font-size:10.2px}
+section:has(.member-head) .chain span{padding:1px 8px}
+section:has(.member-head) .member-head .num.two{font-size:24px}
+
+/* ---------- صفحة خريطة العلاقات ---------- */
+.map{font-size:11px;line-height:1.55}
+.map .section-title{margin-bottom:8px}
+.map table{font-size:10.6px}
+.map th,.map td{padding:3.4px 7px}
+.map td code{font-size:10px}
+.map .rt{display:inline-block;min-width:34px;text-align:center;font-weight:800;border-radius:10px;padding:0 6px;font-size:10px;direction:ltr}
+.map .rt.n1{background:var(--orange-soft);color:#8a3d0c}
+.map .rt.o1{background:var(--soft);color:var(--green-dark)}
+.map .rt.nm{background:var(--lime);color:var(--lime-ink)}
+.map tr.grp td{background:var(--tint)!important;font-family:var(--display);font-weight:800;color:var(--green);font-size:10.6px;padding:3px 7px}
+.map .card{padding:9px 12px}
+.map .card h4{font-size:12.4px;margin-bottom:4px}
+.map li{margin:1px 0}
+.flow{display:grid;gap:5px;margin-top:4px}
+.flow div{display:grid;grid-template-columns:104px 1fr;gap:8px;align-items:center}
+.flow code{text-align:center}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="leaf" viewBox="0 0 32 32"><path d="M24 8c-8 0-14 3.5-15.3 11.6-.3 2 .4 3.9 1.6 5.1 1.2-3.6 3.6-6.8 7.7-9.4-3.4 3-5.4 6-6.2 9.4C20 25 24.4 19.6 24 8Z" fill="currentColor"/></symbol>
+</svg>
+
+<!-- ======================= الغلاف ======================= -->
+<section class="cover">
+  <div class="photo"></div>
+  <span class="brand"><span class="mark"><svg><use href="#leaf"/></svg></span>Food<b>Rescue</b></span>
+  <h1>دليل الفريق<br><span>كل واحد عليه إيه</span></h1>
+  <p>لكل عضو صفحة: بيشرح إيه بالظبط، يعرض إيه لايف، يذاكر أنهي ملفات، يعمل إيه بإيده في المشروع، والأسئلة المتوقعة وإجاباتها.</p>
+  <div class="chips"><span class="l">7 أجزاء • 7 أعضاء</span><span>21 شريحة • حوالي 20 دقيقة</span><span>موقع • لوحات • API • تطبيق أندرويد • ذكاء اصطناعي</span></div>
+  <div class="bottom"><span>مشروع تخرج • تخصص علم البيانات</span><span>نوفمبر 2026</span></div>
+</section>
+
+<!-- ======================= فكرة التقسيم ======================= -->
+<section class="new-page">
+  <span class="kicker">فكرة التقسيم</span>
+  <h2 class="section-title">كل واحد ليه جزء واحد كامل: يفهمه، يشرحه، يختبره، يقدّمه</h2>
+  <p class="lead">التقسيم ماشي على شرايح البريزنتيشن بالظبط. كل جزء ليه صاحب (وقاعدة البيانات متقسمة على اتنين: الجداول والبيانات، والعلاقات والربط)، ولو اللجنة سألت حد في حاجة مش بتاعته يقول: <b>"ده جزء زميلنا فلان"</b>، وصاحب الجزء هو اللي يجاوب. ده بيبيّن إن الشغل متقسم ومنظم.</p>
+
+  <h3 style="font-size:16px;color:var(--deep);margin:16px 0 8px">ترتيب العرض والوقت</h3>
+  <table class="avoid">
+    <thead><tr><th>#</th><th>مين</th><th>الجزء</th><th>الشرايح</th><th>يعرض لايف</th><th>الوقت</th></tr></thead>
+    <tbody>
+      <tr><td>—</td><td><b>أحمد محمد يوسف</b></td><td>الافتتاح: المشكلة والفكرة والبنية</td><td>1 – 8</td><td>الموقع مفتوح على الرئيسية</td><td>2.5 د</td></tr>
+      <tr><td>1أ</td><td><b>اسماء احمد</b></td><td>قاعدة البيانات: الجداول والبيانات والصور</td><td>9</td><td>جدول العروض وصورها</td><td>1.5 د</td></tr>
+      <tr><td>1ب</td><td><b>احمد ممدوح</b></td><td>قاعدة البيانات: العلاقات والربط</td><td>10</td><td>طلب واحد ماشي على الجداول</td><td>1.5 د</td></tr>
+      <tr><td>2</td><td><b>احمد رجب</b></td><td>الأمان وقواعد العمل</td><td>11</td><td>القاعدة بترفض طلب غلط</td><td>2 د</td></tr>
+      <tr><td>3</td><td><b>احمد محمد يوسف</b></td><td>الـ Backend API</td><td>12</td><td>صفحة /docs + الـ 40 اختبار</td><td>2 د</td></tr>
+      <tr><td>4</td><td><b>اسماء</b></td><td>موقع العميل</td><td>13</td><td>رحلة طلب كاملة</td><td>2.5 د</td></tr>
+      <tr><td>5</td><td><b>ابراهيم</b></td><td>لوحات البائع والسائق والأدمن</td><td>14</td><td>عرض جديد بـ"اقترح لي سعر"</td><td>2.5 د</td></tr>
+      <tr><td>6</td><td><b>احمد ممدوح</b></td><td>تطبيق الأندرويد</td><td>15</td><td>التطبيق على موبايله</td><td>1.5 د</td></tr>
+      <tr><td>7</td><td><b>احمد حاتم</b></td><td>علم البيانات</td><td>16 – 18</td><td>تجربة التسعير + التوقعات</td><td>3 د</td></tr>
+      <tr><td>—</td><td><b>أحمد محمد يوسف</b></td><td>الختام: الاختبارات والحدود والشكر</td><td>19 – 21</td><td>—</td><td>1 د</td></tr>
+      <tr><td colspan="5" style="text-align:left;font-weight:800">الإجمالي</td><td><b>≈ 20 د</b></td></tr>
+    </tbody>
+  </table>
+  <p class="mini" style="margin-top:4px">الافتتاح والختام مقترحين لأحمد محمد يوسف، وممكن تغيّروهم في البروفة لأي حد.</p>
+
+  <h3 style="font-size:16px;color:var(--deep);margin:16px 0 8px">إزاي الأجزاء بتكلّم بعض</h3>
+  <div class="card soft avoid">
+    <div class="chain" style="margin-bottom:8px"><span>1 قاعدة البيانات</span><i>←</i><span>2 الأمان</span><i>←</i><span>3 الـ API</span><i>←</i><span>4 موقع العميل</span><i>←</i><span>5 اللوحات</span><i>←</i><span>6 التطبيق</span><i>←</i><span>7 علم البيانات</span></div>
+    <ul>
+      <li><b>Supabase</b> هي الأساس: أسماء أحمد مسؤولة عن الجداول والبيانات والصور، وأحمد ممدوح عن العلاقات اللي بتربط الجداول ببعض، وربط القاعدة بالموقع والـ API.</li>
+      <li><b>القواعد والصلاحيات</b> (أحمد رجب) جوه القاعدة نفسها، فكل الواجهات بتمشي بيها غصب عنها.</li>
+      <li><b>الموقع واللوحات</b> (أسماء وإبراهيم) بيكلّموا Supabase مباشرة بتوكن المستخدم.</li>
+      <li><b>الـ API</b> (أحمد محمد يوسف) واجهة موحدة للتطبيق ولأي عميل تاني، وفيها مسارات الذكاء الاصطناعي.</li>
+      <li><b>التطبيق</b> (أحمد ممدوح) بيشغّل نفس الموقع جوه تطبيق أندرويد حقيقي.</li>
+      <li><b>الذكاء الاصطناعي</b> (أحمد حاتم): التوقعات بتتحمّل في جدول في القاعدة، والتسعير شغال جوه المتصفح.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ======================= مين يجاوب + اللي الكل يعرفه ======================= -->
+<section class="new-page">
+  <span class="kicker">مين يجاوب على إيه</span>
+  <h2 class="section-title">لو السؤال عن…، يجاوب…</h2>
+  <table class="avoid">
+    <thead><tr><th style="width:62%">لو السؤال عن…</th><th>يجاوب</th></tr></thead>
+    <tbody>
+      <tr><td>المشكلة، الفكرة، المستفيدين، الأثر، Design Thinking، البنية التقنية</td><td><b>أحمد محمد يوسف</b></td></tr>
+      <tr><td>الجداول وأعمدتها، البيانات التجريبية (الـ 69 عرض)، صور العروض، العرض بيختفي إزاي لما يخلص</td><td><b>اسماء احمد</b></td></tr>
+      <tr><td>العلاقات والمفاتيح، الطلب بيتقسم إزاي، order_items و N:M، ليه الحذف إخفاء، القاعدة متوصلة بالمشروع إزاي</td><td><b>احمد ممدوح</b></td></tr>
+      <tr><td>RLS، الصلاحيات، المفتاح العام والسري، دوال الطلب والإلغاء، مين يوثّق التجار</td><td><b>احمد رجب</b></td></tr>
+      <tr><td>FastAPI، المسارات، /docs، الاختبارات الـ 40، Docker، ليه الموقع مش بيكلّم الـ API</td><td><b>احمد محمد يوسف</b></td></tr>
+      <tr><td>الصفحة الرئيسية، صفحة العروض، البحث والفلاتر، السلة، الطلب، الإلغاء، التقييم، حسابي، الموبايل (مقاسات الموقع)</td><td><b>اسماء</b></td></tr>
+      <tr><td>لوحة البائع، حالات الطلب، الفروع، تبويب التوقعات، لوحة الأدمن، وضع السائق</td><td><b>ابراهيم</b></td></tr>
+      <tr><td>تطبيق الأندرويد، الـ APK، WebView، زرار الرجوع، الصلاحيات، التوقيع، Flutter</td><td><b>احمد ممدوح</b></td></tr>
+      <tr><td>توقع الفائض، التسعير الذكي، البيانات المحاكاة، الأرقام والمقاييس، النموذج في المتصفح</td><td><b>احمد حاتم</b></td></tr>
+    </tbody>
+  </table>
+
+  <span class="kicker" style="margin-top:18px">لازم كل الفريق يعرفه</span>
+  <h2 class="section-title">أسئلة أي حد ممكن يتسألها</h2>
+  <div class="qa">
+    <div><b>المشروع بيعمل إيه في جملة؟</b><span>منصة بتوصّل الأكل الفائض من المحلات للناس القريبة بخصم قبل ما يترمي، وبتدّي التاجر توقع للفائض واقتراح للخصم بالذكاء الاصطناعي.</span></div>
+    <div><b>المنصة متقسمة إزاي؟</b><span>قاعدة بيانات Supabase، وموقع ولوحات بيكلّموها مباشرة، وواجهة API للتطبيق، وتطبيق أندرويد، ونموذجين ذكاء اصطناعي.</span></div>
+    <div><b>مين المستفيد؟</b><span>الزبون (سعر أقل)، والتاجر (يسترد جزء من التمن)، والسائق (توصيل واضح)، والأدمن (متابعة الأثر)، والبيئة (هدر أقل).</span></div>
+    <div><b>الأرقام الأساسية؟</b><span>69 عرض • 23 محل • 4 أصناف • 16 جدول • 48 مسار API • 40 اختبار API • 51 فحص متصفح.</span></div>
+    <div><b>البيانات حقيقية؟</b><span>العروض والمحلات في القاعدة تجريبية، وبيانات تدريب الذكاء محاكاة لحد ما تتجمع مبيعات حقيقية. ده مكتوب في البريزنتيشن بوضوح.</span></div>
+    <div><b>إيه اللي لسه ما اتعملش؟</b><span>تطبيق Flutter كامل، والدفع الإلكتروني (دلوقتي كاش)، وتجربة ميدانية مع محلات، وإعادة التدريب على بيانات حقيقية.</span></div>
+    <div><b>إنت عملت إيه في المشروع؟</b><span>اسم جزءك + الديمو بتاعك + المهمة العملية اللي عملتها بإيدك (مكتوبة في صفحتك).</span></div>
+    <div><b>ليه مش تطبيق جاهز زي Too Good To Go؟</b><span>إحنا مركّزين على السوق المحلي بالعربي، والإضافة الأساسية إن التاجر بياخد توقع للفائض واقتراح خصم مش تخمين.</span></div>
+  </div>
+</section>
+
+<!-- ======================= الخطة الزمنية ======================= -->
+<section class="new-page">
+  <span class="kicker">الخطة الزمنية</span>
+  <h2 class="section-title">من النهارده لحد يوم المناقشة</h2>
+  <div class="grid2" style="grid-template-columns:1fr 1fr 1fr">
+    <div class="card avoid"><h4><span class="dot"></span>المرحلة 1 · التجهيز (يومين)</h4>
+      <ul><li>كل واحد يسطّب <b>Node.js</b> و <b>Python 3.12</b>.</li><li>ياخد نسخة من فولدر <code>food-rescue</code>.</li><li>يشغّل الموقع على جهازه (الأمر تحت) ويتفرج عليه كله.</li><li>يقرا الدليل ده كله، ويشوف البريزنتيشن.</li></ul></div>
+    <div class="card avoid"><h4><span class="dot"></span>المرحلة 2 · كل واحد في جزءه (3 لـ 4 أيام)</h4>
+      <ul><li>ينفّذ المهمة العملية اللي في صفحته على <b>نسخته الشخصية</b>، ويتأكد من النتيجة المتوقعة.</li><li>يجهّز كلامه على شريحته.</li><li>يذاكر أسئلة جزءه.</li></ul></div>
+    <div class="card avoid"><h4><span class="dot"></span>المرحلة 3 · البروفة (قبلها بيومين)</h4>
+      <ul><li>بروفة كاملة بالترتيب وبالوقت.</li><li>كل واحد يسأل اللي بعده أسئلة جزءه.</li><li>تسجيل فيديو للديمو كاحتياطي.</li></ul></div>
+  </div>
+
+  <h3 style="font-size:16px;color:var(--deep);margin:16px 0 6px">تشغيل الموقع على أي جهاز</h3>
+  <div class="cmd"><b># من جوه فولدر food-rescue</b>
+node tools/serve.mjs
+<b># وافتح في المتصفح:</b> http://127.0.0.1:8766/</div>
+
+  <h3 style="font-size:16px;color:var(--deep);margin:16px 0 6px">حسابات الديمو (لازم تتجهز قبلها)</h3>
+  <table class="avoid">
+    <thead><tr><th>الحساب</th><th>بيستخدمه</th><th>إزاي يتعمل</th></tr></thead>
+    <tbody>
+      <tr><td><b>زبون</b></td><td>اسماء</td><td>"تسجيل الدخول" ← "إنشاء حساب" من الموقع، وتأكيد الإيميل.</td></tr>
+      <tr><td><b>بائع موثّق</b></td><td>ابراهيم</td><td>حساب جديد ← "انضم كبائع" ← الأدمن يوثّقه ← يضيف فرع.</td></tr>
+      <tr><td><b>سائق موثّق</b></td><td>ابراهيم</td><td>حساب جديد ← حسابي ← "أنا سائق" ← الأدمن يوثّقه.</td></tr>
+      <tr><td><b>أدمن</b></td><td>ابراهيم واحمد رجب</td><td>من Supabase: جدول <code>users</code> ← عمود <code>role</code> ← <code>Admin</code> للحساب ده.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="card warn avoid" style="margin-top:14px"><h4><span class="dot"></span>يوم المناقشة: الصبح بدري</h4>
+    <ol>
+      <li>تشغيل <code>supabase/fill_offers_ar.sql</code> في Supabase ← SQL Editor (اسماء احمد). ده بيرجّع العروض متاحة بالعربي وبصور، وعدّاداتها من أول وجديد.</li>
+      <li>التأكد إن التوقعات لسه سارية. لو المناقشة بعد 4 ديسمبر، أحمد حاتم يشغّل <code>refresh_forecasts.py</code> ويحمّل الملف الجديد.</li>
+      <li>الـ 4 حسابات مسجّلين دخول، كل واحد في نافذة متصفح منفصلة (Profile مختلف).</li>
+      <li>الـ APK متسطّب على موبايل احمد ممدوح، والموبايل مشحون وعليه نت.</li>
+      <li>اللاب مشحون، والسيرفر شغال، والبريزنتيشن مفتوحة. والـ PDF والفيديو الاحتياطي على اللاب وعلى فلاشة.</li>
+      <li>الوقوف بنفس ترتيب العرض.</li>
+    </ol>
+  </div>
+  <div class="card soft avoid" style="margin-top:10px"><h4><span class="dot"></span>قاعدة مهمة</h4>
+    <p>كل التجارب في المهام العملية بتتعمل على <b>نسخة شخصية</b> من المشروع. النسخة الأساسية اللي هتتعرض ما تتلمسش.</p>
+  </div>
+</section>
+
+<!-- ======================= 1أ. اسماء احمد ======================= -->
+<section class="new-page">
+  <div class="member-head avoid">
+    <div class="num two">1أ</div>
+    <div><h2>اسماء احمد</h2><div class="part">قاعدة البيانات: الجداول والبيانات والصور</div></div>
+    <div class="meta"><span>الشريحة: <b>9</b></span><span>الوقت: <b>1.5 د</b></span></div>
+  </div>
+  <div class="chain"><span class="me">1 قاعدة البيانات</span><i>←</i><span>2 الأمان</span><i>←</i><span>3 الـ API</span><i>←</i><span>4 الموقع</span><i>←</i><span>5 اللوحات</span><i>←</i><span>6 التطبيق</span><i>←</i><span>7 الذكاء</span></div>
+  <p class="one-line"><b>إنتي الأساس:</b> الجداول اللي كل حاجة في المنصة بتتخزن فيها، والبيانات والصور اللي بتخلّي الموقع شكله حقيقي.</p>
+
+  <div class="grid2">
+    <div class="stack">
+      <div class="card avoid"><h4><span class="dot"></span>الجزء بالظبط</h4>
+        <ul>
+          <li>قاعدة <span class="ltr">Supabase</span> (نوعها PostgreSQL) فيها <b>16 جدول في 6 مجموعات</b>:
+            <ul class="mini">
+              <li>الحسابات: <code>users</code> <code>addresses</code></li>
+              <li>المحلات: <code>sellers</code> <code>seller_locations</code></li>
+              <li>العروض: <code>products</code> <code>product_images</code> <code>categories</code></li>
+              <li>الطلبات: <code>orders</code> <code>seller_orders</code> <code>order_items</code> <code>payments</code> <code>refunds</code></li>
+              <li>التوصيل: <code>deliveries</code> <code>delivery_drivers</code></li>
+              <li>التقييم والذكاء: <code>reviews</code> <code>surplus_forecasts</code></li>
+            </ul></li>
+          <li>أعمدة العرض: الاسم والوصف، والسعر الأصلي والسعر بعد الخصم، والكمية، ووقت الانتهاء، والحالة (<code>Available</code> أو <code>Expired</code> أو <code>Hidden</code>).</li>
+          <li><b>البيانات التجريبية:</b> 69 عرض من 23 محل في 4 أصناف (مخبوزات، خضار، فاكهة، ألبان). الملف <code>supabase/fill_offers_ar.sql</code> بيحوّل 68 منهم لأسماء عربي وأسعار واقعية ومواعيد جديدة.</li>
+          <li><b>الصور:</b> جدول <code>product_images</code> (رابط الصورة + <code>is_primary</code>)، والصور من Unsplash و Wikimedia، ومصادرها في <code>web/credits.html</code>.</li>
+        </ul></div>
+      <div class="card avoid"><h4><span class="dot"></span>خارج جزءك ← مين</h4>
+        <p>العلاقات بين الجداول وتقسيم الطلب وربط القاعدة ← <b>احمد ممدوح</b> · الصلاحيات والدوال ← <b>احمد رجب</b> · جدول التوقعات بيتملا منين ← <b>احمد حاتم</b></p></div>
+      <div class="card avoid"><h4><span class="dot"></span>تذاكري إيه</h4>
+        <ul><li>الشريحة 9 في البريزنتيشن.</li><li>Supabase ← Table Editor: افتحي كل جدول وشوفي أعمدته.</li><li><code>supabase/fill_offers_ar.sql</code>، والعروض نفسها في <code>supabase/catalog/items.json</code> (منه بيتولّد ملف الـ SQL).</li></ul></div>
+    </div>
+    <div class="stack">
+      <div class="card avoid say"><h4><span class="dot"></span>اللي هتقوليه</h4>
+        <ul>
+          <li>"عندنا <b>قاعدة واحدة فيها 16 جدول</b>، بتقرا منها وتكتب فيها كل الواجهات: الموقع واللوحات والـ API والتطبيق."</li>
+          <li>"كل عرض ليه سعر أصلي وسعر بعد الخصم وكمية ووقت انتهاء، والموقع بيحسب الخصم والعدّاد منهم."</li>
+          <li>"البيانات تجريبية بس واقعية: أكل مصري، وأسعار السوق، و<b>صورة حقيقية لكل عرض</b>."</li>
+          <li>"العرض اللي وقته يخلص بيتحوّل <code>Expired</code> لوحده، فبيختفي من الموقع."</li>
+        </ul></div>
+      <div class="card dark avoid"><h4>الديمو اللايف</h4>
+        <ol><li>Supabase ← Table Editor ← <code>products</code>: عرض وأعمدته.</li><li><code>product_images</code>: صورة العرض ده (<code>is_primary</code>).</li><li>الموقع: نفس العرض بصورته وسعره.</li></ol></div>
+      <div class="card soft avoid task"><h4><span class="dot"></span>المهمة العملية (بإيدك)</h4>
+        <ol>
+          <li>تشغيل <code>supabase/fill_offers_ar.sql</code> في SQL Editor.</li>
+          <li>تشغيل استعلام التأكد اللي في آخر نفس الملف.</li>
+          <li>فتح الموقع والتأكد إن العروض بالعربي وكل عرض ليه صورة.</li>
+        </ol>
+        <div class="expected">المتوقع: 68 عرض بأسماء عربي وصورة لكل عرض، والموقع يعرضهم كده من غير أي معاينة.</div></div>
+    </div>
+  </div>
+
+  <h3 style="font-size:15px;color:var(--deep);margin:12px 0 6px">أسئلة متوقعة</h3>
+  <div class="qa">
+    <div><b>ليه Supabase؟</b><span>قاعدة PostgreSQL ومعاها تسجيل دخول وصلاحيات وواجهة جاهزة، من غير سيرفر نديره بنفسنا.</span></div>
+    <div><b>البيانات دي حقيقية؟</b><span>تجريبية عشان نعرض المنصة، بس الأكل والأسعار قريبة من السوق. لما نشتغل مع محلات حقيقية بتتشال.</span></div>
+    <div><b>العرض بيختفي إزاي لما وقته يخلص؟</b><span>مهمة مجدولة في القاعدة كل 5 دقايق بتحوّله Expired، والموقع كمان بيخفيه أول ما العدّاد يخلص.</span></div>
+    <div><b>فين صور العروض؟</b><span>جدول <code>product_images</code>، وكل عرض ليه صورة أساسية (is_primary)، والصور مجانية ومصادرها مكتوبة.</span></div>
+    <div><b>ليه سعرين للعرض؟</b><span>الأصلي وبعد الخصم، فالموقع بيحسب نسبة الخصم ويوريها، والتاجر يشوف هو نزّل قد إيه.</span></div>
+    <div><b>الأصناف متخزنة فين؟</b><span>جدول <code>categories</code> لوحده (4 أصناف)، وكل عرض بيشاور على صنفه. التفاصيل عند أحمد ممدوح.</span></div>
+  </div>
+</section>
+
+<!-- ======================= 1ب. احمد ممدوح: العلاقات والربط ======================= -->
+<section class="new-page">
+  <div class="member-head avoid">
+    <div class="num two">1ب</div>
+    <div><h2>احمد ممدوح</h2><div class="part">قاعدة البيانات: العلاقات والربط</div></div>
+    <div class="meta"><span>الشريحة: <b>10</b> (والأندرويد <b>15</b>)</span><span>الوقت: <b>1.5 د</b></span></div>
+  </div>
+  <div class="chain"><span class="me">1 قاعدة البيانات</span><i>←</i><span>2 الأمان</span><i>←</i><span>3 الـ API</span><i>←</i><span>4 الموقع</span><i>←</i><span>5 اللوحات</span><i>←</i><span>6 التطبيق</span><i>←</i><span>7 الذكاء</span></div>
+  <p class="one-line"><b>إنت اللي بتربط:</b> الجداول ببعض (كل جدول تبع مين)، والقاعدة بالمشروع (الموقع والـ API والتطبيق).</p>
+
+  <div class="grid2">
+    <div class="stack">
+      <div class="card avoid"><h4><span class="dot"></span>الجزء بالظبط</h4>
+        <ul>
+          <li><b>المفتاح الأساسي (PK):</b> رقم مميز لكل صف، زي <code>product_id</code>.</li>
+          <li><b>المفتاح الأجنبي (FK):</b> عمود في الجدول "الابن" بيشاور على "الأب"، زي <code>products.seller_id</code> ← <code>sellers</code>. القاعدة بترفض أي رقم مش موجود في الأب.</li>
+          <li><b>أنواع العلاقات:</b>
+            <ul class="mini">
+              <li><b>1:N</b> محل واحد ← عروض كتير (أغلب العلاقات).</li>
+              <li><b>1:1</b> حساب ← ملف بائع واحد، وملف سائق واحد.</li>
+              <li><b>N:M</b> طلبات ↔ منتجات، واتحلّت بجدول وسيط <code>order_items</code>.</li>
+            </ul></li>
+          <li><b>تقسيم الطلب:</b> <code>orders</code> (طلب الزبون) ← <code>seller_orders</code> (طلب لكل محل بحالته وفرعه وتوصيلته) ← <code>order_items</code> (سطر لكل منتج بالكمية والسعر).</li>
+          <li><b>الربط بالمشروع:</b> الموقع من <code>web/supabase.js</code> (العنوان + المفتاح العام)، والـ API من <code>api/.env</code>، والتطبيق جواه نفس الموقع فبيستخدم نفس الربط.</li>
+        </ul></div>
+      <div class="card avoid"><h4><span class="dot"></span>خارج جزءك ← مين</h4>
+        <p>الجداول وأعمدتها والبيانات والصور ← <b>اسماء احمد</b> · دالة إنشاء الطلب والصلاحيات وليه المفتاح العام آمن ← <b>احمد رجب</b> · تشغيل الـ API ← <b>احمد محمد يوسف</b></p></div>
+      <div class="card avoid"><h4><span class="dot"></span>تذاكر إيه</h4>
+        <ul><li>الشريحة 10، والصفحة الجاية (خريطة العلاقات كلها).</li><li>Supabase ← Database ← <b>Schema Visualizer</b> (رسمة الجداول والخطوط).</li><li><code>supabase/relations.sql</code> و <code>web/supabase.js</code> و <code>api/.env.example</code>.</li></ul></div>
+    </div>
+    <div class="stack">
+      <div class="card avoid say"><h4><span class="dot"></span>اللي هتقوله</h4>
+        <ul>
+          <li>"<b>كل جدول عارف هو تبع مين:</b> العرض فيه رقم المحل والفرع والصنف، فمفيش عرض من غير محل."</li>
+          <li>"الزبون يقدر يطلب من كذا محل في سلة واحدة: طلب واحد ليه، و<b>طلب فرعي لكل محل</b>، وسطر لكل منتج."</li>
+          <li>"الطلبات والمنتجات علاقتهم <b>كتير لكتير</b>، وحلّيناها بجدول وسيط <code>order_items</code> فيه الكمية والسعر وقت الشرا."</li>
+          <li>"عشان كده لو التاجر غيّر السعر أو خفى العرض، الطلبات القديمة بتفضل سليمة."</li>
+        </ul></div>
+      <div class="card dark avoid"><h4>الديمو اللايف</h4>
+        <ol><li>Supabase ← Database ← Schema Visualizer: الخطوط بين الجداول.</li><li>SQL Editor ← الاستعلام التاني في <code>relations.sql</code>: آخر طلب ماشي على الـ 3 جداول.</li></ol></div>
+      <div class="card soft avoid task"><h4><span class="dot"></span>المهمة العملية (بإيدك)</h4>
+        <ol>
+          <li>افتح <code>supabase/relations.sql</code>، والصق الاستعلام الأول في SQL Editor ← Run.</li>
+          <li>قارن النتيجة بخريطة العلاقات في الصفحة الجاية.</li>
+          <li>Schema Visualizer ← <b>Copy as SQL</b>، واحفظه في <code>supabase/schema.sql</code>، عشان تعريف الجداول والعلاقات يبقى جوه المشروع.</li>
+        </ol>
+        <div class="expected">المتوقع: جدول فيه كل مفتاح أجنبي (الابن، والعمود، والأب)، وتلاقي فيه مثلًا <span class="ltr">products → sellers</span> و <span class="ltr">order_items → seller_orders</span>.</div></div>
+    </div>
+  </div>
+
+  <h3 style="font-size:15px;color:var(--deep);margin:12px 0 6px">أسئلة متوقعة</h3>
+  <div class="qa">
+    <div><b>يعني إيه مفتاح أجنبي؟</b><span>عمود في جدول بيشاور على المفتاح الأساسي في جدول تاني، والقاعدة بترفض أي قيمة مش موجودة هناك.</span></div>
+    <div><b>ليه الطلب متقسم لـ seller_orders؟</b><span>عشان الزبون يطلب من كذا محل مرة واحدة، وكل محل ليه حالته وفرعه وتوصيلته لوحده.</span></div>
+    <div><b>ليه جدول order_items؟</b><span>الطلب فيه منتجات كتير، والمنتج بيتطلب في طلبات كتير (N:M)، فلازم جدول وسيط فيه الكمية والسعر.</span></div>
+    <div><b>ليه السعر متخزن في order_items مع إنه في products؟</b><span>ده سعر لحظة الشرا. لو التاجر غيّر السعر بعدين، الفاتورة القديمة ما تتغيرش.</span></div>
+    <div><b>ليه حذف العرض "إخفاء"؟</b><span>لأن <code>order_items</code> بتشاور عليه. لو اتمسح، الطلبات القديمة تبوظ أو القاعدة ترفض المسح.</span></div>
+    <div><b>القاعدة متوصلة بالمشروع إزاي؟</b><span>الموقع بالعنوان والمفتاح العام في <code>web/supabase.js</code>، والـ API من <code>.env</code>، والحماية من RLS.</span></div>
+  </div>
+</section>
+
+<!-- ======================= خريطة العلاقات ======================= -->
+<section class="new-page map">
+  <span class="kicker">خريطة العلاقات · صفحة أحمد ممدوح التانية</span>
+  <h2 class="section-title">كل علاقة في القاعدة، وبالبلدي معناها إيه</h2>
+  <table class="avoid">
+    <thead><tr><th style="width:24%">الابن (فيه المفتاح)</th><th style="width:22%">بيشاور على (الأب)</th><th style="width:9%">النوع</th><th>بالبلدي</th></tr></thead>
+    <tbody>
+      <tr class="grp"><td colspan="4">الحسابات</td></tr>
+      <tr><td><code>users</code></td><td><code>auth.users</code></td><td><span class="rt o1">1:1</span></td><td>الحساب مربوط بتسجيل الدخول بتاع Supabase (عمود <code>auth_id</code>).</td></tr>
+      <tr><td><code>addresses</code></td><td><code>users</code></td><td><span class="rt n1">N:1</span></td><td>الزبون ليه أكتر من عنوان.</td></tr>
+      <tr><td><code>sellers</code> · <code>delivery_drivers</code></td><td><code>users</code></td><td><span class="rt o1">1:1</span></td><td>نفس الحساب ممكن يبقى زبون وبائع وسائق، وليه ملف واحد بس من كل نوع.</td></tr>
+      <tr class="grp"><td colspan="4">المحلات والعروض</td></tr>
+      <tr><td><code>seller_locations</code></td><td><code>sellers</code></td><td><span class="rt n1">N:1</span></td><td>المحل ليه فروع.</td></tr>
+      <tr><td><code>products</code></td><td><code>sellers</code> · <code>seller_locations</code> · <code>categories</code></td><td><span class="rt n1">N:1</span></td><td>كل عرض تبع محل، وبيتاخد من فرع معيّن، وفي صنف واحد.</td></tr>
+      <tr><td><code>product_images</code></td><td><code>products</code></td><td><span class="rt n1">N:1</span></td><td>العرض ليه صور، وواحدة منهم أساسية.</td></tr>
+      <tr class="grp"><td colspan="4">الطلبات (أهم جزء)</td></tr>
+      <tr><td><code>orders</code></td><td><code>users</code></td><td><span class="rt n1">N:1</span></td><td>الزبون ليه طلبات كتير.</td></tr>
+      <tr><td><code>seller_orders</code></td><td><code>orders</code></td><td><span class="rt n1">N:1</span></td><td>الطلب الواحد بيتقسم لطلب فرعي لكل محل.</td></tr>
+      <tr><td><code>seller_orders</code></td><td><code>sellers</code> · <code>seller_locations</code> · <code>addresses</code></td><td><span class="rt n1">N:1</span></td><td>كل طلب فرعي ليه محل وفرع يتجهّز منه، وعنوان لو توصيل.</td></tr>
+      <tr><td><code>order_items</code></td><td><code>seller_orders</code> · <code>products</code></td><td><span class="rt nm">N:M</span></td><td>سطر لكل منتج جوه الطلب الفرعي. هو اللي بيربط الطلبات بالمنتجات، وفيه الكمية والسعر وقت الشرا.</td></tr>
+      <tr><td><code>payments</code></td><td><code>orders</code></td><td><span class="rt n1">N:1</span></td><td>الدفع على الطلب كله.</td></tr>
+      <tr><td><code>refunds</code></td><td><code>payments</code></td><td><span class="rt n1">N:1</span></td><td>الاسترداد بيتسجل على عملية دفع.</td></tr>
+      <tr class="grp"><td colspan="4">التوصيل والتقييم والذكاء</td></tr>
+      <tr><td><code>deliveries</code></td><td><code>seller_orders</code> · <code>delivery_drivers</code> · <code>addresses</code></td><td><span class="rt n1">N:1</span></td><td>توصيلة للطلب الفرعي (عمليًا واحدة)، والسائق بياخد توصيلات كتير.</td></tr>
+      <tr><td><code>reviews</code></td><td><code>users</code> · <code>sellers</code> · <code>orders</code></td><td><span class="rt n1">N:1</span></td><td>تقييم من زبون لمحل، على طلب معيّن.</td></tr>
+      <tr><td><code>surplus_forecasts</code></td><td><code>sellers</code> · <code>categories</code></td><td><span class="rt n1">N:1</span></td><td>توقع الفائض لكل محل وصنف ويوم (بيتملا من نموذج أحمد حاتم).</td></tr>
+    </tbody>
+  </table>
+  <p class="mini" style="margin-top:3px">الأسماء دي من الكود نفسه. الاستعلام الأول في <code>supabase/relations.sql</code> بيطلّع نفس القايمة من القاعدة، وفيها كمان إيه اللي بيحصل لو الأب اتمسح.</p>
+
+  <div class="grid2" style="margin-top:8px">
+    <div class="card soft avoid"><h4><span class="dot"></span>طلب واحد ماشي على الجداول</h4>
+      <p>سلة فيها عيش من فرن + جبنة ولبن من سوبر ماركت، وتوصيل:</p>
+      <div class="flow">
+        <div><code>orders</code><span>سطر واحد: رقم الطلب والإجمالي وحالة الدفع.</span></div>
+        <div><code>seller_orders</code><span>سطرين: واحد للفرن وواحد للسوبر ماركت، كل واحد بحالته ورسوم توصيله.</span></div>
+        <div><code>order_items</code><span>3 سطور: عيش، جبنة، لبن، بالكمية والسعر.</span></div>
+        <div><code>payments</code><span>سطر على الطلب كله.</span></div>
+        <div><code>deliveries</code><span>توصيلة لكل طلب فرعي، والأدمن بيعيّن لها سائق.</span></div>
+        <div><code>products</code><span>الكمية المتاحة بتقل (دالة الطلب، جزء أحمد رجب).</span></div>
+      </div></div>
+    <div class="card avoid"><h4><span class="dot"></span>القاعدة متوصلة بالمشروع إزاي</h4>
+      <ul>
+        <li><b>الموقع:</b> <code>web/supabase.js</code> فيه عنوان المشروع والمفتاح العام، ومنه كل الصفحات بتقرا وتكتب.</li>
+        <li><b>الـ API:</b> <code>api/.env</code> فيه <code>SUPABASE_URL</code> و <code>SUPABASE_ANON_KEY</code> (انسخه من <code>.env.example</code>).</li>
+        <li><b>التطبيق:</b> جواه نفس ملفات الموقع، فبيتوصل بنفس الطريقة.</li>
+        <li><b>الذكاء:</b> التوقعات بتتحمّل في <code>surplus_forecasts</code> بملف SQL.</li>
+        <li><b>لو نقلتوا لمشروع Supabase تاني:</b> تشغّلوا <code>schema.sql</code> هناك، وتغيّروا العنوان والمفتاح في الملفين دول بس.</li>
+      </ul></div>
+  </div>
+  <h3 style="font-size:13.5px;color:var(--deep);margin:9px 0 5px">أسئلة زيادة ممكن تيجي</h3>
+  <div class="qa">
+    <div><b>يعني إيه Normalization هنا؟</b><span>الأصناف والعناوين والفروع كل واحدة في جدول لوحدها، فالمعلومة متكتوبة مرة واحدة والتعديل في مكان واحد.</span></div>
+    <div><b>لو حد حاول يضيف عرض لمحل مش موجود؟</b><span>القاعدة ترفض، لأن <code>seller_id</code> لازم يشاور على محل موجود فعلًا.</span></div>
+  </div>
+</section>
+
+<!-- ======================= 2. احمد رجب ======================= -->
+<section class="new-page">
+  <div class="member-head avoid">
+    <div class="num">2</div>
+    <div><h2>احمد رجب</h2><div class="part">الأمان وقواعد العمل</div></div>
+    <div class="meta"><span>الشريحة: <b>11</b></span><span>الوقت: <b>2 د</b></span></div>
+  </div>
+  <div class="chain"><span>1 قاعدة البيانات</span><i>←</i><span class="me">2 الأمان</span><i>←</i><span>3 الـ API</span><i>←</i><span>4 الموقع</span><i>←</i><span>5 اللوحات</span><i>←</i><span>6 التطبيق</span><i>←</i><span>7 الذكاء</span></div>
+  <p class="one-line"><b>إنت الحارس:</b> القواعد اللي بتنفّذها القاعدة بنفسها، مهما كانت الواجهة اللي المستخدم جاي منها.</p>
+
+  <div class="grid2">
+    <div class="stack">
+      <div class="card avoid"><h4><span class="dot"></span>الجزء بالظبط</h4>
+        <ul>
+          <li><b>RLS</b> (صلاحيات على مستوى الصف): كل مستخدم بيشوف ويعدّل صفوفه بس.</li>
+          <li>دالة <code>create_marketplace_order</code>: بتتأكد من المخزون، ووقت العرض، وتوثيق البائع، والفرع شغال، والعنوان بتاع الزبون، والحدود (50 منتج، 100 قطعة من المنتج، ملاحظات 500 حرف)، وبتحجز الكمية في نفس العملية.</li>
+          <li>دالة <code>cancel_order</code>: الإلغاء مسموح بس قبل ما المحل يبدأ يجهّز، وبترجّع المخزون.</li>
+          <li>دوال الأدمن: <code>admin_review_seller</code> <code>admin_review_driver</code> <code>admin_assign_driver</code> <code>admin_complete_refund</code> <code>admin_impact_stats</code>.</li>
+          <li>المفاتيح: الموقع بيستخدم المفتاح <b>العام</b> بس، والمفتاح السري مش في أي ملف.</li>
+        </ul></div>
+      <div class="card avoid"><h4><span class="dot"></span>خارج جزءك ← مين</h4>
+        <p>الجداول ← <b>اسماء احمد</b> · العلاقات ← <b>احمد ممدوح</b> · الرسايل اللي بتظهر للزبون ← <b>اسماء</b> · لوحة الأدمن ← <b>ابراهيم</b></p></div>
+      <div class="card avoid"><h4><span class="dot"></span>تذاكر إيه</h4>
+        <ul><li>الشريحة 11.</li><li>Supabase ← Authentication ← Policies (سياسات كل جدول).</li><li>Supabase ← Database ← Functions (الدوال اللي فوق).</li><li>الرسايل المترجمة في أول <code>web/app.js</code> (errorTranslations): كل رسالة رفض من القاعدة ومعناها.</li></ul></div>
+    </div>
+    <div class="stack">
+      <div class="card avoid say"><h4><span class="dot"></span>اللي هتقوله</h4>
+        <ul>
+          <li>"القواعد مش في الشاشة، <b>جوه القاعدة نفسها</b>. حتى لو حد كتب كود بنفسه بالمفتاح العام، القاعدة هترفض."</li>
+          <li>"إنشاء الطلب عملية واحدة: يا كله يتسجل والكمية تتحجز، يا مفيش حاجة تحصل."</li>
+          <li>"نفس السلوك في الموقع والـ API والتطبيق، لأن الكل بيعدّي على نفس القواعد."</li>
+          <li>"الأدمن بس اللي يوثّق التجار والسواقين ويعيّن التوصيلات."</li>
+        </ul></div>
+      <div class="card dark avoid"><h4>الديمو اللايف</h4>
+        <ol><li>افتح الرابط اللي تحت في المتصفح: القاعدة بترفض قراءة التوقعات من غير تسجيل دخول.</li><li>أو: زبون يحاول يلغي طلب المحل بدأ يجهّزه ← رسالة "البائع بدأ تجهيز الطلب، مش هينفع الإلغاء".</li></ol></div>
+      <div class="card soft avoid task"><h4><span class="dot"></span>المهمة العملية (بإيدك)</h4>
+        <p>افتح الرابطين دول في المتصفح وقارن:</p>
+        <div class="cmd">https://bwveumzokoapdsyytfrn.supabase.co/rest/v1/products?select=product_name&amp;limit=3&amp;apikey=sb_publishable_-VyvYpfS8IRCOULDMRyE_w_P2BM9y_2</div>
+        <div class="cmd">https://bwveumzokoapdsyytfrn.supabase.co/rest/v1/surplus_forecasts?select=*&amp;apikey=sb_publishable_-VyvYpfS8IRCOULDMRyE_w_P2BM9y_2</div>
+        <div class="expected">المتوقع: الأول بيرجّع 3 عروض (عامة للكل)، والتاني بيرجّع <span class="ltr">permission denied for table surplus_forecasts</span>، لأن التوقعات للتاجر بس.</div></div>
+    </div>
+  </div>
+
+  <h3 style="font-size:15px;color:var(--deep);margin:12px 0 6px">أسئلة متوقعة</h3>
+  <div class="qa">
+    <div><b>يعني إيه RLS؟</b><span>قاعدة جوه الجدول بتحدد كل مستخدم يشوف أو يعدّل أنهي صفوف، بتتطبق على كل طلب.</span></div>
+    <div><b>المفتاح اللي في كود الموقع ده مش خطر؟</b><span>ده المفتاح العام، معمول عشان يتحط في الواجهات. الحماية كلها من RLS، والمفتاح السري مش موجود في أي ملف.</span></div>
+    <div><b>إيه اللي بيمنع حد يطلب أكتر من المتاح؟</b><span>دالة إنشاء الطلب بتتأكد من المخزون وبتحجزه في نفس العملية، فمفيش اتنين ياخدوا نفس القطعة.</span></div>
+    <div><b>ليه القواعد في القاعدة مش في الموقع؟</b><span>عشان ما حدش يقدر يتخطاها، وعشان الموقع والتطبيق والـ API يمشوا بنفس القواعد من غير ما نكرّرها.</span></div>
+    <div><b>مين يقدر يوثّق تاجر؟</b><span>الأدمن بس، عن طريق دالة <code>admin_review_seller</code>، وأي حد تاني القاعدة بترفضه.</span></div>
+    <div><b>لو الطلب اتلغى بعد الدفع؟</b><span>دالة الإلغاء بتسجّل طلب استرداد، والأدمن بيأكده من لوحته بعد ما يرجّع المبلغ.</span></div>
+  </div>
+</section>
+
+<!-- ======================= 3. احمد محمد يوسف ======================= -->
+<section class="new-page">
+  <div class="member-head avoid">
+    <div class="num">3</div>
+    <div><h2>احمد محمد يوسف</h2><div class="part">الافتتاح + الـ Backend API + الختام</div></div>
+    <div class="meta"><span>الشرايح: <b>1–8 · 12 · 19–21</b></span><span>الوقت: <b>2.5 + 2 + 1 د</b></span></div>
+  </div>
+  <div class="chain"><span>1 قاعدة البيانات</span><i>←</i><span>2 الأمان</span><i>←</i><span class="me">3 الـ API</span><i>←</i><span>4 الموقع</span><i>←</i><span>5 اللوحات</span><i>←</i><span>6 التطبيق</span><i>←</i><span>7 الذكاء</span></div>
+  <p class="one-line"><b>إنت اللي بتفتح وتقفل:</b> بتعرّف اللجنة بالمشروع، وبتشرح الواجهة البرمجية اللي التطبيق والذكاء بيعدّوا عليها.</p>
+
+  <div class="grid2">
+    <div class="stack">
+      <div class="card avoid say"><h4><span class="dot"></span>الافتتاح (1–8): اللي هتقوله</h4>
+        <ul>
+          <li><b>المشكلة:</b> حوالي تلت الأكل بيضيع (FAO)، والتاجر بيخسر والزبون بيدفع سعر كامل.</li>
+          <li><b>الفكرة:</b> سوق للأكل الفاضل بعدّاد وقت وخصم حقيقي، وأدوات ذكاء للتاجر.</li>
+          <li><b>المستفيد:</b> البائع والعميل والسائق والأدمن.</li>
+          <li><b>الأثر:</b> بيئي واقتصادي واجتماعي، وهدف التنمية المستدامة 12 (الغاية 12.3: تقليل الهدر للنص بحلول 2030).</li>
+          <li><b>Design Thinking:</b> حلقة متكررة، والاختبار بيرجّعنا للأول ببيانات أحسن.</li>
+          <li><b>البنية:</b> الموقع بيكلّم Supabase مباشرة، والـ API للتطبيق والذكاء، والنماذج بتحدّث التوقعات يوميًا.</li>
+        </ul></div>
+      <div class="card avoid"><h4><span class="dot"></span>الـ API بالظبط</h4>
+        <ul>
+          <li><b>FastAPI</b> في فولدر <code>api/</code>: <b>48 مسار</b> للحسابات والعروض والعناوين والطلبات والتقييم والتاجر والسائق والأدمن والذكاء.</li>
+          <li>كل طلب بيمشي بتوكن المستخدم نفسه، والقاعدة هي اللي بتقرر.</li>
+          <li>توثيق تفاعلي على <code>/docs</code>، و <b>40 اختبار</b> آلي، و <code>Dockerfile</code> للنشر.</li>
+        </ul></div>
+      <div class="card avoid"><h4><span class="dot"></span>الختام (19–21)</h4>
+        <p>الاختبارات بالأرقام، والحدود بصراحة (بيانات محاكاة، Flutter لسه، الدفع كاش)، والخطوة الجاية (بيانات حقيقية، وتجربة ميدانية، و A/B للتسعير). وبعدين "شكرًا، أي أسئلة؟".</p></div>
+    </div>
+    <div class="stack">
+      <div class="card dark avoid"><h4>الديمو اللايف</h4>
+        <div class="cmd"><b># مرة واحدة</b>
+cd api
+python -m venv .venv
+.venv\Scripts\activate
+pip install -r requirements.txt
+copy .env.example .env   <b># وحط المفتاح العام</b>
+<b># التشغيل</b>
+uvicorn app.main:app --reload
+<b># الاختبارات</b>
+pytest -q</div>
+        <p>افتح <span class="ltr">http://localhost:8000/docs</span> وجرّب <code>GET /offers</code> قدامهم، وبعدين شغّل الاختبارات.</p></div>
+      <div class="card soft avoid task"><h4><span class="dot"></span>المهمة العملية (بإيدك)</h4>
+        <ol><li>شغّل الـ API على جهازك بالأوامر اللي فوق.</li><li>من <code>/docs</code> جرّب <code>GET /offers</code> بـ <code>sort=price</code> و <code>limit=5</code>.</li><li>شغّل <code>pytest -q</code>.</li></ol>
+        <div class="expected">المتوقع: 5 عروض مترتبة من الأرخص، والاختبارات <span class="ltr">40 passed</span>.</div></div>
+      <div class="card avoid"><h4><span class="dot"></span>تذاكر إيه</h4>
+        <ul><li>الشرايح 1–8 و 12 و 19–21.</li><li><code>api/README.md</code> (المسارات والرحلة الكاملة).</li><li><code>api/app/main.py</code> و <code>api/app/routers/</code>.</li></ul></div>
+    </div>
+  </div>
+
+  <h3 style="font-size:15px;color:var(--deep);margin:12px 0 6px">أسئلة متوقعة</h3>
+  <div class="qa">
+    <div><b>ليه FastAPI؟</b><span>سريع، وبيوثّق نفسه تلقائي في /docs، وبيتحقق من البيانات بـ Pydantic.</span></div>
+    <div><b>الموقع بيكلّم الـ API؟</b><span>لا، الموقع بيكلّم Supabase مباشرة بنفس القواعد. الـ API معمول للتطبيق وللذكاء ولأي عميل تاني.</span></div>
+    <div><b>ليه مش بتستخدموا المفتاح السري في الـ API؟</b><span>عشان كل طلب يمشي بصلاحيات صاحبه، والقاعدة هي اللي تقرر، فمفيش طريق يتخطى الصلاحيات.</span></div>
+    <div><b>الاختبارات بتشتغل إزاي من غير قاعدة؟</b><span>بتقلّد ردود Supabase (مكتبة respx)، وبتختبر المنطق والصلاحيات والأخطاء.</span></div>
+    <div><b>يتنشر إزاي؟</b><span>فيه Dockerfile جاهز لأي خدمة زي Render أو Railway، ومحتاج 3 متغيرات بس.</span></div>
+    <div><b>البائع بيتعرف إزاي في الـ API؟</b><span>من وجود ملف بائع موثّق ليه، مش من حقل الدور، عشان الحساب الواحد ممكن يبقى زبون وبائع.</span></div>
+  </div>
+</section>
+
+<!-- ======================= 4. اسماء ======================= -->
+<section class="new-page">
+  <div class="member-head avoid">
+    <div class="num">4</div>
+    <div><h2>اسماء</h2><div class="part">موقع العميل</div></div>
+    <div class="meta"><span>الشريحة: <b>13</b></span><span>الوقت: <b>2.5 د</b></span></div>
+  </div>
+  <div class="chain"><span>1 قاعدة البيانات</span><i>←</i><span>2 الأمان</span><i>←</i><span>3 الـ API</span><i>←</i><span class="me">4 الموقع</span><i>←</i><span>5 اللوحات</span><i>←</i><span>6 التطبيق</span><i>←</i><span>7 الذكاء</span></div>
+  <p class="one-line"><b>إنتي الواجهة:</b> كل اللي الزبون بيشوفه ويعمله، من أول ما يشوف العرض لحد ما يقيّم المحل.</p>
+
+  <div class="grid2">
+    <div class="stack">
+      <div class="card avoid"><h4><span class="dot"></span>الجزء بالظبط</h4>
+        <ul>
+          <li><b>الرئيسية</b> <code>index.html</code>: أقرب 8 عروض للانتهاء، وأرقام حيّة، وكروت متحركة، وزرار "اعرض كل العروض".</li>
+          <li><b>صفحة العروض</b> <code>offers.html</code>: بحث، وتصنيفات، وترتيب، و"الأقرب ليّا"، و"عرض المزيد" 12 بـ 12.</li>
+          <li><b>السلة والطلب</b> (<code>app.js</code>): بتتحفظ في المتصفح، والطلب بيتبعت لدالة إنشاء الطلب.</li>
+          <li><b>طلباتي</b> (<code>orders.js</code>): متابعة الحالة، والإلغاء، والتقييم بالنجوم.</li>
+          <li><b>حسابي</b> (<code>account.js</code>، جزء الزبون): البيانات، والإيميل، وكلمة المرور، والعناوين.</li>
+          <li>القوايم المنسدلة (<code>select.js</code>) والحركة (<code>landing.js</code>).</li>
+        </ul></div>
+      <div class="card avoid"><h4><span class="dot"></span>خارج جزءك ← مين</h4>
+        <p>لوحات البائع والأدمن والسائق ← <b>ابراهيم</b> · ليه القاعدة رفضت ← <b>احمد رجب</b> · تجربة التسعير ← <b>احمد حاتم</b></p></div>
+      <div class="shot avoid"><img src="../../presentation/assets/site-catalog.png" alt=""></div>
+    </div>
+    <div class="stack">
+      <div class="card avoid say"><h4><span class="dot"></span>اللي هتقوليه</h4>
+        <ul>
+          <li>"كل عرض عليه <b>عدّاد</b> بيقول فاضل قد إيه، واللي يخلص بيختفي لوحده."</li>
+          <li>"الرئيسية قصيرة وبتعرض الأقرب للانتهاء، وصفحة العروض فيها كل الأدوات."</li>
+          <li>"الحجز فوري، والدفع عند الاستلام، والإلغاء مسموح قبل ما المحل يبدأ يجهّز."</li>
+          <li>"الموقع اتختبر على 6 مقاسات موبايل وتابلت، ومفيش حاجة بتطلع برّه الشاشة."</li>
+        </ul></div>
+      <div class="card dark avoid"><h4>الديمو اللايف (رحلة كاملة)</h4>
+        <ol><li>الرئيسية ← فلتر "فواكه" ← "اعرض كل العروض".</li><li>بحث "جبنة" ← أضف للسلة ← "استلام من البائع" ← تأكيد الطلب.</li><li>طلباتي ← الطلب ظاهر ← (طلب تاني) إلغاء.</li><li>طلب مكتمل من قبل ← "قيّم المحل" بالنجوم.</li></ol></div>
+      <div class="card soft avoid task"><h4><span class="dot"></span>المهمة العملية (بإيدك)</h4>
+        <ol><li>في نسختك: افتحي <code>web/app.js</code> وغيّري <code>HOME_LIMIT = 8</code> لـ <code>4</code>.</li><li>شغّلي <code>node tools/build-pages.mjs</code> وبعدين <code>node tools/serve.mjs</code>.</li><li>افتحي الرئيسية، وبعدين رجّعي الرقم 8.</li></ol>
+        <div class="expected">المتوقع: الرئيسية تعرض 4 عروض بس، والزرار تحتهم "اعرض كل العروض (69)".</div></div>
+    </div>
+  </div>
+
+  <h3 style="font-size:15px;color:var(--deep);margin:12px 0 6px">أسئلة متوقعة</h3>
+  <div class="qa">
+    <div><b>السلة بتتحفظ فين؟</b><span>في المتصفح (localStorage)، ومع كل تحديث للعروض بتاخد آخر سعر ومخزون، واللي خلص بيتشال.</span></div>
+    <div><b>العرض بيختفي إزاي؟</b><span>العدّاد بيتحدّث كل 30 ثانية، ولو عرض خلص بنحمّل القايمة من القاعدة تاني.</span></div>
+    <div><b>"الأقرب ليّا" بتشتغل إزاي؟</b><span>بنطلب موقع الزبون، ونحسب المسافة لكل فرع، ونرتّب، ويقدر يحدد حد أقصى بالكيلو.</span></div>
+    <div><b>ليه صفحة العروض لوحدها؟</b><span>عشان الرئيسية تفضل قصيرة، وصفحة العروض فيها البحث والفلاتر و"عرض المزيد".</span></div>
+    <div><b>الأرقام اللي فوق جاية منين؟</b><span>محسوبة لحظيًا من العروض المتاحة دلوقتي في القاعدة.</span></div>
+    <div><b>اتختبر إزاي؟</b><span>فحوصات في متصفح حقيقي: 20 للرئيسية و 18 لصفحة العروض، ومقاسات الموبايل على 6 أجهزة.</span></div>
+  </div>
+</section>
+
+<!-- ======================= 5. ابراهيم ======================= -->
+<section class="new-page">
+  <div class="member-head avoid">
+    <div class="num">5</div>
+    <div><h2>ابراهيم</h2><div class="part">لوحات البائع والسائق والأدمن</div></div>
+    <div class="meta"><span>الشريحة: <b>14</b></span><span>الوقت: <b>2.5 د</b></span></div>
+  </div>
+  <div class="chain"><span>1 قاعدة البيانات</span><i>←</i><span>2 الأمان</span><i>←</i><span>3 الـ API</span><i>←</i><span>4 الموقع</span><i>←</i><span class="me">5 اللوحات</span><i>←</i><span>6 التطبيق</span><i>←</i><span>7 الذكاء</span></div>
+  <p class="one-line"><b>إنت جانب التشغيل:</b> الأدوات اللي التاجر والسائق والأدمن بيشغّلوا بيها المنصة كل يوم.</p>
+
+  <div class="grid2">
+    <div class="stack">
+      <div class="card avoid"><h4><span class="dot"></span>الجزء بالظبط</h4>
+        <ul>
+          <li><b>البائع</b> (<code>seller.js</code>): طلب الانضمام، والعروض (جديد، إخفاء، كمية)، و"اقترح لي سعر"، والطلبات (جديد ← قيد التحضير ← جاهز ← تم التسليم)، وتبويب التوقعات، والفروع.</li>
+          <li><b>الأدمن</b> (<code>admin.js</code>): أرقام الأثر، وتوثيق التجار والسواقين، وتعيين السائق للتوصيلة، وتأكيد الاستردادات.</li>
+          <li><b>السائق</b> (<code>account.js</code>، وضع السائق): الانضمام، والحالة (متاح/مشغول)، والتوصيلة (اتعيّن ← استلم ← في الطريق ← اتسلّم/تعذّر).</li>
+        </ul></div>
+      <div class="card avoid"><h4><span class="dot"></span>خارج جزءك ← مين</h4>
+        <p>نموذج التسعير والتوقعات نفسه ← <b>احمد حاتم</b> · ليه الأدمن بس يوثّق ← <b>احمد رجب</b> · طلبات الزبون ← <b>اسماء</b></p></div>
+      <div class="shot avoid"><img src="../../presentation/assets/site-seller-pricing.png" alt=""></div>
+    </div>
+    <div class="stack">
+      <div class="card avoid say"><h4><span class="dot"></span>اللي هتقوله</h4>
+        <ul>
+          <li>"التاجر بيفتح لوحته بعد ما الأدمن يوثّقه، ويضيف فرع، وبعدين ينشر عروض في دقيقة."</li>
+          <li>"وهو بيضيف عرض بيدوس <b>اقترح لي سعر</b>، والنموذج بيدّيله اختيارين: أعلى دخل، أو أقصى إنقاذ للأكل."</li>
+          <li>"حالة الطلب بتمشي في اتجاه واحد، والطلب بيكتمل لوحده لما السائق يسلّم."</li>
+          <li>"الأدمن عنده أرقام الأثر، وكل حاجة محتاجة قرار في مكان واحد."</li>
+        </ul></div>
+      <div class="card dark avoid"><h4>الديمو اللايف</h4>
+        <ol><li>حساب البائع ← لوحة البائع ← عروضي ← "+ عرض جديد".</li><li>"اقترح لي سعر" ← اختيار "أعلى دخل" ← السعر بيتملا لوحده.</li><li>تبويب التوقعات ← الضغط على رقم ← بيجهّز عرض بالكمية.</li><li>حساب الأدمن ← نظرة عامة ← توثيق تاجر مستني.</li></ol></div>
+      <div class="card soft avoid task"><h4><span class="dot"></span>المهمة العملية (بإيدك)</h4>
+        <ol><li>بحساب البائع: عرض جديد، السعر الأصلي <b>28</b>، والكمية <b>30</b>، وينتهي بعد <b>5 ساعات</b>.</li><li>دوس "اقترح لي سعر"، وبعدين جرّب تغيّر الكمية لـ 80.</li><li>ما تنشرش العرض (أو انشره واخفيه بعدها).</li></ol>
+        <div class="expected">المتوقع: اختيارين، وخصم "أقصى إنقاذ" أكبر من خصم "أعلى دخل"، والاقتراح بيتغيّر لوحده لما الكمية تزيد.</div></div>
+    </div>
+  </div>
+
+  <h3 style="font-size:15px;color:var(--deep);margin:12px 0 6px">أسئلة متوقعة</h3>
+  <div class="qa">
+    <div><b>التاجر بيشوف لوحته إمتى؟</b><span>بعد ما الأدمن يوثّق طلب انضمامه، وقبلها بيشوف "قيد المراجعة".</span></div>
+    <div><b>ليه البائع ما يرجّعش الطلب لحالة قبلها؟</b><span>الخطوات في اتجاه واحد، والقاعدة بترفض أي تغيير غلط عشان الزبون يتابع حالة صح.</span></div>
+    <div><b>التوصيلة بتكتمل إزاي؟</b><span>السائق يدوس "تم التسليم"، والطلب الفرعي بتاع المحل بيكتمل لوحده.</span></div>
+    <div><b>أرقام الأدمن جاية منين؟</b><span>دالة <code>admin_impact_stats</code> بتحسبها من الطلبات المكتملة: قطع اتنقذت، وفلوس اتوفّرت، وعدد التجار.</span></div>
+    <div><b>تبويب التوقعات بيعمل إيه؟</b><span>بيوري الفائض المتوقع 7 أيام لكل صنف، والضغط على أي رقم بيجهّز عرض بالكمية دي.</span></div>
+    <div><b>السائق بيتعيّن إزاي؟</b><span>الأدمن بيختار سائق موثّق من لوحته للتوصيلات اللي مستنية.</span></div>
+  </div>
+</section>
+
+<!-- ======================= 6. احمد ممدوح ======================= -->
+<section class="new-page">
+  <div class="member-head avoid">
+    <div class="num">6</div>
+    <div><h2>احمد ممدوح</h2><div class="part">تطبيق الأندرويد</div></div>
+    <div class="meta"><span>الشريحة: <b>15</b></span><span>الوقت: <b>1.5 د</b></span></div>
+  </div>
+  <div class="chain"><span>1 قاعدة البيانات</span><i>←</i><span>2 الأمان</span><i>←</i><span>3 الـ API</span><i>←</i><span>4 الموقع</span><i>←</i><span>5 اللوحات</span><i>←</i><span class="me">6 التطبيق</span><i>←</i><span>7 الذكاء</span></div>
+  <p class="one-line"><b>إنت الموبايل:</b> المنصة كلها في تطبيق أندرويد بيتسطّب على أي موبايل، والجزء ده بقى شغال بعد ما كان "لم يبدأ بعد".</p>
+
+  <div class="grid2">
+    <div class="stack">
+      <div class="card avoid"><h4><span class="dot"></span>الجزء بالظبط</h4>
+        <ul>
+          <li>ملف <code>FoodRescue.apk</code> (حجمه 0.28MB) لأندرويد 7 وأحدث، وموقّع.</li>
+          <li>تطبيق أندرويد بـ <b>Java</b> فيه <b>WebView</b> بيشغّل نفس الموقع. ملفات الموقع متخزنة جوه التطبيق، والبيانات من Supabase.</li>
+          <li><code>MainActivity.java</code>:
+            <ul class="mini"><li>بيقدّم الملفات على عنوان https داخلي.</li><li>زرار الرجوع بيقفل النوافذ الأول.</li><li>بيطلب إذن الموقع لـ "الأقرب ليّا".</li><li>المقاسات ثابتة حتى لو خط الموبايل متكبّر.</li><li>اللينكات الخارجية بتفتح في المتصفح.</li></ul></li>
+          <li>البناء: <code>tools/build-apk.mjs</code> بيعدّي على aapt2 ← javac ← d8 ← zipalign ← apksigner.</li>
+        </ul></div>
+      <div class="card warn avoid"><h4><span class="dot"></span>قول الحقيقة بالظبط</h4>
+        <p>ده تطبيق أندرويد حقيقي بيشغّل الموقع جوه شاشة واحدة، <b>مش تطبيق Flutter متبني من الصفر</b>. Flutter لسه الخطة للنسخة الكاملة. لو اتسألت، ده أقوى جواب.</p></div>
+      <div class="card avoid"><h4><span class="dot"></span>خارج جزءك ← مين</h4>
+        <p>الشاشات اللي جوه التطبيق ← <b>اسماء</b> و<b>ابراهيم</b> · الـ API اللي Flutter هيبني عليه ← <b>احمد محمد يوسف</b> · جزءك التاني (العلاقات والربط) في صفحة <b>1ب</b></p></div>
+    </div>
+    <div class="stack">
+      <div class="card avoid say"><h4><span class="dot"></span>اللي هتقوله</h4>
+        <ul>
+          <li>"عندنا <b>تطبيق أندرويد شغال</b> على نفس القاعدة ونفس القواعد، من غير ما نكرّر أي منطق."</li>
+          <li>"التطبيق بيفتح فورًا لأن الشاشات جواه، وبيجيب البيانات من النت."</li>
+          <li>"زرار الرجوع بيتصرف زي أي تطبيق: يقفل النافذة، وبعدين يرجع صفحة، وبعدين يخرج."</li>
+          <li>"الخطوة الجاية: Flutter على نفس الـ API."</li>
+        </ul></div>
+      <div class="card dark avoid"><h4>الديمو اللايف</h4>
+        <ol><li>افتح التطبيق على موبايلك قدام اللجنة (أو اعرض الشاشة).</li><li>تصفّح ← افتح السلة ← دوس رجوع (النافذة بتتقفل).</li><li>صفحة العروض ← "الأقرب ليّا" ← إذن الموقع.</li></ol></div>
+      <div class="card soft avoid task"><h4><span class="dot"></span>المهمة العملية (بإيدك)</h4>
+        <p>ابني نسخة جديدة برقم أعلى وسطّبها فوق القديمة:</p>
+        <div class="cmd">$env:VERSION_NAME="1.0.1"; $env:VERSION_CODE="2"
+node tools/build-apk.mjs</div>
+        <p>انقل <code>dist\FoodRescue.apk</code> للموبايل وسطّبه، وبعدين: الإعدادات ← التطبيقات ← Food Rescue.</p>
+        <div class="expected">المتوقع: التطبيق يتحدّث من غير ما تمسحه، والإصدار يبقى 1.0.1، لأنه متوقّع بنفس المفتاح.</div></div>
+    </div>
+  </div>
+
+  <h3 style="font-size:15px;color:var(--deep);margin:12px 0 6px">أسئلة متوقعة</h3>
+  <div class="qa">
+    <div><b>ده Flutter؟</b><span>لا، Java و WebView. بيدّينا تطبيق حقيقي النهارده بنفس القواعد، و Flutter هو الخطوة الجاية للنسخة الكاملة.</span></div>
+    <div><b>بيشتغل من غير نت؟</b><span>الشاشات بتفتح، بس العروض والطلبات محتاجة نت لأنها جاية من القاعدة.</span></div>
+    <div><b>ليه حجمه صغير كده؟</b><span>مفيش مكتبات تقيلة، والموقع والمكتبات مضغوطين جواه.</span></div>
+    <div><b>بنحدّثه إزاي؟</b><span>نبني نسخة برقم أعلى بنفس مفتاح التوقيع اللي في <code>android/keys</code>، ولو المفتاح ضاع ما ينفعش نحدّث.</span></div>
+    <div><b>ليه مش على Play Store؟</b><span>ينفع، محتاج حساب مطوّر ورفع نسخة AAB. دلوقتي بيتسطّب من ملف APK.</span></div>
+    <div><b>المقاسات اتظبطت إزاي؟</b><span>الخط ثابت جوه التطبيق، والموقع اتختبر على 6 مقاسات أندرويد قبل البناء.</span></div>
+  </div>
+</section>
+
+<!-- ======================= 7. احمد حاتم ======================= -->
+<section class="new-page">
+  <div class="member-head avoid">
+    <div class="num">7</div>
+    <div><h2>احمد حاتم</h2><div class="part">علم البيانات: توقع الفائض والتسعير الذكي</div></div>
+    <div class="meta"><span>الشرايح: <b>16 – 18</b></span><span>الوقت: <b>3 د</b></span></div>
+  </div>
+  <div class="chain"><span>1 قاعدة البيانات</span><i>←</i><span>2 الأمان</span><i>←</i><span>3 الـ API</span><i>←</i><span>4 الموقع</span><i>←</i><span>5 اللوحات</span><i>←</i><span>6 التطبيق</span><i>←</i><span class="me">7 الذكاء</span></div>
+  <p class="one-line"><b>إنت تخصص المشروع:</b> نموذجين بيخلّوا التاجر يعرف الفائض قبل ما يحصل، ويسعّره صح.</p>
+
+  <div class="grid2">
+    <div class="stack">
+      <div class="card avoid"><h4><span class="dot"></span>توقع الفائض</h4>
+        <ul>
+          <li>نموذج <b>Gradient Boosting</b> بدالة <b>Poisson</b>، بيتوقع الفائض لكل محل وصنف ويوم، لحد 7 أيام قدّام، ومعاه نطاق.</li>
+          <li>بيستخدم معلومات عمرها 7 أيام فأكتر + التقويم (رمضان والعيد والإجازات) + الطقس.</li>
+          <li>متوسط الخطأ <b>6.81</b> وحدة، مقابل <b>7.39</b> لأحسن طريقة بسيطة (أدق بـ 8%).</li>
+          <li>في رمضان والعيد: <b>6.96</b> مقابل <b>10.07</b> (أدق بـ 31%).</li>
+          <li>النطاق صح في <b>79.6%</b> من الحالات (الهدف 80%)، والنموذج وصل لـ <b>83%</b> من أقصى تحسّن ممكن.</li>
+        </ul></div>
+      <div class="card avoid"><h4><span class="dot"></span>التسعير الذكي</h4>
+        <ul>
+          <li>نموذج بيتوقع نسبة المباع لأي خصم، وبيجرّب <b>15 خصم</b> من 10% لـ 80%.</li>
+          <li>"أعلى دخل": <b>154.1</b> ج.م للعرض مقابل <b>135.3</b> بخصم التاجر (+14%).</li>
+          <li>"أقصى إنقاذ": <b>70.5%</b> من الأكل اتباع مقابل <b>45.4%</b> (+25 نقطة).</li>
+          <li>خطأ توقع نسبة المباع 9.6 نقطة (R² = 0.81).</li>
+        </ul></div>
+      <div class="card warn avoid"><h4><span class="dot"></span>قول الحقيقة بالظبط</h4>
+        <p>البيانات <b>محاكاة</b> (29,200 سجل، 11 محل، سنتين) لحد ما تتجمع مبيعات حقيقية. الأرقام بتثبت إن الطريقة شغالة، ومش وعد بدقة معيّنة في السوق.</p></div>
+    </div>
+    <div class="stack">
+      <div class="card avoid say"><h4><span class="dot"></span>اللي هتقوله</h4>
+        <ul>
+          <li>"النموذج <b>مش حاجة على الورق</b>: التسعير شغال جوه المتصفح، ومطابق لنموذج Python 100% على 400 عرض."</li>
+          <li>"التوقعات بتتحدّث كل يوم أوتوماتيك، وبتظهر في لوحة التاجر."</li>
+          <li>"التاجر بيختار: يا أعلى دخل، يا أكبر كمية تتباع، والقرار في الآخر ليه."</li>
+        </ul></div>
+      <div class="card dark avoid"><h4>الديمو اللايف</h4>
+        <ol><li>الرئيسية ← قسم التجار ← تجربة التسعير ← غيّر الوقت المتبقي (المنحنى والخصم بيتغيّروا).</li><li>(مع ابراهيم) تبويب التوقعات في لوحة البائع.</li></ol></div>
+      <div class="card soft avoid task"><h4><span class="dot"></span>المهمة العملية (بإيدك)</h4>
+        <div class="cmd">cd ml
+python refresh_forecasts.py --start 2026-12-01
+cd ..
+node --test web/tests/pricing-parity.test.cjs</div>
+        <div class="expected">المتوقع: 280 توقع من 1 لـ 7 ديسمبر في <code>results/forecast_next7.sql</code>، واختبار التطابق 3 من 3 ناجحين.</div></div>
+      <div class="card avoid"><h4><span class="dot"></span>تذاكر إيه</h4>
+        <ul><li>الشرايح 16–18.</li><li><code>ml/README_ar.md</code> (كله).</li><li><code>ml/results/metrics.json</code> و <code>pricing_metrics.json</code>.</li></ul></div>
+    </div>
+  </div>
+
+  <h3 style="font-size:15px;color:var(--deep);margin:12px 0 6px">أسئلة متوقعة</h3>
+  <div class="qa">
+    <div><b>ليه بيانات محاكاة؟</b><span>المنصة جديدة ومفيش تاريخ بيع. المحاكاة مبنية على سلوك حقيقي، والكود جاهز يتدرّب على بيانات الجداول الحقيقية.</span></div>
+    <div><b>ليه Poisson؟</b><span>الفائض أعداد صحيحة موجبة، والخطأ المطلق كان بيقلّل الإجمالي بحوالي 2.5 وحدة في اليوم.</span></div>
+    <div><b>ليه معلومات عمرها 7 أيام فأكتر بس؟</b><span>عشان نتوقع أي يوم لحد أسبوع قدّام، من غير ما نخمّن الأيام اللي في النص.</span></div>
+    <div><b>MAE = 6.81 يعني إيه؟</b><span>في المتوسط التوقع بيبعد حوالي 7 وحدات عن الفائض الحقيقي.</span></div>
+    <div><b>هتقيسوا التسعير في الواقع إزاي؟</b><span>تجربة A/B: نص العروض بخصم النموذج ونص بخصم التاجر، ونقارن الدخل والمباع.</span></div>
+    <div><b>تطابق 100% يعني إيه؟</b><span>نموذج المتصفح بيطلّع نفس أرقام نموذج Python بالظبط على 400 عرض عشوائي، ومتأكدين منها باختبار.</span></div>
+  </div>
+</section>
+
+<!-- ======================= ملحق ======================= -->
+<section class="new-page">
+  <span class="kicker">ملحق</span>
+  <h2 class="section-title">الملفات والأوامر في مكان واحد</h2>
+  <table class="avoid">
+    <thead><tr><th>الحاجة</th><th>مكانها</th><th>صاحبها</th></tr></thead>
+    <tbody>
+      <tr><td>المشروع كله</td><td><code>Downloads\food-rescue</code></td><td>الكل</td></tr>
+      <tr><td>الموقع</td><td><code>web\</code></td><td>اسماء · ابراهيم</td></tr>
+      <tr><td>الـ API</td><td><code>api\</code></td><td>احمد محمد يوسف</td></tr>
+      <tr><td>الذكاء الاصطناعي</td><td><code>ml\</code></td><td>احمد حاتم</td></tr>
+      <tr><td>تطبيق الأندرويد</td><td><code>android\</code> و <code>dist\FoodRescue.apk</code></td><td>احمد ممدوح</td></tr>
+      <tr><td>ملفات Supabase</td><td><code>supabase\</code></td><td>اسماء احمد · احمد ممدوح · احمد رجب</td></tr>
+      <tr><td>ربط القاعدة بالمشروع</td><td><code>web\supabase.js</code> و <code>api\.env</code></td><td>احمد ممدوح</td></tr>
+      <tr><td>البريزنتيشن</td><td><code>presentation\index.html</code> و <code>Food-Rescue.pdf</code></td><td>الكل</td></tr>
+      <tr><td>الاختبارات</td><td><code>tests\</code> و <code>api\tests\</code> و <code>web\tests\</code></td><td>كل واحد بتاع جزءه</td></tr>
+    </tbody>
+  </table>
+
+  <h3 style="font-size:16px;color:var(--deep);margin:16px 0 6px">أوامر مهمة</h3>
+  <div class="cmd"><b># الموقع على جهازك</b>
+node tools/serve.mjs                                  <b># http://127.0.0.1:8766/</b>
+<b># بعد أي تعديل في الموقع</b>
+node tools/build-pages.mjs
+<b># فحص الموقع في متصفح حقيقي</b>
+node tests/browser-check.mjs http://127.0.0.1:8766/ docs/screenshots/check
+node tests/offers-check.mjs http://127.0.0.1:8766/ docs/screenshots/check
+<b># الـ API</b>
+cd api ; uvicorn app.main:app --reload ; pytest -q
+<b># التوقعات من النهارده</b>
+cd ml ; python refresh_forecasts.py
+<b># تطبيق الأندرويد</b>
+node tools/build-apk.mjs                              <b># dist\FoodRescue.apk</b></div>
+
+  <h3 style="font-size:16px;color:var(--deep);margin:16px 0 6px">الأرقام اللي لازم تبقى على لسانكم</h3>
+  <div class="grid2" style="grid-template-columns:repeat(4,1fr)">
+    <div class="card soft avoid" style="text-align:center"><b style="font-family:var(--display);font-size:24px;color:var(--green)">69</b><div class="mini">عرض في القاعدة</div></div>
+    <div class="card soft avoid" style="text-align:center"><b style="font-family:var(--display);font-size:24px;color:var(--green)">16</b><div class="mini">جدول</div></div>
+    <div class="card soft avoid" style="text-align:center"><b style="font-family:var(--display);font-size:24px;color:var(--green)">48</b><div class="mini">مسار API</div></div>
+    <div class="card soft avoid" style="text-align:center"><b style="font-family:var(--display);font-size:24px;color:var(--green)">40</b><div class="mini">اختبار API</div></div>
+    <div class="card soft avoid" style="text-align:center"><b style="font-family:var(--display);font-size:24px;color:var(--green)">6.81</b><div class="mini">خطأ توقع الفائض</div></div>
+    <div class="card soft avoid" style="text-align:center"><b style="font-family:var(--display);font-size:24px;color:var(--green)">31%</b><div class="mini">أدق في رمضان والعيد</div></div>
+    <div class="card soft avoid" style="text-align:center"><b style="font-family:var(--display);font-size:24px;color:var(--green)">+14%</b><div class="mini">دخل بالتسعير الذكي</div></div>
+    <div class="card soft avoid" style="text-align:center"><b style="font-family:var(--display);font-size:24px;color:var(--green)">70.5%</b><div class="mini">أكل اتنقذ (أقصى إنقاذ)</div></div>
+  </div>
+</section>
+</body>
+</html>

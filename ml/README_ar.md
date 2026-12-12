@@ -23,7 +23,9 @@
 | `oracle_bound.py` | حساب أقصى دقة ممكنة نظريًا في المحاكاة |
 | `pricing.py` | محاكاة العروض، وتدريب نموذج التسعير، وتقييم قرارات الخصم |
 | `make_plots.py` و`make_plots_pricing.py` | الرسومات (8 رسومات في `results/`) |
-| `forecasts_to_sql.py` | تحويل التوقعات لأوامر SQL تتحط في Supabase |
+| `refresh_forecasts.py` | **تحديث التوقعات يوميًا**: بيكمّل السجل لحد امبارح، وبيتوقع الـ 7 أيام الجاية من النهارده، وبيكتب CSV و SQL |
+| `forecasts_to_sql.py` | تحويل التوقعات لأوامر SQL تتحط في Supabase (`refresh_forecasts.py` بيستخدمه) |
+| `export_pricing_model.py` | تصدير نموذج التسعير لـ JSON بيشتغل جوه الموقع (`web/models/pricing-model.json`) + ملف مقارنة للاختبار |
 | `predict_demo.py` | مثال استخدام النماذج المحفوظة |
 | `data/` | `surplus_history.csv` و`offers_history.csv` |
 | `models/` | النموذجان المدرَّبان |
@@ -39,8 +41,13 @@ python oracle_bound.py           # أقصى دقة ممكنة
 python pricing.py                # التسعير الذكي
 python make_plots.py && python make_plots_pricing.py
 python predict_demo.py           # تجربة سريعة
-python forecasts_to_sql.py > results/forecast_next7.sql   # لتحميل التوقعات في Supabase
+python refresh_forecasts.py      # توقعات الأسبوع الجاي من النهارده → results/forecast_next7.sql
+python export_pricing_model.py --fixture   # بعد أي إعادة تدريب لنموذج التسعير
 ```
+
+> **ليه `refresh_forecasts.py`؟** التوقعات كانت متولّدة مرة واحدة لأسبوع 21-27 نوفمبر، فبعدها لوحة التاجر بقت فاضية.
+> السكريبت ده بيحدّثها من غير إعادة تدريب، والأيام اللي بيكمّلها بتتحفظ لوحدها في `data/surplus_live.csv`
+> (بيانات التدريب والمقاييس ما بتتغيرش). وفيه workflow في GitHub بيشغّله كل يوم.
 
 ---
 
@@ -124,8 +131,8 @@ python forecasts_to_sql.py > results/forecast_next7.sql   # لتحميل الت�
 
 | # | الخطوة | الحالة |
 |---|--------|--------|
-| 1 | تحميل التوقعات في Supabase (جدول `surplus_forecasts`) وعرضها في لوحة البائع | الجدول جاهز و280 توقع محمّلين |
-| 2 | نشر الـ API كخدمة (`/forecast` و`/recommend-discount`) وربطها بنموذج إضافة العرض ("اقترح لي سعر") | قادم |
-| 3 | **نظام الترشيحات** للزبون ("عروض ممكن تعجبك") | قادم |
+| 1 | تحميل التوقعات في Supabase (جدول `surplus_forecasts`) وعرضها في لوحة البائع | ✅ جاهز، والتحديث اليومي بـ `refresh_forecasts.py` + GitHub Actions |
+| 2 | ربط التسعير بنموذج إضافة العرض ("اقترح لي سعر") | ✅ جاهز جوه الموقع (النموذج شغال في المتصفح ومطابق لـ Python 100%)، والـ API فيه `Dockerfile` للنشر |
+| 3 | **نظام الترشيحات** للزبون ("عروض ممكن تعجبك") | قادم: محتاج سجل طلبات فعلي |
 | 4 | إعادة التدريب على البيانات الفعلية كل ما تتجمع، وتجربة A/B للتسعير | بعد التشغيل |
-| 5 | تقرير علم البيانات النهائي مع الرسومات للتسليم | قادم |
+| 5 | تقرير علم البيانات النهائي مع الرسومات للتسليم | الرسومات جاهزة في `results/` |

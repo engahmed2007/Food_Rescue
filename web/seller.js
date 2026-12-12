@@ -7,6 +7,7 @@
   "use strict";
 
   const $ = id => document.getElementById(id);
+  const icon = window.frIcon;
 
   const sellerButton = $("sellerButton");
   const applyModal = $("sellerApplyModal");
@@ -36,7 +37,7 @@
     const d = new Date(value);
     return isNaN(d)
       ? ""
-      : d.toLocaleString("ar-EG", { dateStyle: "medium", timeStyle: "short" });
+      : d.toLocaleString("ar-EG-u-nu-latn", { dateStyle: "medium", timeStyle: "short" });
   };
 
   let seller = null;      // { seller_id, business_name, verification_status }
@@ -52,7 +53,7 @@
 
     const { data, error } = await window.db
       .from("sellers")
-      .select("seller_id, business_name, verification_status")
+      .select("seller_id, business_name, business_type, verification_status")
       .eq("user_id", userId)
       .order("seller_id", { ascending: true })
       .limit(1);
@@ -90,7 +91,8 @@
     if (event.target === applyModal) closeApply();
   });
 
-  sellerButton.addEventListener("click", async () => {
+  // مسار "انضم كبائع / افتح لوحة البائع": بيتنادى من زرار الصفحة الرئيسية ومن صفحة حسابي (في أي صفحة)
+  async function openSellerFlow() {
     const userId = await window.frUserId();
 
     if (!userId) {
@@ -99,7 +101,7 @@
       return;
     }
 
-    sellerButton.disabled = true;
+    if (sellerButton) sellerButton.disabled = true;
 
     try {
       seller = await fetchSeller();
@@ -113,11 +115,14 @@
       }
     } catch (error) {
       console.error("Seller lookup error:", error);
-      showToast(friendlyError(error, "تعذر تحميل بيانات البائع."));
+      showToast(friendlyError(error, "تعذر تحميل بيانات البائع."), "error");
     } finally {
-      sellerButton.disabled = false;
+      if (sellerButton) sellerButton.disabled = false;
     }
-  });
+  }
+
+  window.frOpenSellerFlow = openSellerFlow;
+  sellerButton?.addEventListener("click", openSellerFlow);
 
   $("sellerApplyForm").addEventListener("submit", async event => {
     event.preventDefault();
@@ -150,7 +155,7 @@
 
       seller = await fetchSeller();
       showApply(seller);
-      showToast("تم إرسال طلب الانضمام ✅");
+      showToast("تم إرسال طلب الانضمام", "ok");
 
     } catch (error) {
       console.error("Seller apply error:", error);
@@ -226,7 +231,7 @@
 
     if (error) {
       console.error("Locations error:", error);
-      showToast(friendlyError(error, "تعذر تحميل الفروع."));
+      showToast(friendlyError(error, "تعذر تحميل الفروع."), "error");
       return;
     }
 
@@ -318,7 +323,7 @@
 
     if (error) {
       console.error("Offer update error:", error);
-      showToast(friendlyError(error, "تعذر تعديل العرض."));
+      showToast(friendlyError(error, "تعذر تعديل العرض."), "error");
       return;
     }
 
@@ -386,6 +391,102 @@
     $("offerPickup").min = $("offerExpiry").min;
 
     offerForm.classList.toggle("hidden");
+    resetSmartPrice();
+  });
+
+  // ---------------- التسعير الذكي (نموذج تعلّم آلة جوه المتصفح: pricing.js) ----------------
+  const smartBody = $("smartPriceBody");
+  const smartButton = $("smartPriceButton");
+  let smartTimer = null;
+
+  function resetSmartPrice() {
+    smartBody.innerHTML = "";
+    smartBody.classList.add("hidden");
+  }
+
+  function smartOption(kind, title, r) {
+    return `
+      <button type="button" class="sp-option" data-sp-price="${Number(r.price)}" data-sp-kind="${kind}">
+        <span>${title}</span>
+        <strong>خصم ${Number(r.discount_percent)}% ← ${fmtMoney(r.price)}</strong>
+        <small>متوقع يتباع ${Math.round(r.expected_sell_through * 100)}% من الكمية · دخل حوالي ${fmtMoney(Math.round(r.expected_revenue))}</small>
+      </button>`;
+  }
+
+  async function runSmartPrice({ quiet = false } = {}) {
+    const original = Number($("offerOriginal").value);
+    const quantity = Number($("offerQuantity").value);
+    const expiry = new Date($("offerExpiry").value);
+    const category = categories.find(c => Number(c.category_id) === Number($("offerCategory").value));
+
+    if (!(original > 0) || !(quantity >= 1) || isNaN(expiry)) {
+      if (!quiet) {
+        smartBody.classList.remove("hidden");
+        smartBody.innerHTML = '<p class="hint">اكتب السعر الأصلي والكمية ووقت الانتهاء الأول.</p>';
+      }
+      return;
+    }
+
+    if (!window.FRPricing) {
+      smartBody.classList.remove("hidden");
+      smartBody.innerHTML = '<p class="hint">النموذج مش متاح دلوقتي. حدّث الصفحة وجرّب تاني.</p>';
+      return;
+    }
+
+    smartButton.disabled = true;
+    smartBody.classList.remove("hidden");
+    if (!smartBody.innerHTML.trim()) smartBody.innerHTML = '<p class="hint">النموذج بيحسب…</p>';
+
+    try {
+      const result = await window.FRPricing.suggest({
+        sellerId: seller.seller_id,
+        sellerType: seller.business_type,
+        category: category?.category_name,
+        originalPrice: original,
+        quantity: Math.min(Math.round(quantity), 10000),
+        expiry
+      });
+
+      const current = Number($("offerDiscounted").value);
+      smartBody.innerHTML = `
+        <div class="sp-options">
+          ${smartOption("revenue", `${icon("wallet")} أعلى دخل`, result.max_revenue)}
+          ${smartOption("rescue", `${icon("sprout")} أقصى إنقاذ للأكل`, result.max_rescue)}
+        </div>
+        <ul class="sp-notes">
+          ${result.notes.map(n => `<li>${escapeHtml(n)}</li>`).join("")}
+          <li>دوس على أي اختيار عشان يتحط في "السعر بعد الخصم". القرار في الآخر ليك.</li>
+        </ul>`;
+
+      smartBody.querySelectorAll("[data-sp-price]").forEach(button => {
+        button.classList.toggle("selected", Number(button.dataset.spPrice) === current);
+      });
+    } catch (error) {
+      console.error("Smart pricing error:", error);
+      smartBody.innerHTML = '<p class="hint">تعذر تشغيل التسعير الذكي دلوقتي. جرّب تاني.</p>';
+    } finally {
+      smartButton.disabled = false;
+    }
+  }
+
+  smartButton.addEventListener("click", () => runSmartPrice());
+
+  smartBody.addEventListener("click", event => {
+    const option = event.target.closest("[data-sp-price]");
+    if (!option) return;
+
+    $("offerDiscounted").value = Number(option.dataset.spPrice).toFixed(2).replace(/\.?0+$/, "");
+    smartBody.querySelectorAll("[data-sp-price]").forEach(b => b.classList.toggle("selected", b === option));
+    showToast(option.dataset.spKind === "revenue" ? "اتحط السعر اللي يجيب أعلى دخل" : "اتحط السعر اللي يبيع أكبر كمية", "ok");
+  });
+
+  // لو الاقتراح ظاهر وغيّرت السعر أو الكمية أو الوقت أو الصنف: نحدّثه
+  ["offerOriginal", "offerQuantity", "offerExpiry", "offerCategory"].forEach(id => {
+    $(id).addEventListener("input", () => {
+      if (smartBody.classList.contains("hidden")) return;
+      clearTimeout(smartTimer);
+      smartTimer = setTimeout(() => runSmartPrice({ quiet: true }), 300);
+    });
   });
 
   offerForm.addEventListener("submit", async event => {
@@ -474,7 +575,8 @@
 
       offerForm.reset();
       offerForm.classList.add("hidden");
-      showToast("تم نشر العرض ✅");
+      resetSmartPrice();
+      showToast("تم نشر العرض", "ok");
 
       await loadOffers();
       if (typeof loadProducts === "function") loadProducts();
@@ -496,7 +598,7 @@
   };
 
   const dayLabel = iso =>
-    new Date(`${iso}T12:00:00`).toLocaleDateString("ar-EG", { weekday: "short", day: "numeric", month: "numeric" });
+    new Date(`${iso}T12:00:00`).toLocaleDateString("ar-EG-u-nu-latn", { weekday: "short", day: "numeric", month: "numeric" });
 
   async function loadForecast() {
     const box = $("forecastBox");
@@ -551,7 +653,7 @@
     const bars = dates.map((d, i) => `
       <div class="bar">
         <span class="bar-value">${Math.round(totals[i])}</span>
-        <div class="bar-fill" style="height:${Math.round((totals[i] / maxTotal) * 100)}%"></div>
+        <div class="bar-track"><div class="bar-fill" style="height:${Math.max(3, Math.round((totals[i] / maxTotal) * 100))}%"></div></div>
         <small>${escapeHtml(dayLabel(d))}</small>
       </div>`).join("");
 
@@ -572,11 +674,11 @@
 
     box.innerHTML = `
       <div class="kpi-grid kpi-grid-small">
-        <div class="kpi"><span class="kpi-icon" aria-hidden="true">📦</span>
+        <div class="kpi"><span class="kpi-icon" aria-hidden="true">${icon("package")}</span>
           <strong>${Math.round(weekTotal)}</strong><small>وحدة فائض متوقعة خلال الفترة</small></div>
-        <div class="kpi"><span class="kpi-icon" aria-hidden="true">📅</span>
+        <div class="kpi"><span class="kpi-icon" aria-hidden="true">${icon("calendar")}</span>
           <strong>${escapeHtml(dayLabel(dates[peakIndex]))}</strong><small>أعلى يوم متوقع (${Math.round(totals[peakIndex])} وحدة)</small></div>
-        <div class="kpi"><span class="kpi-icon" aria-hidden="true">🥖</span>
+        <div class="kpi"><span class="kpi-icon" aria-hidden="true">${icon("croissant")}</span>
           <strong>${escapeHtml(topCat.name)}</strong><small>أكتر صنف متوقع يفيض</small></div>
       </div>
 
@@ -614,11 +716,12 @@
     expiry.setMinutes(expiry.getMinutes() - expiry.getTimezoneOffset());
 
     offerForm.classList.remove("hidden");
+    resetSmartPrice();
     $("offerCategory").value = String(categoryId);
     $("offerQuantity").value = String(Math.min(10000, Math.max(1, Math.round(quantity))));
     $("offerExpiry").value = expiry.toISOString().slice(0, 16);
 
-    showToast("جهّزنا نموذج العرض بالكمية المتوقعة. كمّل باقي البيانات وانشر.");
+    showToast("جهّزنا نموذج العرض بالكمية المتوقعة. اكتب السعر ودوس \"اقترح لي سعر\".");
     if (offerForm.scrollIntoView) offerForm.scrollIntoView({ behavior: "smooth", block: "center" });
   }
 
@@ -641,9 +744,9 @@
     list.innerHTML = locations.map(l => `
       <article class="offer-row">
         <div class="offer-main">
-          <strong>📍 ${escapeHtml(l.location_name || l.city)}</strong>
+          <strong>${icon("map-pin")} ${escapeHtml(l.location_name || l.city)}</strong>
           <small>${escapeHtml([l.city, l.district, l.street, l.building_number].filter(Boolean).join(" - "))}</small>
-          <small>${l.latitude != null && l.longitude != null ? "الموقع على الخريطة محدد ✓" : "من غير إحداثيات"}</small>
+          <small>${l.latitude != null && l.longitude != null ? `${icon("circle-check")} الموقع على الخريطة محدد` : "من غير إحداثيات"}</small>
         </div>
         <span class="badge ${l.is_active ? "badge-completed" : "badge-cancelled"}">
           ${l.is_active ? "نشط" : "غير نشط"}
@@ -713,7 +816,7 @@
       if (error) throw error;
 
       $("locationForm").reset();
-      showToast("تم إضافة الفرع ✅");
+      showToast("تم إضافة الفرع", "ok");
 
       await loadLocations();
       renderLocations();
@@ -784,7 +887,7 @@
       const a = so.addresses;
 
       const addressLine = isDelivery && a
-        ? `<div class="order-line">📍 ${escapeHtml(
+        ? `<div class="order-line">${icon("map-pin")} ${escapeHtml(
             [a.city, a.district, a.street,
              a.building_number ? `مبنى ${a.building_number}` : null,
              a.floor_number ? `دور ${a.floor_number}` : null,
@@ -794,7 +897,7 @@
         : "";
 
       const notes = so.orders?.customer_notes
-        ? `<div class="order-line">📝 ${escapeHtml(so.orders.customer_notes)}</div>`
+        ? `<div class="order-line">${icon("notebook-pen")} ${escapeHtml(so.orders.customer_notes)}</div>`
         : "";
 
       let action = "";
@@ -823,7 +926,7 @@
               ${escapeHtml(label(FULFILLMENT, so.fulfillment_status))}
             </span>
           </header>
-          <div class="order-line">${isDelivery ? "🚚 توصيل" : "🏪 استلام من الفرع"}</div>
+          <div class="order-line">${isDelivery ? `${icon("truck")} توصيل` : `${icon("store")} استلام من الفرع`}</div>
           ${addressLine}
           ${notes}
           <ul class="order-items">${items}</ul>
@@ -851,12 +954,12 @@
 
     if (error || !data || !data.length) {
       console.error("Advance order error:", error);
-      showToast(error ? friendlyError(error, "تعذر تحديث الطلب.") : "ما اتحدثش الطلب.");
+      showToast(error ? friendlyError(error, "تعذر تحديث الطلب.") : "ما اتحدثش الطلب.", "error");
       button.disabled = false;
       return;
     }
 
-    showToast("تم تحديث حالة الطلب ✅");
+    showToast("تم تحديث حالة الطلب", "ok");
     await loadSellerOrders();
     refreshOrdersBadge();
   });

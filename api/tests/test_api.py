@@ -407,6 +407,15 @@ def test_recommend_discount_returns_two_modes(client):
     assert any("simulated" in n for n in b["notes"])
 
 
+def test_arabic_business_type_is_understood_by_the_model():
+    """The website stores sellers.business_type in Arabic; the model must still recognise it."""
+    from app import ml
+    assert ml.normalize_seller_type("مخبز") == "Bakery"
+    assert ml.normalize_seller_type(" محل ألبان ") == "Dairy Shop"
+    assert ml.normalize_seller_type("Supermarket") == "Supermarket"
+    assert ml.normalize_seller_type("أخرى") is None
+
+
 @respx.mock
 def test_recommend_discount_unknown_category_is_404_and_past_expiry_is_422(client):
     as_seller_user()

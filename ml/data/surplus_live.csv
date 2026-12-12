@@ -1,0 +1,281 @@
+date,dow,month,day_of_month,is_weekend,is_ramadan,is_pre_eid,is_eid,is_holiday,temp_c,rain,seller_id,seller_name,seller_type,category,category_id,produced,sold,surplus,expected_demand,surplus_rate
+2026-11-21,5,11,21,1,0,0,0,0,14.4,0,1,Ahmed Bakery,Bakery,Bakery,1,143,143,0,136.14,0.0
+2026-11-22,6,11,22,0,0,0,0,0,19.0,0,1,Ahmed Bakery,Bakery,Bakery,1,130,118,12,117.6,0.0923
+2026-11-23,0,11,23,0,0,0,0,0,17.0,0,1,Ahmed Bakery,Bakery,Bakery,1,129,127,2,117.62,0.0155
+2026-11-24,1,11,24,0,0,0,0,0,15.9,0,1,Ahmed Bakery,Bakery,Bakery,1,126,105,21,117.64,0.1667
+2026-11-25,2,11,25,0,0,0,0,0,15.6,0,1,Ahmed Bakery,Bakery,Bakery,1,122,122,0,117.66,0.0
+2026-11-26,3,11,26,0,0,0,0,0,18.9,0,1,Ahmed Bakery,Bakery,Bakery,1,131,131,0,136.26,0.0
+2026-11-27,4,11,27,1,0,0,0,0,17.4,0,1,Ahmed Bakery,Bakery,Bakery,1,139,139,0,154.87,0.0
+2026-11-21,5,11,21,1,0,0,0,0,14.4,0,16,Sunrise Cafe,Cafe,Vegetables,2,6,5,1,7.15,0.1667
+2026-11-22,6,11,22,0,0,0,0,0,19.0,0,16,Sunrise Cafe,Cafe,Vegetables,2,6,4,2,4.95,0.3333
+2026-11-23,0,11,23,0,0,0,0,0,17.0,0,16,Sunrise Cafe,Cafe,Vegetables,2,6,5,1,4.68,0.1667
+2026-11-24,1,11,24,0,0,0,0,0,15.9,0,16,Sunrise Cafe,Cafe,Vegetables,2,6,5,1,4.68,0.1667
+2026-11-25,2,11,25,0,0,0,0,0,15.6,0,16,Sunrise Cafe,Cafe,Vegetables,2,6,4,2,4.95,0.3333
+2026-11-26,3,11,26,0,0,0,0,0,18.9,0,16,Sunrise Cafe,Cafe,Vegetables,2,6,6,0,6.33,0.0
+2026-11-27,4,11,27,1,0,0,0,0,17.4,0,16,Sunrise Cafe,Cafe,Vegetables,2,6,6,0,7.98,0.0
+2026-11-21,5,11,21,1,0,0,0,0,14.4,0,21,Fruit Garden,Grocery Store,Dairy,4,44,44,0,41.51,0.0
+2026-11-22,6,11,22,0,0,0,0,0,19.0,0,21,Fruit Garden,Grocery Store,Dairy,4,37,32,5,34.3,0.1351
+2026-11-23,0,11,23,0,0,0,0,0,17.0,0,21,Fruit Garden,Grocery Store,Dairy,4,35,35,0,33.22,0.0
+2026-11-24,1,11,24,0,0,0,0,0,15.9,0,21,Fruit Garden,Grocery Store,Dairy,4,37,32,5,33.23,0.1351
+2026-11-25,2,11,25,0,0,0,0,0,15.6,0,21,Fruit Garden,Grocery Store,Dairy,4,35,35,0,34.32,0.0
+2026-11-26,3,11,26,0,0,0,0,0,18.9,0,21,Fruit Garden,Grocery Store,Dairy,4,44,34,10,39.74,0.2273
+2026-11-27,4,11,27,1,0,0,0,0,17.4,0,21,Fruit Garden,Grocery Store,Dairy,4,42,42,0,45.17,0.0
+2026-11-21,5,11,21,1,0,0,0,0,14.4,0,14,Green Valley Grocery,Grocery Store,Dairy,4,52,48,4,50.74,0.0769
+2026-11-22,6,11,22,0,0,0,0,0,19.0,0,14,Green Valley Grocery,Grocery Store,Dairy,4,52,46,6,41.92,0.1154
+2026-11-23,0,11,23,0,0,0,0,0,17.0,0,14,Green Valley Grocery,Grocery Store,Dairy,4,49,22,27,40.61,0.551
+2026-11-24,1,11,24,0,0,0,0,0,15.9,0,14,Green Valley Grocery,Grocery Store,Dairy,4,44,44,0,40.61,0.0
+2026-11-25,2,11,25,0,0,0,0,0,15.6,0,14,Green Valley Grocery,Grocery Store,Dairy,4,48,38,10,41.94,0.2083
+2026-11-26,3,11,26,0,0,0,0,0,18.9,0,14,Green Valley Grocery,Grocery Store,Dairy,4,50,50,0,48.58,0.0
+2026-11-27,4,11,27,1,0,0,0,0,17.4,0,14,Green Valley Grocery,Grocery Store,Dairy,4,51,51,0,55.21,0.0
+2026-11-21,5,11,21,1,0,0,0,0,14.4,0,2,Fresh Market,Grocery Store,Vegetables,2,93,93,0,92.25,0.0
+2026-11-22,6,11,22,0,0,0,0,0,19.0,0,2,Fresh Market,Grocery Store,Vegetables,2,98,76,22,76.22,0.2245
+2026-11-23,0,11,23,0,0,0,0,0,17.0,0,2,Fresh Market,Grocery Store,Vegetables,2,96,79,17,73.83,0.1771
+2026-11-24,1,11,24,0,0,0,0,0,15.9,0,2,Fresh Market,Grocery Store,Vegetables,2,103,91,12,73.84,0.1165
+2026-11-25,2,11,25,0,0,0,0,0,15.6,0,2,Fresh Market,Grocery Store,Vegetables,2,86,86,0,76.26,0.0
+2026-11-26,3,11,26,0,0,0,0,0,18.9,0,2,Fresh Market,Grocery Store,Vegetables,2,105,81,24,88.32,0.2286
+2026-11-27,4,11,27,1,0,0,0,0,17.4,0,2,Fresh Market,Grocery Store,Vegetables,2,103,87,16,100.38,0.1553
+2026-11-21,5,11,21,1,0,0,0,0,14.4,0,13,Al Amal Bakery,Bakery,Bakery,1,184,155,29,181.53,0.1576
+2026-11-22,6,11,22,0,0,0,0,0,19.0,0,13,Al Amal Bakery,Bakery,Bakery,1,172,157,15,156.8,0.0872
+2026-11-23,0,11,23,0,0,0,0,0,17.0,0,13,Al Amal Bakery,Bakery,Bakery,1,170,170,0,156.83,0.0
+2026-11-24,1,11,24,0,0,0,0,0,15.9,0,13,Al Amal Bakery,Bakery,Bakery,1,169,169,0,156.85,0.0
+2026-11-25,2,11,25,0,0,0,0,0,15.6,0,13,Al Amal Bakery,Bakery,Bakery,1,178,178,0,156.88,0.0
+2026-11-26,3,11,26,0,0,0,0,0,18.9,0,13,Al Amal Bakery,Bakery,Bakery,1,170,170,0,181.68,0.0
+2026-11-27,4,11,27,1,0,0,0,0,17.4,0,13,Al Amal Bakery,Bakery,Bakery,1,198,198,0,206.5,0.0
+2026-11-21,5,11,21,1,0,0,0,0,14.4,0,13,Al Amal Bakery,Bakery,Vegetables,2,13,13,0,12.1,0.0
+2026-11-22,6,11,22,0,0,0,0,0,19.0,0,13,Al Amal Bakery,Bakery,Vegetables,2,12,10,2,10.45,0.1667
+2026-11-23,0,11,23,0,0,0,0,0,17.0,0,13,Al Amal Bakery,Bakery,Vegetables,2,11,11,0,10.46,0.0
+2026-11-24,1,11,24,0,0,0,0,0,15.9,0,13,Al Amal Bakery,Bakery,Vegetables,2,11,9,2,10.46,0.1818
+2026-11-25,2,11,25,0,0,0,0,0,15.6,0,13,Al Amal Bakery,Bakery,Vegetables,2,11,11,0,10.46,0.0
+2026-11-26,3,11,26,0,0,0,0,0,18.9,0,13,Al Amal Bakery,Bakery,Vegetables,2,13,13,0,12.11,0.0
+2026-11-27,4,11,27,1,0,0,0,0,17.4,0,13,Al Amal Bakery,Bakery,Vegetables,2,14,14,0,13.77,0.0
+2026-11-21,5,11,21,1,0,0,0,0,14.4,0,16,Sunrise Cafe,Cafe,Bakery,1,48,48,0,53.63,0.0
+2026-11-22,6,11,22,0,0,0,0,0,19.0,0,16,Sunrise Cafe,Cafe,Bakery,1,44,37,7,37.14,0.1591
+2026-11-23,0,11,23,0,0,0,0,0,17.0,0,16,Sunrise Cafe,Cafe,Bakery,1,39,39,0,35.08,0.0
+2026-11-24,1,11,24,0,0,0,0,0,15.9,0,16,Sunrise Cafe,Cafe,Bakery,1,38,37,1,35.09,0.0263
+2026-11-25,2,11,25,0,0,0,0,0,15.6,0,16,Sunrise Cafe,Cafe,Bakery,1,45,19,26,37.16,0.5778
+2026-11-26,3,11,26,0,0,0,0,0,18.9,0,16,Sunrise Cafe,Cafe,Bakery,1,46,43,3,47.49,0.0652
+2026-11-27,4,11,27,1,0,0,0,0,17.4,0,16,Sunrise Cafe,Cafe,Bakery,1,47,47,0,59.88,0.0
+2026-11-21,5,11,21,1,0,0,0,0,14.4,0,19,Baladi Bites,Restaurant,Vegetables,2,93,85,8,98.33,0.086
+2026-11-22,6,11,22,0,0,0,0,0,19.0,0,19,Baladi Bites,Restaurant,Vegetables,2,94,73,21,68.08,0.2234
+2026-11-23,0,11,23,0,0,0,0,0,17.0,0,19,Baladi Bites,Restaurant,Vegetables,2,83,68,15,64.31,0.1807
+2026-11-24,1,11,24,0,0,0,0,0,15.9,0,19,Baladi Bites,Restaurant,Vegetables,2,86,53,33,64.32,0.3837
+2026-11-25,2,11,25,0,0,0,0,0,15.6,0,19,Baladi Bites,Restaurant,Vegetables,2,79,65,14,68.12,0.1772
+2026-11-26,3,11,26,0,0,0,0,0,18.9,0,19,Baladi Bites,Restaurant,Vegetables,2,97,83,14,90.84,0.1443
+2026-11-27,4,11,27,1,0,0,0,0,17.4,0,19,Baladi Bites,Restaurant,Vegetables,2,102,101,1,113.57,0.0098
+2026-11-21,5,11,21,1,0,0,0,0,14.4,0,20,City Supermarket,Supermarket,Dairy,4,215,215,0,220.03,0.0
+2026-11-22,6,11,22,0,0,0,0,0,19.0,0,20,City Supermarket,Supermarket,Dairy,4,197,197,0,174.22,0.0
+2026-11-23,0,11,23,0,0,0,0,0,17.0,0,20,City Supermarket,Supermarket,Dairy,4,201,75,126,165.08,0.6269
+2026-11-24,1,11,24,0,0,0,0,0,15.9,0,20,City Supermarket,Supermarket,Dairy,4,174,174,0,165.11,0.0
+2026-11-25,2,11,25,0,0,0,0,0,15.6,0,20,City Supermarket,Supermarket,Dairy,4,179,162,17,174.31,0.095
+2026-11-26,3,11,26,0,0,0,0,0,18.9,0,20,City Supermarket,Supermarket,Dairy,4,215,187,28,201.87,0.1302
+2026-11-27,4,11,27,1,0,0,0,0,17.4,0,20,City Supermarket,Supermarket,Dairy,4,212,212,0,238.62,0.0
+2026-11-21,5,11,21,1,0,0,0,0,14.4,0,21,Fruit Garden,Grocery Store,Bakery,1,29,15,14,29.65,0.4828
+2026-11-22,6,11,22,0,0,0,0,0,19.0,0,21,Fruit Garden,Grocery Store,Bakery,1,25,25,0,24.5,0.0
+2026-11-23,0,11,23,0,0,0,0,0,17.0,0,21,Fruit Garden,Grocery Store,Bakery,1,23,23,0,23.73,0.0
+2026-11-24,1,11,24,0,0,0,0,0,15.9,0,21,Fruit Garden,Grocery Store,Bakery,1,26,26,0,23.73,0.0
+2026-11-25,2,11,25,0,0,0,0,0,15.6,0,21,Fruit Garden,Grocery Store,Bakery,1,26,22,4,24.51,0.1538
+2026-11-26,3,11,26,0,0,0,0,0,18.9,0,21,Fruit Garden,Grocery Store,Bakery,1,27,27,0,28.39,0.0
+2026-11-27,4,11,27,1,0,0,0,0,17.4,0,21,Fruit Garden,Grocery Store,Bakery,1,26,26,0,32.27,0.0
+2026-11-21,5,11,21,1,0,0,0,0,14.4,0,18,Golden Oven,Bakery,Dairy,4,25,25,0,26.47,0.0
+2026-11-22,6,11,22,0,0,0,0,0,19.0,0,18,Golden Oven,Bakery,Dairy,4,25,23,2,22.87,0.08
+2026-11-23,0,11,23,0,0,0,0,0,17.0,0,18,Golden Oven,Bakery,Dairy,4,25,23,2,22.87,0.08
+2026-11-24,1,11,24,0,0,0,0,0,15.9,0,18,Golden Oven,Bakery,Dairy,4,26,23,3,22.87,0.1154
+2026-11-25,2,11,25,0,0,0,0,0,15.6,0,18,Golden Oven,Bakery,Dairy,4,27,26,1,22.88,0.037
+2026-11-26,3,11,26,0,0,0,0,0,18.9,0,18,Golden Oven,Bakery,Dairy,4,25,25,0,26.5,0.0
+2026-11-27,4,11,27,1,0,0,0,0,17.4,0,18,Golden Oven,Bakery,Dairy,4,29,29,0,30.11,0.0
+2026-11-21,5,11,21,1,0,0,0,0,14.4,0,2,Fresh Market,Grocery Store,Fruits,3,92,51,41,79.07,0.4457
+2026-11-22,6,11,22,0,0,0,0,0,19.0,0,2,Fresh Market,Grocery Store,Fruits,3,75,70,5,65.33,0.0667
+2026-11-23,0,11,23,0,0,0,0,0,17.0,0,2,Fresh Market,Grocery Store,Fruits,3,79,61,18,63.28,0.2278
+2026-11-24,1,11,24,0,0,0,0,0,15.9,0,2,Fresh Market,Grocery Store,Fruits,3,77,65,12,63.29,0.1558
+2026-11-25,2,11,25,0,0,0,0,0,15.6,0,2,Fresh Market,Grocery Store,Fruits,3,78,57,21,65.37,0.2692
+2026-11-26,3,11,26,0,0,0,0,0,18.9,0,2,Fresh Market,Grocery Store,Fruits,3,83,72,11,75.7,0.1325
+2026-11-27,4,11,27,1,0,0,0,0,17.4,0,2,Fresh Market,Grocery Store,Fruits,3,90,83,7,86.04,0.0778
+2026-11-21,5,11,21,1,0,0,0,0,14.4,0,15,Cairo Fresh Market,Supermarket,Dairy,4,196,182,14,198.03,0.0714
+2026-11-22,6,11,22,0,0,0,0,0,19.0,0,15,Cairo Fresh Market,Supermarket,Dairy,4,177,133,44,156.8,0.2486
+2026-11-23,0,11,23,0,0,0,0,0,17.0,0,15,Cairo Fresh Market,Supermarket,Dairy,4,169,113,56,148.57,0.3314
+2026-11-24,1,11,24,0,0,0,0,0,15.9,0,15,Cairo Fresh Market,Supermarket,Dairy,4,141,141,0,148.6,0.0
+2026-11-25,2,11,25,0,0,0,0,0,15.6,0,15,Cairo Fresh Market,Supermarket,Dairy,4,153,153,0,156.88,0.0
+2026-11-26,3,11,26,0,0,0,0,0,18.9,0,15,Cairo Fresh Market,Supermarket,Dairy,4,179,179,0,181.68,0.0
+2026-11-27,4,11,27,1,0,0,0,0,17.4,0,15,Cairo Fresh Market,Supermarket,Dairy,4,203,179,24,214.76,0.1182
+2026-11-21,5,11,21,1,0,0,0,0,14.4,0,21,Fruit Garden,Grocery Store,Fruits,3,50,50,0,71.17,0.0
+2026-11-22,6,11,22,0,0,0,0,0,19.0,0,21,Fruit Garden,Grocery Store,Fruits,3,60,59,1,58.8,0.0167
+2026-11-23,0,11,23,0,0,0,0,0,17.0,0,21,Fruit Garden,Grocery Store,Fruits,3,61,59,2,56.95,0.0328
+2026-11-24,1,11,24,0,0,0,0,0,15.9,0,21,Fruit Garden,Grocery Store,Fruits,3,59,47,12,56.96,0.2034
+2026-11-25,2,11,25,0,0,0,0,0,15.6,0,21,Fruit Garden,Grocery Store,Fruits,3,59,59,0,58.83,0.0
+2026-11-26,3,11,26,0,0,0,0,0,18.9,0,21,Fruit Garden,Grocery Store,Fruits,3,66,66,0,68.13,0.0
+2026-11-27,4,11,27,1,0,0,0,0,17.4,0,21,Fruit Garden,Grocery Store,Fruits,3,67,67,0,77.44,0.0
+2026-11-21,5,11,21,1,0,0,0,0,14.4,0,20,City Supermarket,Supermarket,Fruits,3,247,247,0,247.54,0.0
+2026-11-22,6,11,22,0,0,0,0,0,19.0,0,20,City Supermarket,Supermarket,Fruits,3,264,197,67,196.0,0.2538
+2026-11-23,0,11,23,0,0,0,0,0,17.0,0,20,City Supermarket,Supermarket,Fruits,3,250,153,97,185.72,0.388
+2026-11-24,1,11,24,0,0,0,0,0,15.9,0,20,City Supermarket,Supermarket,Fruits,3,214,212,2,185.75,0.0093
+2026-11-25,2,11,25,0,0,0,0,0,15.6,0,20,City Supermarket,Supermarket,Fruits,3,257,166,91,196.1,0.3541
+2026-11-26,3,11,26,0,0,0,0,0,18.9,0,20,City Supermarket,Supermarket,Fruits,3,243,239,4,227.11,0.0165
+2026-11-27,4,11,27,1,0,0,0,0,17.4,0,20,City Supermarket,Supermarket,Fruits,3,289,138,151,268.44,0.5225
+2026-11-21,5,11,21,1,0,0,0,0,14.4,0,15,Cairo Fresh Market,Supermarket,Bakery,1,124,124,0,123.77,0.0
+2026-11-22,6,11,22,0,0,0,0,0,19.0,0,15,Cairo Fresh Market,Supermarket,Bakery,1,111,81,30,98.0,0.2703
+2026-11-23,0,11,23,0,0,0,0,0,17.0,0,15,Cairo Fresh Market,Supermarket,Bakery,1,109,99,10,92.86,0.0917
+2026-11-24,1,11,24,0,0,0,0,0,15.9,0,15,Cairo Fresh Market,Supermarket,Bakery,1,116,83,33,92.87,0.2845
+2026-11-25,2,11,25,0,0,0,0,0,15.6,0,15,Cairo Fresh Market,Supermarket,Bakery,1,113,104,9,98.05,0.0796
+2026-11-26,3,11,26,0,0,0,0,0,18.9,0,15,Cairo Fresh Market,Supermarket,Bakery,1,134,105,29,113.55,0.2164
+2026-11-27,4,11,27,1,0,0,0,0,17.4,0,15,Cairo Fresh Market,Supermarket,Bakery,1,136,86,50,134.22,0.3676
+2026-11-21,5,11,21,1,0,0,0,0,14.4,0,15,Cairo Fresh Market,Supermarket,Fruits,3,203,203,0,222.78,0.0
+2026-11-22,6,11,22,0,0,0,0,0,19.0,0,15,Cairo Fresh Market,Supermarket,Fruits,3,179,156,23,176.4,0.1285
+2026-11-23,0,11,23,0,0,0,0,0,17.0,0,15,Cairo Fresh Market,Supermarket,Fruits,3,127,127,0,167.15,0.0
+2026-11-24,1,11,24,0,0,0,0,0,15.9,0,15,Cairo Fresh Market,Supermarket,Fruits,3,160,160,0,167.17,0.0
+2026-11-25,2,11,25,0,0,0,0,0,15.6,0,15,Cairo Fresh Market,Supermarket,Fruits,3,141,141,0,176.49,0.0
+2026-11-26,3,11,26,0,0,0,0,0,18.9,0,15,Cairo Fresh Market,Supermarket,Fruits,3,185,185,0,204.4,0.0
+2026-11-27,4,11,27,1,0,0,0,0,17.4,0,15,Cairo Fresh Market,Supermarket,Fruits,3,186,186,0,241.6,0.0
+2026-11-21,5,11,21,1,0,0,0,0,14.4,0,19,Baladi Bites,Restaurant,Bakery,1,78,75,3,71.51,0.0385
+2026-11-22,6,11,22,0,0,0,0,0,19.0,0,19,Baladi Bites,Restaurant,Bakery,1,70,50,20,49.52,0.2857
+2026-11-23,0,11,23,0,0,0,0,0,17.0,0,19,Baladi Bites,Restaurant,Bakery,1,67,48,19,46.77,0.2836
+2026-11-24,1,11,24,0,0,0,0,0,15.9,0,19,Baladi Bites,Restaurant,Bakery,1,63,58,5,46.78,0.0794
+2026-11-25,2,11,25,0,0,0,0,0,15.6,0,19,Baladi Bites,Restaurant,Bakery,1,70,36,34,49.54,0.4857
+2026-11-26,3,11,26,0,0,0,0,0,18.9,0,19,Baladi Bites,Restaurant,Bakery,1,76,75,1,66.07,0.0132
+2026-11-27,4,11,27,1,0,0,0,0,17.4,0,19,Baladi Bites,Restaurant,Bakery,1,80,80,0,82.6,0.0
+2026-11-21,5,11,21,1,0,0,0,0,14.4,0,19,Baladi Bites,Restaurant,Dairy,4,24,22,2,26.82,0.0833
+2026-11-22,6,11,22,0,0,0,0,0,19.0,0,19,Baladi Bites,Restaurant,Dairy,4,21,17,4,18.57,0.1905
+2026-11-23,0,11,23,0,0,0,0,0,17.0,0,19,Baladi Bites,Restaurant,Dairy,4,22,20,2,17.54,0.0909
+2026-11-24,1,11,24,0,0,0,0,0,15.9,0,19,Baladi Bites,Restaurant,Dairy,4,21,14,7,17.54,0.3333
+2026-11-25,2,11,25,0,0,0,0,0,15.6,0,19,Baladi Bites,Restaurant,Dairy,4,19,9,10,18.58,0.5263
+2026-11-26,3,11,26,0,0,0,0,0,18.9,0,19,Baladi Bites,Restaurant,Dairy,4,25,24,1,24.78,0.04
+2026-11-27,4,11,27,1,0,0,0,0,17.4,0,19,Baladi Bites,Restaurant,Dairy,4,24,24,0,30.97,0.0
+2026-11-21,5,11,21,1,0,0,0,0,14.4,0,13,Al Amal Bakery,Bakery,Fruits,3,18,18,0,15.13,0.0
+2026-11-22,6,11,22,0,0,0,0,0,19.0,0,13,Al Amal Bakery,Bakery,Fruits,3,14,14,0,13.07,0.0
+2026-11-23,0,11,23,0,0,0,0,0,17.0,0,13,Al Amal Bakery,Bakery,Fruits,3,17,14,3,13.07,0.1765
+2026-11-24,1,11,24,0,0,0,0,0,15.9,0,13,Al Amal Bakery,Bakery,Fruits,3,15,15,0,13.07,0.0
+2026-11-25,2,11,25,0,0,0,0,0,15.6,0,13,Al Amal Bakery,Bakery,Fruits,3,16,10,6,13.07,0.375
+2026-11-26,3,11,26,0,0,0,0,0,18.9,0,13,Al Amal Bakery,Bakery,Fruits,3,17,17,0,15.14,0.0
+2026-11-27,4,11,27,1,0,0,0,0,17.4,0,13,Al Amal Bakery,Bakery,Fruits,3,16,15,1,17.21,0.0625
+2026-11-21,5,11,21,1,0,0,0,0,14.4,0,16,Sunrise Cafe,Cafe,Fruits,3,14,14,0,17.88,0.0
+2026-11-22,6,11,22,0,0,0,0,0,19.0,0,16,Sunrise Cafe,Cafe,Fruits,3,14,11,3,12.38,0.2143
+2026-11-23,0,11,23,0,0,0,0,0,17.0,0,16,Sunrise Cafe,Cafe,Fruits,3,13,11,2,11.69,0.1538
+2026-11-24,1,11,24,0,0,0,0,0,15.9,0,16,Sunrise Cafe,Cafe,Fruits,3,13,13,0,11.7,0.0
+2026-11-25,2,11,25,0,0,0,0,0,15.6,0,16,Sunrise Cafe,Cafe,Fruits,3,14,11,3,12.39,0.2143
+2026-11-26,3,11,26,0,0,0,0,0,18.9,0,16,Sunrise Cafe,Cafe,Fruits,3,15,15,0,15.83,0.0
+2026-11-27,4,11,27,1,0,0,0,0,17.4,0,16,Sunrise Cafe,Cafe,Fruits,3,15,15,0,19.96,0.0
+2026-11-21,5,11,21,1,0,0,0,0,14.4,0,15,Cairo Fresh Market,Supermarket,Vegetables,2,155,155,0,247.54,0.0
+2026-11-22,6,11,22,0,0,0,0,0,19.0,0,15,Cairo Fresh Market,Supermarket,Vegetables,2,203,178,25,196.0,0.1232
+2026-11-23,0,11,23,0,0,0,0,0,17.0,0,15,Cairo Fresh Market,Supermarket,Vegetables,2,194,138,56,185.72,0.2887
+2026-11-24,1,11,24,0,0,0,0,0,15.9,0,15,Cairo Fresh Market,Supermarket,Vegetables,2,175,165,10,185.75,0.0571
+2026-11-25,2,11,25,0,0,0,0,0,15.6,0,15,Cairo Fresh Market,Supermarket,Vegetables,2,173,155,18,196.1,0.104
+2026-11-26,3,11,26,0,0,0,0,0,18.9,0,15,Cairo Fresh Market,Supermarket,Vegetables,2,187,187,0,227.11,0.0
+2026-11-27,4,11,27,1,0,0,0,0,17.4,0,15,Cairo Fresh Market,Supermarket,Vegetables,2,220,220,0,268.44,0.0
+2026-11-21,5,11,21,1,0,0,0,0,14.4,0,14,Green Valley Grocery,Grocery Store,Bakery,1,35,25,10,36.24,0.2857
+2026-11-22,6,11,22,0,0,0,0,0,19.0,0,14,Green Valley Grocery,Grocery Store,Bakery,1,37,28,9,29.94,0.2432
+2026-11-23,0,11,23,0,0,0,0,0,17.0,0,14,Green Valley Grocery,Grocery Store,Bakery,1,37,34,3,29.0,0.0811
+2026-11-24,1,11,24,0,0,0,0,0,15.9,0,14,Green Valley Grocery,Grocery Store,Bakery,1,35,34,1,29.01,0.0286
+2026-11-25,2,11,25,0,0,0,0,0,15.6,0,14,Green Valley Grocery,Grocery Store,Bakery,1,36,36,0,29.96,0.0
+2026-11-26,3,11,26,0,0,0,0,0,18.9,0,14,Green Valley Grocery,Grocery Store,Bakery,1,37,36,1,34.7,0.027
+2026-11-27,4,11,27,1,0,0,0,0,17.4,0,14,Green Valley Grocery,Grocery Store,Bakery,1,39,37,2,39.44,0.0513
+2026-11-21,5,11,21,1,0,0,0,0,14.4,0,18,Golden Oven,Bakery,Vegetables,2,15,12,3,14.12,0.2
+2026-11-22,6,11,22,0,0,0,0,0,19.0,0,18,Golden Oven,Bakery,Vegetables,2,13,13,0,12.2,0.0
+2026-11-23,0,11,23,0,0,0,0,0,17.0,0,18,Golden Oven,Bakery,Vegetables,2,15,12,3,12.2,0.2
+2026-11-24,1,11,24,0,0,0,0,0,15.9,0,18,Golden Oven,Bakery,Vegetables,2,15,13,2,12.2,0.1333
+2026-11-25,2,11,25,0,0,0,0,0,15.6,0,18,Golden Oven,Bakery,Vegetables,2,15,10,5,12.2,0.3333
+2026-11-26,3,11,26,0,0,0,0,0,18.9,0,18,Golden Oven,Bakery,Vegetables,2,11,11,0,14.13,0.0
+2026-11-27,4,11,27,1,0,0,0,0,17.4,0,18,Golden Oven,Bakery,Vegetables,2,15,13,2,16.06,0.1333
+2026-11-21,5,11,21,1,0,0,0,0,14.4,0,21,Fruit Garden,Grocery Store,Vegetables,2,79,79,0,83.03,0.0
+2026-11-22,6,11,22,0,0,0,0,0,19.0,0,21,Fruit Garden,Grocery Store,Vegetables,2,74,74,0,68.6,0.0
+2026-11-23,0,11,23,0,0,0,0,0,17.0,0,21,Fruit Garden,Grocery Store,Vegetables,2,71,63,8,66.45,0.1127
+2026-11-24,1,11,24,0,0,0,0,0,15.9,0,21,Fruit Garden,Grocery Store,Vegetables,2,73,60,13,66.46,0.1781
+2026-11-25,2,11,25,0,0,0,0,0,15.6,0,21,Fruit Garden,Grocery Store,Vegetables,2,69,66,3,68.64,0.0435
+2026-11-26,3,11,26,0,0,0,0,0,18.9,0,21,Fruit Garden,Grocery Store,Vegetables,2,67,67,0,79.49,0.0
+2026-11-27,4,11,27,1,0,0,0,0,17.4,0,21,Fruit Garden,Grocery Store,Vegetables,2,81,81,0,90.34,0.0
+2026-11-21,5,11,21,1,0,0,0,0,14.4,0,18,Golden Oven,Bakery,Fruits,3,18,18,0,17.65,0.0
+2026-11-22,6,11,22,0,0,0,0,0,19.0,0,18,Golden Oven,Bakery,Fruits,3,18,17,1,15.24,0.0556
+2026-11-23,0,11,23,0,0,0,0,0,17.0,0,18,Golden Oven,Bakery,Fruits,3,17,17,0,15.25,0.0
+2026-11-24,1,11,24,0,0,0,0,0,15.9,0,18,Golden Oven,Bakery,Fruits,3,16,13,3,15.25,0.1875
+2026-11-25,2,11,25,0,0,0,0,0,15.6,0,18,Golden Oven,Bakery,Fruits,3,16,13,3,15.25,0.1875
+2026-11-26,3,11,26,0,0,0,0,0,18.9,0,18,Golden Oven,Bakery,Fruits,3,20,20,0,17.66,0.0
+2026-11-27,4,11,27,1,0,0,0,0,17.4,0,18,Golden Oven,Bakery,Fruits,3,21,21,0,20.08,0.0
+2026-11-21,5,11,21,1,0,0,0,0,14.4,0,17,Nile Dairy Shop,Dairy Shop,Fruits,3,10,10,0,9.63,0.0
+2026-11-22,6,11,22,0,0,0,0,0,19.0,0,17,Nile Dairy Shop,Dairy Shop,Fruits,3,10,9,1,8.71,0.1
+2026-11-23,0,11,23,0,0,0,0,0,17.0,0,17,Nile Dairy Shop,Dairy Shop,Fruits,3,10,9,1,8.71,0.1
+2026-11-24,1,11,24,0,0,0,0,0,15.9,0,17,Nile Dairy Shop,Dairy Shop,Fruits,3,9,8,1,8.71,0.1111
+2026-11-25,2,11,25,0,0,0,0,0,15.6,0,17,Nile Dairy Shop,Dairy Shop,Fruits,3,10,10,0,8.72,0.0
+2026-11-26,3,11,26,0,0,0,0,0,18.9,0,17,Nile Dairy Shop,Dairy Shop,Fruits,3,9,8,1,9.63,0.1111
+2026-11-27,4,11,27,1,0,0,0,0,17.4,0,17,Nile Dairy Shop,Dairy Shop,Fruits,3,10,10,0,10.55,0.0
+2026-11-21,5,11,21,1,0,0,0,0,14.4,0,19,Baladi Bites,Restaurant,Fruits,3,21,20,1,21.45,0.0476
+2026-11-22,6,11,22,0,0,0,0,0,19.0,0,19,Baladi Bites,Restaurant,Fruits,3,18,14,4,14.85,0.2222
+2026-11-23,0,11,23,0,0,0,0,0,17.0,0,19,Baladi Bites,Restaurant,Fruits,3,19,13,6,14.03,0.3158
+2026-11-24,1,11,24,0,0,0,0,0,15.9,0,19,Baladi Bites,Restaurant,Fruits,3,19,18,1,14.03,0.0526
+2026-11-25,2,11,25,0,0,0,0,0,15.6,0,19,Baladi Bites,Restaurant,Fruits,3,18,18,0,14.86,0.0
+2026-11-26,3,11,26,0,0,0,0,0,18.9,0,19,Baladi Bites,Restaurant,Fruits,3,22,22,0,19.82,0.0
+2026-11-27,4,11,27,1,0,0,0,0,17.4,0,19,Baladi Bites,Restaurant,Fruits,3,23,23,0,24.78,0.0
+2026-11-21,5,11,21,1,0,0,0,0,14.4,0,17,Nile Dairy Shop,Dairy Shop,Vegetables,2,5,5,0,6.02,0.0
+2026-11-22,6,11,22,0,0,0,0,0,19.0,0,17,Nile Dairy Shop,Dairy Shop,Vegetables,2,5,5,0,5.44,0.0
+2026-11-23,0,11,23,0,0,0,0,0,17.0,0,17,Nile Dairy Shop,Dairy Shop,Vegetables,2,5,4,1,5.45,0.2
+2026-11-24,1,11,24,0,0,0,0,0,15.9,0,17,Nile Dairy Shop,Dairy Shop,Vegetables,2,5,5,0,5.45,0.0
+2026-11-25,2,11,25,0,0,0,0,0,15.6,0,17,Nile Dairy Shop,Dairy Shop,Vegetables,2,5,5,0,5.45,0.0
+2026-11-26,3,11,26,0,0,0,0,0,18.9,0,17,Nile Dairy Shop,Dairy Shop,Vegetables,2,5,5,0,6.02,0.0
+2026-11-27,4,11,27,1,0,0,0,0,17.4,0,17,Nile Dairy Shop,Dairy Shop,Vegetables,2,5,5,0,6.6,0.0
+2026-11-21,5,11,21,1,0,0,0,0,14.4,0,20,City Supermarket,Supermarket,Bakery,1,141,100,41,137.52,0.2908
+2026-11-22,6,11,22,0,0,0,0,0,19.0,0,20,City Supermarket,Supermarket,Bakery,1,108,93,15,108.89,0.1389
+2026-11-23,0,11,23,0,0,0,0,0,17.0,0,20,City Supermarket,Supermarket,Bakery,1,115,93,22,103.18,0.1913
+2026-11-24,1,11,24,0,0,0,0,0,15.9,0,20,City Supermarket,Supermarket,Bakery,1,122,109,13,103.19,0.1066
+2026-11-25,2,11,25,0,0,0,0,0,15.6,0,20,City Supermarket,Supermarket,Bakery,1,117,113,4,108.95,0.0342
+2026-11-26,3,11,26,0,0,0,0,0,18.9,0,20,City Supermarket,Supermarket,Bakery,1,138,138,0,126.17,0.0
+2026-11-27,4,11,27,1,0,0,0,0,17.4,0,20,City Supermarket,Supermarket,Bakery,1,143,129,14,149.14,0.0979
+2026-11-21,5,11,21,1,0,0,0,0,14.4,0,1,Ahmed Bakery,Bakery,Dairy,4,19,18,1,17.02,0.0526
+2026-11-22,6,11,22,0,0,0,0,0,19.0,0,1,Ahmed Bakery,Bakery,Dairy,4,20,12,8,14.7,0.4
+2026-11-23,0,11,23,0,0,0,0,0,17.0,0,1,Ahmed Bakery,Bakery,Dairy,4,17,16,1,14.7,0.0588
+2026-11-24,1,11,24,0,0,0,0,0,15.9,0,1,Ahmed Bakery,Bakery,Dairy,4,16,9,7,14.71,0.4375
+2026-11-25,2,11,25,0,0,0,0,0,15.6,0,1,Ahmed Bakery,Bakery,Dairy,4,18,14,4,14.71,0.2222
+2026-11-26,3,11,26,0,0,0,0,0,18.9,0,1,Ahmed Bakery,Bakery,Dairy,4,19,14,5,17.03,0.2632
+2026-11-27,4,11,27,1,0,0,0,0,17.4,0,1,Ahmed Bakery,Bakery,Dairy,4,21,15,6,19.36,0.2857
+2026-11-21,5,11,21,1,0,0,0,0,14.4,0,14,Green Valley Grocery,Grocery Store,Vegetables,2,128,98,30,101.48,0.2344
+2026-11-22,6,11,22,0,0,0,0,0,19.0,0,14,Green Valley Grocery,Grocery Store,Vegetables,2,109,81,28,83.84,0.2569
+2026-11-23,0,11,23,0,0,0,0,0,17.0,0,14,Green Valley Grocery,Grocery Store,Vegetables,2,118,73,45,81.21,0.3814
+2026-11-24,1,11,24,0,0,0,0,0,15.9,0,14,Green Valley Grocery,Grocery Store,Vegetables,2,105,76,29,81.23,0.2762
+2026-11-25,2,11,25,0,0,0,0,0,15.6,0,14,Green Valley Grocery,Grocery Store,Vegetables,2,115,73,42,83.89,0.3652
+2026-11-26,3,11,26,0,0,0,0,0,18.9,0,14,Green Valley Grocery,Grocery Store,Vegetables,2,114,105,9,97.15,0.0789
+2026-11-27,4,11,27,1,0,0,0,0,17.4,0,14,Green Valley Grocery,Grocery Store,Vegetables,2,119,119,0,110.42,0.0
+2026-11-21,5,11,21,1,0,0,0,0,14.4,0,17,Nile Dairy Shop,Dairy Shop,Bakery,1,15,12,3,12.03,0.2
+2026-11-22,6,11,22,0,0,0,0,0,19.0,0,17,Nile Dairy Shop,Dairy Shop,Bakery,1,13,11,2,10.89,0.1538
+2026-11-23,0,11,23,0,0,0,0,0,17.0,0,17,Nile Dairy Shop,Dairy Shop,Bakery,1,13,12,1,10.89,0.0769
+2026-11-24,1,11,24,0,0,0,0,0,15.9,0,17,Nile Dairy Shop,Dairy Shop,Bakery,1,12,11,1,10.89,0.0833
+2026-11-25,2,11,25,0,0,0,0,0,15.6,0,17,Nile Dairy Shop,Dairy Shop,Bakery,1,11,11,0,10.89,0.0
+2026-11-26,3,11,26,0,0,0,0,0,18.9,0,17,Nile Dairy Shop,Dairy Shop,Bakery,1,13,11,2,12.04,0.1538
+2026-11-27,4,11,27,1,0,0,0,0,17.4,0,17,Nile Dairy Shop,Dairy Shop,Bakery,1,14,14,0,13.19,0.0
+2026-11-21,5,11,21,1,0,0,0,0,14.4,0,18,Golden Oven,Bakery,Bakery,1,222,213,9,211.78,0.0405
+2026-11-22,6,11,22,0,0,0,0,0,19.0,0,18,Golden Oven,Bakery,Bakery,1,203,196,7,182.93,0.0345
+2026-11-23,0,11,23,0,0,0,0,0,17.0,0,18,Golden Oven,Bakery,Bakery,1,230,176,54,182.97,0.2348
+2026-11-24,1,11,24,0,0,0,0,0,15.9,0,18,Golden Oven,Bakery,Bakery,1,219,219,0,183.0,0.0
+2026-11-25,2,11,25,0,0,0,0,0,15.6,0,18,Golden Oven,Bakery,Bakery,1,220,171,49,183.03,0.2227
+2026-11-26,3,11,26,0,0,0,0,0,18.9,0,18,Golden Oven,Bakery,Bakery,1,228,223,5,211.97,0.0219
+2026-11-27,4,11,27,1,0,0,0,0,17.4,0,18,Golden Oven,Bakery,Bakery,1,226,211,15,240.91,0.0664
+2026-11-21,5,11,21,1,0,0,0,0,14.4,0,16,Sunrise Cafe,Cafe,Dairy,4,39,35,4,35.76,0.1026
+2026-11-22,6,11,22,0,0,0,0,0,19.0,0,16,Sunrise Cafe,Cafe,Dairy,4,32,23,9,24.76,0.2812
+2026-11-23,0,11,23,0,0,0,0,0,17.0,0,16,Sunrise Cafe,Cafe,Dairy,4,30,25,5,23.39,0.1667
+2026-11-24,1,11,24,0,0,0,0,0,15.9,0,16,Sunrise Cafe,Cafe,Dairy,4,29,20,9,23.39,0.3103
+2026-11-25,2,11,25,0,0,0,0,0,15.6,0,16,Sunrise Cafe,Cafe,Dairy,4,31,23,8,24.77,0.2581
+2026-11-26,3,11,26,0,0,0,0,0,18.9,0,16,Sunrise Cafe,Cafe,Dairy,4,33,21,12,31.66,0.3636
+2026-11-27,4,11,27,1,0,0,0,0,17.4,0,16,Sunrise Cafe,Cafe,Dairy,4,38,33,5,39.92,0.1316
+2026-11-21,5,11,21,1,0,0,0,0,14.4,0,20,City Supermarket,Supermarket,Vegetables,2,323,236,87,275.04,0.2693
+2026-11-22,6,11,22,0,0,0,0,0,19.0,0,20,City Supermarket,Supermarket,Vegetables,2,267,164,103,217.78,0.3858
+2026-11-23,0,11,23,0,0,0,0,0,17.0,0,20,City Supermarket,Supermarket,Vegetables,2,237,172,65,206.35,0.2743
+2026-11-24,1,11,24,0,0,0,0,0,15.9,0,20,City Supermarket,Supermarket,Vegetables,2,274,223,51,206.39,0.1861
+2026-11-25,2,11,25,0,0,0,0,0,15.6,0,20,City Supermarket,Supermarket,Vegetables,2,277,221,56,217.89,0.2022
+2026-11-26,3,11,26,0,0,0,0,0,18.9,0,20,City Supermarket,Supermarket,Vegetables,2,310,223,87,252.34,0.2806
+2026-11-27,4,11,27,1,0,0,0,0,17.4,0,20,City Supermarket,Supermarket,Vegetables,2,266,266,0,298.27,0.0
+2026-11-21,5,11,21,1,0,0,0,0,14.4,0,14,Green Valley Grocery,Grocery Store,Fruits,3,81,71,10,86.98,0.1235
+2026-11-22,6,11,22,0,0,0,0,0,19.0,0,14,Green Valley Grocery,Grocery Store,Fruits,3,68,68,0,71.87,0.0
+2026-11-23,0,11,23,0,0,0,0,0,17.0,0,14,Green Valley Grocery,Grocery Store,Fruits,3,75,73,2,69.61,0.0267
+2026-11-24,1,11,24,0,0,0,0,0,15.9,0,14,Green Valley Grocery,Grocery Store,Fruits,3,75,59,16,69.62,0.2133
+2026-11-25,2,11,25,0,0,0,0,0,15.6,0,14,Green Valley Grocery,Grocery Store,Fruits,3,72,72,0,71.9,0.0
+2026-11-26,3,11,26,0,0,0,0,0,18.9,0,14,Green Valley Grocery,Grocery Store,Fruits,3,77,77,0,83.27,0.0
+2026-11-27,4,11,27,1,0,0,0,0,17.4,0,14,Green Valley Grocery,Grocery Store,Fruits,3,91,81,10,94.64,0.1099
+2026-11-21,5,11,21,1,0,0,0,0,14.4,0,13,Al Amal Bakery,Bakery,Dairy,4,22,21,1,22.69,0.0455
+2026-11-22,6,11,22,0,0,0,0,0,19.0,0,13,Al Amal Bakery,Bakery,Dairy,4,20,16,4,19.6,0.2
+2026-11-23,0,11,23,0,0,0,0,0,17.0,0,13,Al Amal Bakery,Bakery,Dairy,4,20,20,0,19.6,0.0
+2026-11-24,1,11,24,0,0,0,0,0,15.9,0,13,Al Amal Bakery,Bakery,Dairy,4,19,19,0,19.61,0.0
+2026-11-25,2,11,25,0,0,0,0,0,15.6,0,13,Al Amal Bakery,Bakery,Dairy,4,22,15,7,19.61,0.3182
+2026-11-26,3,11,26,0,0,0,0,0,18.9,0,13,Al Amal Bakery,Bakery,Dairy,4,22,20,2,22.71,0.0909
+2026-11-27,4,11,27,1,0,0,0,0,17.4,0,13,Al Amal Bakery,Bakery,Dairy,4,21,21,0,25.81,0.0
+2026-11-21,5,11,21,1,0,0,0,0,14.4,0,17,Nile Dairy Shop,Dairy Shop,Dairy,4,112,110,2,120.33,0.0179
+2026-11-22,6,11,22,0,0,0,0,0,19.0,0,17,Nile Dairy Shop,Dairy Shop,Dairy,4,114,105,9,108.89,0.0789
+2026-11-23,0,11,23,0,0,0,0,0,17.0,0,17,Nile Dairy Shop,Dairy Shop,Dairy,4,113,113,0,108.91,0.0
+2026-11-24,1,11,24,0,0,0,0,0,15.9,0,17,Nile Dairy Shop,Dairy Shop,Dairy,4,121,98,23,108.93,0.1901
+2026-11-25,2,11,25,0,0,0,0,0,15.6,0,17,Nile Dairy Shop,Dairy Shop,Dairy,4,115,90,25,108.95,0.2174
+2026-11-26,3,11,26,0,0,0,0,0,18.9,0,17,Nile Dairy Shop,Dairy Shop,Dairy,4,98,98,0,120.44,0.0
+2026-11-27,4,11,27,1,0,0,0,0,17.4,0,17,Nile Dairy Shop,Dairy Shop,Dairy,4,124,124,0,131.93,0.0

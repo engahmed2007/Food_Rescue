@@ -6,7 +6,63 @@ let products = [];
 // حماية الصفحة: تنظيف النصوص القادمة من قاعدة البيانات
 // (اسم المنتج والبائع والتصنيف ممكن يكتبها أي بائع)
 // ================================================
-const PLACEHOLDER_IMAGE = "https://placehold.co/600x400?text=Food+Rescue";
+const PLACEHOLDER_IMAGE = "";
+
+// الصفحة الحالية: "home" (الرئيسية) أو "offers" (صفحة كل العروض)
+const PAGE = document.documentElement.dataset.page || "home";
+const HOME_LIMIT = 8;     // عدد العروض في الرئيسية
+const PAGE_SIZE = 12;     // عدد العروض في كل دفعة في صفحة العروض
+
+// صورة لكل صنف: بتظهر لو المنتج ملوش صورة، أو لو صورته فشلت في التحميل
+const unsplash = (id, w = 800) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=72`;
+const CATEGORY_PHOTO = {
+  "مخبوزات": "1623334044303-241021148842",
+  "خضروات": "1597362925123-77861d3fbac7",
+  "فواكه": "1610832958506-aa56368176cf",
+  "ألبان": "1550583724-b2692b85b150"
+};
+const DEFAULT_PHOTO = "1542838132-92c53300491e";
+const categoryPhoto = (category, w = 800) => unsplash(CATEGORY_PHOTO[category] || DEFAULT_PHOTO, w);
+window.frCategoryPhoto = categoryPhoto;
+
+// صور Unsplash بتتطلب بالمقاس المناسب للمكان
+function sizedImage(url, w) {
+  return /images\.unsplash\.com/.test(url) ? url.replace(/([?&])w=\d+/, `$1w=${w}`) : url;
+}
+
+// أيقونة من الـ sprite اللي في أول الصفحة (Lucide). الاسم بيتحوّل لـ #i-<name>
+function icon(name, cls = "") {
+  return `<svg class="ic ${cls}" aria-hidden="true" focusable="false"><use href="#i-${name}"></use></svg>`;
+}
+window.frIcon = icon;
+
+function isPlaceholderImage(url) {
+  if (!url) return true;
+  try {
+    const host = new URL(url).hostname;
+    return /(^|\.)placehold\.co$|(^|\.)placeholder\.com$|(^|\.)via\.placeholder\.com$|(^|\.)dummyimage\.com$/i.test(host);
+  } catch {
+    return true;
+  }
+}
+
+// صورة المنتج: صورته الحقيقية لو موجودة، وإلا صورة الصنف
+function productVisualHtml(p, extraClass = "", width = 700) {
+  const src = p.image ? sizedImage(p.image, width) : categoryPhoto(p.category, width);
+  return `<img class="${extraClass}" src="${escapeHtml(src)}" alt="${escapeHtml(p.name || p.category || "منتج")}" loading="lazy" decoding="async" data-cat="${escapeHtml(p.category || "")}">`;
+}
+
+// لو الصورة فشلت: صورة الصنف، ولو فشلت هي كمان: خلفية بالاسم
+document.addEventListener("error", event => {
+  const img = event.target;
+  if (!img || img.tagName !== "IMG" || !img.dataset || !("cat" in img.dataset)) return;
+  if (!img.dataset.fallback) {
+    img.dataset.fallback = "1";
+    img.src = categoryPhoto(img.dataset.cat, 700);
+  } else {
+    img.outerHTML = `<div class="product-fallback ${img.className}">${escapeHtml(img.dataset.cat || "Food Rescue")}</div>`;
+  }
+}, true);
 
 function escapeHtml(value) {
   return String(value ?? "")
@@ -210,14 +266,21 @@ async function loadProducts() {
     .gt("quantity_available", 0)
     .or(`expiry_datetime.is.null,expiry_datetime.gt.${new Date().toISOString()}`)
     .order("expiry_datetime", { ascending: true, nullsFirst: false })
-    .limit(100);
+    .limit(300);
 
   if (error) {
     console.error("Error loading products:", error.message);
-    showToast("حصل خطأ أثناء تحميل المنتجات");
+    showToast(friendlyError(error, "حصل خطأ أثناء تحميل العروض."), "error");
+    productsLoaded = true;
+    grid.setAttribute("aria-busy", "false");
+    grid.innerHTML = "";
+    emptyState.classList.remove("hidden");
+    emptyState.querySelector("h3").textContent = "تعذر تحميل العروض";
+    emptyState.querySelector("p").textContent = "اتأكد من الاتصال بالإنترنت وحدّث الصفحة.";
     return;
   }
 
+  previewCount = 0;
   products = (data || []).map(p => {
     const originalPrice = Number(p.original_price || 0);
     const discountedPrice = Number(p.discounted_price);
@@ -236,7 +299,7 @@ async function loadProducts() {
 
     const categoryName = p.categories?.category_name || "";
 
-    return {
+    const item = {
       id: p.product_id,
       name: p.product_name,
       seller: p.sellers?.business_name || "بائع",
@@ -244,7 +307,7 @@ async function loadProducts() {
       price,
       oldPrice: originalPrice,
       stock: Number(p.quantity_available || 0),
-      image: safeImageUrl(primaryImage?.image_url),
+      image: isPlaceholderImage(primaryImage?.image_url) ? "" : safeImageUrl(primaryImage.image_url),
       description: p.description || "",
       expiry: p.expiry_datetime || null,
       pickup: p.pickup_deadline || null,
@@ -254,17 +317,97 @@ async function loadProducts() {
       lat: p.seller_locations?.latitude != null ? Number(p.seller_locations.latitude) : null,
       lng: p.seller_locations?.longitude != null ? Number(p.seller_locations.longitude) : null
     };
-  });
 
-  restoreCart();
+    return applyPreview(item, p.product_name);
+  }).filter(p => !p.expiry || Date.parse(p.expiry) > Date.now());
+
+  if (previewCount) showPreviewPill();
+
+  // أول تحميل: نسترجع السلة المحفوظة. بعد كده: نحدّث بيانات المنتجات اللي في السلة (السعر والمخزون)
+  if (!cartRestored) {
+    restoreCart();
+  } else {
+    syncCartWithProducts();
+  }
+
+  productsLoaded = true;
+  grid.setAttribute("aria-busy", "false");
+
   renderProducts();
   renderCart();
+
+  if (typeof window.frOnProductsLoaded === "function") window.frOnProductsLoaded(products);
+}
+
+let productsLoaded = false;
+
+// ================================================
+// معاينة محلية (localhost بس): بتعرض الأسماء العربي والصور والأسعار من supabase/fill_offers_ar.sql
+// لحد ما الملف يتشغّل في القاعدة. بعد التشغيل الأسماء بتيجي من القاعدة جاهزة، فالمعاينة ما بتعملش حاجة.
+// ================================================
+const IS_LOCAL = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
+const PREVIEW_T0 = Date.now();
+let previewCount = 0;
+
+function applyPreview(item, dbName) {
+  const preview = IS_LOCAL && window.FR_PREVIEW_CATALOG ? window.FR_PREVIEW_CATALOG[item.id] : null;
+  if (!preview) return item;
+
+  if (!item.image && preview.image) item.image = preview.image;
+
+  // بنطبّق الاسم والسعر بس لو القاعدة لسه فيها الاسم الإنجليزي القديم
+  if (preview.from && dbName === preview.from) {
+    previewCount++;
+    item.name = preview.name;
+    item.description = preview.desc;
+    item.oldPrice = preview.original;
+    item.price = preview.discounted;
+    item.expiry = new Date(PREVIEW_T0 + preview.hours * 3600000).toISOString();
+    item.pickup = new Date(PREVIEW_T0 + preview.hours * 3600000 - 1800000).toISOString();
+  }
+  return item;
+}
+
+function showPreviewPill() {
+  if (document.getElementById("previewPill")) return;
+  const pill = document.createElement("button");
+  pill.type = "button";
+  pill.id = "previewPill";
+  pill.className = "preview-pill";
+  pill.title = "الأسماء والصور دي من supabase/fill_offers_ar.sql، ولسه ما اتحمّلتش في القاعدة. دوس عشان تخفي الرسالة.";
+  pill.innerHTML = `<span>معاينة محلية · ${previewCount} عرض لسه مش في القاعدة</span><b aria-hidden="true">×</b>`;
+  pill.addEventListener("click", () => pill.remove());
+  document.body.appendChild(pill);
+}
+
+// بعد إعادة تحميل المنتجات: السلة تاخد آخر سعر ومخزون، واللي خلص يتشال
+function syncCartWithProducts() {
+  let removed = 0;
+
+  Object.keys(state.cart).forEach(id => {
+    const fresh = products.find(p => p.id === Number(id));
+    if (!fresh) {
+      delete state.cart[id];
+      removed++;
+      return;
+    }
+    state.cart[id].product = fresh;
+    if (state.cart[id].quantity > fresh.stock) state.cart[id].quantity = fresh.stock;
+    if (state.cart[id].quantity <= 0) {
+      delete state.cart[id];
+      removed++;
+    }
+  });
+
+  if (removed) showToast("في عرض من سلتك خلص أو انتهى وقته، فشلناه.");
 }
 
 // حالة الموقع
 const state = {
   category: "الكل",
   search: "",
+  sort: "expiry",
+  visible: PAGE_SIZE,   // عدد العروض الظاهرة في صفحة العروض (بيزيد مع "عرض المزيد")
   cart: {},
   userPos: null,   // موقع الزبون لما يفعّل "الأقرب ليّا"
   radius: 0        // 0 = كل المسافات
@@ -303,7 +446,7 @@ function pickupText(pickupIso) {
   const d = new Date(pickupIso);
   if (isNaN(d)) return "";
 
-  return "الاستلام قبل " + d.toLocaleString("ar-EG", {
+  return "الاستلام قبل " + d.toLocaleString("ar-EG-u-nu-latn", {
     weekday: "short",
     hour: "numeric",
     minute: "2-digit"
@@ -338,8 +481,29 @@ let toastTimer;
 const money = value =>
   `${Number(value).toFixed(2).replace(/\.?0+$/, "")} ج.م`;
 
+// العدد بالعربي: 1 قطعة واحدة، 2 قطعتين، 3-10 قطع، 11+ قطعة
+function arCount(n, forms) {
+  const [one, two, few, many] = forms;
+  if (n === 1) return one;
+  if (n === 2) return two;
+  if (n >= 3 && n <= 10) return `${n} ${few}`;
+  return `${n} ${many}`;
+}
+const PIECES = ["قطعة واحدة", "قطعتين", "قطع", "قطعة"];
+const OFFERS = ["عرض واحد", "عرضين", "عروض", "عرض"];
+
+const discountOf = p =>(p.oldPrice > 0 ? Math.round((1 - p.price / p.oldPrice) * 100) : 0);
+
+const SORTERS = {
+  expiry: (a, b) => (a.expiry ? Date.parse(a.expiry) : Infinity) - (b.expiry ? Date.parse(b.expiry) : Infinity),
+  discount: (a, b) => discountOf(b) - discountOf(a),
+  price: (a, b) => a.price - b.price
+};
+
 // عرض المنتجات
 function renderProducts() {
+  if (!productsLoaded) return;
+
   let shown = products
     .filter(p =>
       (state.category === "الكل" ||
@@ -365,52 +529,57 @@ function renderProducts() {
     shown.sort((a, b) =>
       (a.distance ?? Infinity) - (b.distance ?? Infinity)
     );
+  } else {
+    shown.sort(SORTERS[state.sort] || SORTERS.expiry);
   }
 
-  grid.innerHTML = shown.map(p => {
-    const discount = p.oldPrice > 0
-      ? Math.round((1 - p.price / p.oldPrice) * 100)
-      : 0;
+  // الرئيسية: أول 8 عروض بس. صفحة العروض: دفعات بزرار "عرض المزيد"
+  const total = shown.length;
+  const limit = PAGE === "home" ? HOME_LIMIT : state.visible;
+  const previouslyShown = grid.querySelectorAll(".product-card:not(.skeleton)").length;
+  const appending = PAGE !== "home" && grid.dataset.signature === listSignature() && limit > previouslyShown;
+  grid.dataset.signature = listSignature();
+  shown = shown.slice(0, limit);
 
+  grid.innerHTML = shown.map((p, index) => {
+    const discount = discountOf(p);
     const left = timeLeft(p.expiry);
     const pickup = pickupText(p.pickup);
     const where = [p.place, distanceText(p.distance)].filter(Boolean).join(" · ");
+    const lowStock = p.stock <= 3;
 
     return `
-      <article class="product-card">
+      <article class="product-card${appending && index >= previouslyShown ? " is-new" : ""}">
         <div class="product-image">
-          <img
-            src="${escapeHtml(p.image)}"
-            alt="${escapeHtml(p.name)}"
-            loading="lazy"
-            onerror="this.src='https://placehold.co/600x400?text=Food+Rescue'"
-          >
-          <span class="discount-badge">خصم ${discount}%</span>
+          ${productVisualHtml(p)}
+          ${discount > 0 ? `<span class="discount-badge">خصم ${discount}%</span>` : ""}
           ${left
-            ? `<span class="expiry-badge expiry-${left.level}" data-expiry="${escapeHtml(p.expiry)}">⏱ ${escapeHtml(left.text)}</span>`
+            ? `<span class="expiry-badge expiry-${left.level}" data-expiry="${escapeHtml(p.expiry)}">${icon("timer")} ${escapeHtml(left.text)}</span>`
             : ""}
         </div>
 
         <div class="product-content">
           <span class="product-category">${escapeHtml(p.category)}</span>
           <h3>${escapeHtml(p.name)}</h3>
-          <div class="product-seller">🏪 ${escapeHtml(p.seller)}</div>
-          ${where ? `<div class="product-place">📍 ${escapeHtml(where)}</div>` : ""}
+          <div class="product-seller">${icon("store")} ${escapeHtml(p.seller)}</div>
+          ${where ? `<div class="product-place">${icon("map-pin")} ${escapeHtml(where)}</div>` : ""}
           ${p.description ? `<p class="product-desc">${escapeHtml(p.description)}</p>` : ""}
-          ${pickup ? `<div class="product-pickup">🕒 ${escapeHtml(pickup)}</div>` : ""}
-
-          <div class="product-prices">
-            <span class="current-price">${money(p.price)}</span>
-            <span class="old-price">${money(p.oldPrice)}</span>
-          </div>
+          ${pickup ? `<div class="product-pickup">${icon("clock")} ${escapeHtml(pickup)}</div>` : ""}
 
           <div class="product-bottom">
-            <span class="stock">متبقي ${p.stock} قطع</span>
+            <div class="product-prices">
+              <span class="current-price">${money(p.price)}</span>
+              ${discount > 0 ? `<span class="old-price">${money(p.oldPrice)}</span>` : ""}
+            </div>
             <button
               class="add-button"
+              type="button"
               data-add="${p.id}"
               aria-label="أضف ${escapeHtml(p.name)} للسلة"
-            >+</button>
+            >${icon("plus")} أضف</button>
+          </div>
+          <div class="product-meta">
+            <span class="stock${lowStock ? " low" : ""}">${lowStock ? `فاضل ${arCount(p.stock, PIECES)} بس!` : `متبقي ${arCount(p.stock, PIECES)}`}</span>
           </div>
         </div>
       </article>
@@ -418,12 +587,52 @@ function renderProducts() {
   }).join("");
 
   emptyState.classList.toggle("hidden", shown.length !== 0);
+
+  const counter = document.getElementById("resultsCount");
+  if (counter) {
+    counter.textContent = !products.length
+      ? ""
+      : total === products.length
+        ? `متاح دلوقتي: ${arCount(total, OFFERS)}`
+        : `${arCount(total, OFFERS)} من ${products.length} مطابقين للبحث`;
+  }
+
+  // زرار "اعرض كل العروض" في الرئيسية
+  const seeAll = document.getElementById("seeAllOffers");
+  if (seeAll) {
+    const params = new URLSearchParams();
+    if (state.category !== "الكل") params.set("cat", state.category);
+    seeAll.href = `offers.html${params.toString() ? `?${params}` : ""}`;
+    seeAll.querySelector("[data-num]").textContent = total;
+    seeAll.closest(".home-more").classList.toggle("hidden", total === 0);
+  }
+
+  // زرار "عرض المزيد" في صفحة العروض
+  const more = document.getElementById("loadMore");
+  if (more) {
+    const left = total - shown.length;
+    more.closest(".load-more").classList.toggle("hidden", left <= 0);
+    more.querySelector("[data-num]").textContent = Math.min(PAGE_SIZE, left);
+    document.getElementById("loadMoreNote").textContent = `بيظهر ${shown.length} من ${total}`;
+  }
 }
 
-// رسائل التنبيه
-function showToast(message) {
-  toast.textContent = message;
-  toast.classList.add("show");
+// علامة للفلاتر الحالية: لو اتغيّرت بنرسم من الأول، ولو زي ما هي يبقى "عرض المزيد" بيضيف كروت بس
+function listSignature() {
+  return [state.category, state.search, state.sort, state.radius, Boolean(state.userPos)].join("|");
+}
+
+// أي فلتر جديد يرجّع صفحة العروض لأول دفعة
+function resetPaging() {
+  state.visible = PAGE_SIZE;
+}
+
+// رسائل التنبيه: kind = "ok" | "error" | "info" (بيحدد الأيقونة)
+function showToast(message, kind = "info") {
+  const icons = { ok: "circle-check", error: "circle-x", info: "info" };
+  toast.innerHTML = `${icon(icons[kind] || icons.info)}<span></span>`;
+  toast.lastElementChild.textContent = message;
+  toast.className = `toast show ${kind}`;
 
   clearTimeout(toastTimer);
 
@@ -489,8 +698,15 @@ function restoreCart() {
 
 // تحديث عداد السلة
 function updateCartCount() {
-  document.getElementById("cartCount").textContent =
-    cartQuantity();
+  const badge = document.getElementById("cartCount");
+  const count = cartQuantity();
+
+  if (String(count) !== badge.textContent) {
+    badge.textContent = count;
+    badge.classList.remove("bump");
+    void badge.offsetWidth; // نعيد تشغيل الحركة
+    badge.classList.add("bump");
+  }
 
   saveCart();
 }
@@ -520,7 +736,7 @@ function addToCart(id) {
   updateCartCount();
   renderCart();
 
-  showToast(`اتضاف ${product.name} للسلة`);
+  showToast(`اتضاف ${product.name} للسلة`, "ok");
 }
 
 // تغيير كمية المنتج
@@ -552,7 +768,7 @@ function renderCart() {
   if (!entries.length) {
     container.innerHTML = `
       <div class="empty-cart">
-        <div style="font-size:35px">🛒</div>
+        ${icon("shopping-bag")}
         <strong>السلة لسه فاضية</strong>
         <p>ضيف منتج يعجبك وارجع هنا.</p>
       </div>
@@ -560,11 +776,11 @@ function renderCart() {
   } else {
     container.innerHTML = entries.map(([id, item]) => `
       <div class="cart-row">
-        <img src="${escapeHtml(item.product.image)}" alt="">
+        ${productVisualHtml(item.product, "cart-thumb", 160)}
 
         <div class="cart-row-main">
           <strong>${escapeHtml(item.product.name)}</strong>
-          <small>${money(item.product.price)} للقطعة</small>
+          <small>${money(item.product.price)} للقطعة · ${escapeHtml(item.product.seller)}</small>
         </div>
 
         <div class="quantity-controls">
@@ -589,38 +805,66 @@ function renderCart() {
   document.getElementById("cartTotal").textContent =
     money(cartTotal());
 
+  const saved = Object.values(state.cart).reduce(
+    (sum, item) => sum + item.quantity * Math.max(0, item.product.oldPrice - item.product.price),
+    0
+  );
+  const savingBox = document.getElementById("cartSaving");
+  if (savingBox) {
+    savingBox.innerHTML = saved > 0 ? `${icon("sprout")} هتوفّر ${escapeHtml(money(saved))} مع الطلب ده` : "";
+    savingBox.classList.toggle("hidden", !(saved > 0));
+  }
+
   document.getElementById("checkoutButton").disabled =
     !entries.length;
-
-  document.getElementById("checkoutButton").style.opacity =
-    entries.length ? 1 : 0.55;
 
   updateCartCount();
 }
 
 // اختيار التصنيف
-document
-  .getElementById("categoryFilters")
-  .addEventListener("click", event => {
-    const button = event.target.closest("[data-category]");
-
-    if (!button) return;
-
-    state.category = button.dataset.category;
-
-    document.querySelectorAll("#categoryFilters .filter-chip").forEach(chip => {
-      chip.classList.toggle("active", chip === button);
-    });
-
-    renderProducts();
+function setCategory(category) {
+  state.category = category;
+  document.querySelectorAll("#categoryFilters .filter-chip").forEach(chip => {
+    chip.classList.toggle("active", chip.dataset.category === category);
   });
+  resetPaging();
+  renderProducts();
+}
+
+document.getElementById("categoryFilters")?.addEventListener("click", event => {
+  const button = event.target.closest("[data-category]");
+  if (button) setCategory(button.dataset.category);
+});
 
 // البحث عن المنتجات
-document.getElementById("searchInput")
-  .addEventListener("input", event => {
-    state.search = event.target.value;
-    renderProducts();
-  });
+document.getElementById("searchInput")?.addEventListener("input", event => {
+  state.search = event.target.value;
+  resetPaging();
+  renderProducts();
+});
+
+// "عرض المزيد" في صفحة العروض
+document.getElementById("loadMore")?.addEventListener("click", () => {
+  state.visible += PAGE_SIZE;
+  renderProducts();
+});
+
+// صفحة العروض بتفتح على التصنيف أو البحث اللي جاي في الرابط (offers.html?cat=فواكه&q=لبن)
+if (PAGE === "offers") {
+  const params = new URLSearchParams(location.search);
+  const cat = params.get("cat");
+  const q = params.get("q");
+  if (cat && document.querySelector(`#categoryFilters [data-category="${CSS.escape(cat)}"]`)) {
+    state.category = cat;
+    document.querySelectorAll("#categoryFilters .filter-chip").forEach(chip => {
+      chip.classList.toggle("active", chip.dataset.category === cat);
+    });
+  }
+  if (q && document.getElementById("searchInput")) {
+    state.search = q;
+    document.getElementById("searchInput").value = q;
+  }
+}
 
 // إضافة المنتجات للسلة
 grid.addEventListener("click", event => {
@@ -754,13 +998,16 @@ document.getElementById("checkoutButton")
       updateCartCount();
       renderCart();
 
+      document.getElementById("customerNotes").value = "";
+      cartModal.classList.add("hidden");
+
       showToast(
-        `تم تسجيل الطلب بنجاح! رقم الطلب: ${data.order_number}`
+        `تم تسجيل الطلب بنجاح. رقم الطلب: ${data.order_number}`, "ok"
       );
 
-      setTimeout(() => {
-        window.location.reload();
-      }, 1200);
+      // المخزون اتغيّر: نحدّث العروض، ونفتح "طلباتي" عشان يتابع الطلب
+      loadProducts();
+      setTimeout(() => document.getElementById("openOrders").click(), 900);
 
     } catch (error) {
       console.error("Checkout error details:", {
@@ -770,42 +1017,90 @@ document.getElementById("checkoutButton")
         hint: error.hint
       });
 
-      showToast(friendlyError(error, "تعذر تسجيل الطلب."));
+      showToast(friendlyError(error, "تعذر تسجيل الطلب."), "error");
 
     } finally {
       checkoutButton.disabled = false;
     }
   });
 
-// عرض جميع المنتجات
-document.getElementById("showAll")
-  .addEventListener("click", () => {
-    state.category = "الكل";
-    state.search = "";
-
-    document.getElementById("searchInput").value = "";
-
-    document.querySelectorAll("#categoryFilters .filter-chip").forEach(chip => {
-      chip.classList.toggle(
-        "active",
-        chip.dataset.category === "الكل"
-      );
-    });
-
-    renderProducts();
-  });
+// مسح كل الفلاتر (صفحة العروض)
+document.getElementById("showAll")?.addEventListener("click", event => {
+  event.preventDefault();
+  state.search = "";
+  const search = document.getElementById("searchInput");
+  if (search) search.value = "";
+  setCategory("الكل");
+});
 
 // قائمة الهاتف
-document.getElementById("mobileMenu")
-  .addEventListener("click", () => {
-    document.querySelector(".main-nav").classList.toggle("open");
-  });
+const mobileMenuButton = document.getElementById("mobileMenu");
+
+mobileMenuButton.addEventListener("click", () => {
+  const open = document.querySelector(".main-nav").classList.toggle("open");
+  mobileMenuButton.setAttribute("aria-expanded", String(open));
+});
 
 document.querySelectorAll(".main-nav a").forEach(link => {
   link.addEventListener("click", () => {
     document.querySelector(".main-nav").classList.remove("open");
+    mobileMenuButton.setAttribute("aria-expanded", "false");
   });
 });
+
+// ترتيب العروض
+document.getElementById("sortSelect")?.addEventListener("change", event => {
+  state.sort = event.target.value;
+  resetPaging();
+  renderProducts();
+});
+
+// زرار Escape بيقفل آخر نافذة مفتوحة
+document.addEventListener("keydown", event => {
+  if (event.key !== "Escape") return;
+  const open = [...document.querySelectorAll(".modal-backdrop:not(.hidden)")].pop();
+  if (open) {
+    open.classList.add("hidden");
+    // ما نسيبش account.js يقفل صفحة حسابي كمان في نفس الضغطة
+    event.stopImmediatePropagation();
+    return;
+  }
+  const nav = document.querySelector(".main-nav.open");
+  if (nav) {
+    nav.classList.remove("open");
+    mobileMenuButton.setAttribute("aria-expanded", "false");
+  }
+});
+
+// زرار الرجوع في تطبيق الأندرويد: بيقفل أعلى حاجة مفتوحة (قايمة منسدلة، نافذة، صفحة حسابي، قايمة الموبايل).
+// بيرجّع true لو قفل حاجة، و false لو مفيش حاجة مفتوحة (ساعتها التطبيق يرجع صفحة أو يخرج).
+window.frHandleBack = function () {
+  const list = [...document.querySelectorAll(".fs-list")].find(l => !l.hidden);
+  if (list) {
+    list.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
+    return true;
+  }
+  const modal = [...document.querySelectorAll(".modal-backdrop:not(.hidden)")].pop();
+  if (modal) {
+    modal.classList.add("hidden");
+    return true;
+  }
+  const account = document.getElementById("accountPage");
+  if (account && !account.classList.contains("hidden")) {
+    document.getElementById("accountBack").click();
+    return true;
+  }
+  const nav = document.querySelector(".main-nav.open");
+  if (nav) {
+    nav.classList.remove("open");
+    mobileMenuButton.setAttribute("aria-expanded", "false");
+    return true;
+  }
+  return false;
+};
+
+// جوه التطبيق: كلاس على الصفحة عشان أي تعديل خاص بالتطبيق
+if (/FoodRescueApp\//.test(navigator.userAgent)) document.documentElement.classList.add("in-app");
 
 // السنة الحالية
 document.getElementById("year").textContent =
@@ -820,13 +1115,14 @@ const radiusSelect = document.getElementById("radiusSelect");
 
 function disableNearby() {
   state.userPos = null;
-  nearbyButton.textContent = "📍 الأقرب ليّا";
+  nearbyButton.innerHTML = `${icon("locate-fixed")} الأقرب ليّا`;
   nearbyButton.classList.remove("active");
   radiusSelect.classList.add("hidden");
+  resetPaging();
   renderProducts();
 }
 
-nearbyButton.addEventListener("click", () => {
+nearbyButton?.addEventListener("click", () => {
   if (state.userPos) {
     disableNearby();
     return;
@@ -847,9 +1143,10 @@ nearbyButton.addEventListener("click", () => {
       };
 
       nearbyButton.disabled = false;
-      nearbyButton.textContent = "✕ إلغاء الأقرب";
+      nearbyButton.innerHTML = `${icon("x")} إلغاء الأقرب`;
       nearbyButton.classList.add("active");
       radiusSelect.classList.remove("hidden");
+      resetPaging();
       renderProducts();
     },
     () => {
@@ -860,8 +1157,9 @@ nearbyButton.addEventListener("click", () => {
   );
 });
 
-radiusSelect.addEventListener("change", () => {
+radiusSelect?.addEventListener("change", () => {
   state.radius = Number(radiusSelect.value) || 0;
+  resetPaging();
   renderProducts();
 });
 
@@ -877,7 +1175,7 @@ function refreshCountdowns() {
 
     if (left.expired) anyExpired = true;
 
-    badge.textContent = `⏱ ${left.text}`;
+    badge.innerHTML = `${icon("timer")} ${escapeHtml(left.text)}`;
     badge.className = `expiry-badge expiry-${left.level}`;
   });
 
@@ -887,7 +1185,18 @@ function refreshCountdowns() {
 
 setInterval(refreshCountdowns, 30000);
 
-loadProducts();
+// على الجهاز المحلي بس: نحمّل ملف المعاينة الأول (لو موجود)، وبعدين العروض
+function loadPreviewCatalog() {
+  if (!IS_LOCAL || window.FR_PREVIEW_CATALOG) return Promise.resolve();
+  return new Promise(resolve => {
+    const s = document.createElement("script");
+    s.src = `preview-catalog.js?t=${Date.now()}`;
+    s.onload = s.onerror = () => resolve();
+    document.head.appendChild(s);
+  });
+}
+
+loadPreviewCatalog().then(loadProducts);
 renderCart();
 
 // ================================================
@@ -1039,6 +1348,7 @@ authForm.addEventListener("submit", async event => {
   authSubmit.disabled = true;
   authSubmit.textContent = "جاري التنفيذ...";
   authMessage.textContent = "";
+  authMessage.classList.remove("ok");
 
   try {
     if (authMode === "signup") {
@@ -1057,10 +1367,11 @@ authForm.addEventListener("submit", async event => {
       if (data.session) {
         updateAuthUI(data.user);
         closeAuthModal();
-        showToast("تم إنشاء الحساب بنجاح");
+        showToast("تم إنشاء الحساب بنجاح", "ok");
       } else {
         authMessage.textContent =
-          "تم إنشاء الحساب. راجع بريدك الإلكتروني لتأكيده، ثم سجّل الدخول.";
+          "تم إنشاء الحساب. راجع بريدك الإلكتروني لتأكيده، وبعدها سجّل الدخول.";
+        authMessage.classList.add("ok");
       }
 
     } else {
@@ -1074,7 +1385,7 @@ authForm.addEventListener("submit", async event => {
 
       updateAuthUI(data.user);
       closeAuthModal();
-      showToast("تم تسجيل الدخول بنجاح");
+      showToast("تم تسجيل الدخول بنجاح", "ok");
     }
 
   } catch (error) {
@@ -1140,6 +1451,7 @@ addressForm.addEventListener("submit", async (event) => {
 
   const message = document.getElementById("saveAddressMessage");
   message.textContent = "";
+  message.classList.remove("ok");
 
   try {
     // التأكد من تسجيل الدخول
@@ -1200,9 +1512,9 @@ addressForm.addEventListener("submit", async (event) => {
 
     if (insertError) throw insertError;
 
-    message.textContent = "تم حفظ العنوان بنجاح.";
-
     addressForm.reset();
+    message.textContent = "تم حفظ العنوان بنجاح.";
+    message.classList.add("ok");
 
     // تحديث قائمة العناوين في صفحة حسابي
     if (typeof window.frRefreshAddresses === "function") window.frRefreshAddresses();

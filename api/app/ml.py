@@ -25,6 +25,16 @@ CATEGORY_ALIASES = {
     "dairy": "Dairy", "dairy products": "Dairy", "ألبان": "Dairy", "البان": "Dairy",
 }
 
+# `sellers.business_type` is stored in Arabic by the website ("مخبز", ...) -> the 6 types the model knows.
+SELLER_TYPE_ALIASES = {
+    "مخبز": "Bakery", "bakery": "Bakery",
+    "مطعم": "Restaurant", "restaurant": "Restaurant",
+    "كافيه": "Cafe", "cafe": "Cafe",
+    "سوبرماركت": "Supermarket", "supermarket": "Supermarket",
+    "محل بقالة": "Grocery Store", "بقالة": "Grocery Store", "grocery store": "Grocery Store",
+    "محل ألبان": "Dairy Shop", "dairy shop": "Dairy Shop",
+}
+
 try:  # Cairo time; falls back to UTC+2 where tzdata is missing (e.g. some Windows installs)
     from zoneinfo import ZoneInfo
     CAIRO = ZoneInfo("Africa/Cairo")
@@ -46,6 +56,10 @@ def load_model():
 
 def normalize_category(name: str | None) -> str | None:
     return CATEGORY_ALIASES.get((name or "").strip().lower())
+
+
+def normalize_seller_type(name: str | None) -> str | None:
+    return SELLER_TYPE_ALIASES.get((name or "").strip().lower())
 
 
 def is_ramadan(d: datetime) -> int:
@@ -71,6 +85,7 @@ def recommend(*, seller_id: int, seller_type: str | None, category_name: str | N
     hours_left = round(hours_until(expiry, now), 2)
 
     category = normalize_category(category_name)
+    seller_type = normalize_seller_type(seller_type) or seller_type
     notes: list[str] = []
     if category is None:
         notes.append(f"Category '{category_name}' is not one the model was trained on; the suggestion is less reliable.")

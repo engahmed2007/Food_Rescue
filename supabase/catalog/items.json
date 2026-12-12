@@ -1,0 +1,50 @@
+{
+  "_about": "الاسم الإنجليزي الحالي في القاعدة ← الاسم والوصف العربي، وسعر واقعي قبل الخصم (ج.م)، وصور (بتتوزّع على العروض المتكررة). المصدر: tools/build-catalog.mjs",
+  "images": {
+    "u": "https://images.unsplash.com/photo-{id}?auto=format&fit=crop&w=900&q=72",
+    "c": "https://upload.wikimedia.org/wikipedia/commons/thumb/{id}"
+  },
+  "items": {
+    "Fresh Bread":       { "ar": "عيش فينو طازة (10 أرغفة)", "desc": "عيش فينو طري من خبيز النهارده، فاضل من آخر الوردية.", "price": 30, "img": ["u:1549931319-a545dcf3bc73"] },
+    "Baladi Bread Pack": { "ar": "عيش بلدي (كيس 10 أرغفة)", "desc": "عيش بلدي سخن من الفرن، أحسن من إنه يترمي آخر اليوم.", "price": 15, "img": ["c:f/f2/Breakfast_in_Cairo.jpg/960px-Breakfast_in_Cairo.jpg", "u:1509440159596-0249088772ff"] },
+    "Kaiser Rolls":      { "ar": "عيش كايزر (6 قطع)", "desc": "عيش كايزر مقرمش من بره وطري من جوه، مناسب للسندوتشات.", "price": 45, "img": ["u:1608198093002-ad4e005484ec", "c:6/63/Kaiser_roll.JPG/960px-Kaiser_roll.JPG"] },
+    "Croissant Box":     { "ar": "علبة كرواسون زبدة (6 قطع)", "desc": "كرواسون بالزبدة الفرنساوي من إنتاج الصبح.", "price": 120, "img": ["u:1623334044303-241021148842", "u:1555507036-ab1f4038808a"] },
+    "Cake Slice Pack":   { "ar": "قطع كيك شوكولاتة (4 قطع)", "desc": "كيك شوكولاتة بالكريمة، فاضل من عرض النهارده.", "price": 120, "img": ["u:1578985545062-69928b1d9587", "u:1565958011703-44f9829ba187"] },
+    "Basbousa Tray":     { "ar": "صينية بسبوسة بالمكسرات", "desc": "بسبوسة بالسمن والمكسرات، صينية كاملة بسعر أقل.", "price": 150, "img": ["c:8/82/Basboosa.jpg/960px-Basboosa.jpg"] },
+    "Feteer Meshaltet":  { "ar": "فطير مشلتت بالسمن البلدي", "desc": "فطير مشلتت طبقات بالسمن البلدي، يتسخّن ويتاكل بالعسل أو الجبنة.", "price": 140, "img": ["c:2/26/Egyptian-food-16.jpg/960px-Egyptian-food-16.jpg"] },
+
+    "Fresh Tomatoes":    { "ar": "طماطم بلدي (1 كيلو)", "desc": "طماطم حمرا طازة من السوق المحلي.", "price": 25, "img": ["u:1546094096-0df4bcaaa337"] },
+    "Tomatoes 1kg":      { "ar": "طماطم بلدي (1 كيلو)", "desc": "طماطم حمرا طازة، شكلها مش مثالي بس طعمها ممتاز.", "price": 25, "img": ["u:1561136594-7f68413baa99", "u:1592924357228-91a4daadcfea", "u:1546094096-0df4bcaaa337"] },
+    "Cucumbers 1kg":     { "ar": "خيار بلدي (1 كيلو)", "desc": "خيار بلدي مقرمش، فاضل من توريد امبارح.", "price": 30, "img": ["u:1449300079323-02e209d9d3a6", "u:1604977042946-1eecc30f269e", "u:1568584711271-6c929fb49b60"] },
+    "Potatoes 2kg":      { "ar": "بطاطس (2 كيلو)", "desc": "بطاطس نضيفة للطبيخ والقلي.", "price": 40, "img": ["u:1518977676601-b53f82aba655", "u:1590165482129-1b8b27698780"] },
+    "Carrots 1kg":       { "ar": "جزر (1 كيلو)", "desc": "جزر طازة، ينفع للسلطة والعصير والطبيخ.", "price": 25, "img": ["u:1598170845058-32b9d6a5da37", "u:1447175008436-054170c2e979", "u:1445282768818-728615cc910a"] },
+    "Mixed Salad Pack":  { "ar": "علبة سلطة خضرا مشكلة", "desc": "خضار مقطّع ومغسول جاهز، اتجهّز النهارده.", "price": 45, "img": ["u:1512621776951-a57141f2eefd", "u:1540420773420-3366772f4999"] },
+    "Zucchini 1kg":      { "ar": "كوسة (1 كيلو)", "desc": "كوسة طازة للمحشي أو الصينية.", "price": 35, "img": ["u:1563252722-6434563a985d"] },
+
+    "Fresh Apples":      { "ar": "تفاح أحمر (1 كيلو)", "desc": "تفاح أحمر مقرمش، مقاسات مختلفة بنفس الطعم.", "price": 90, "img": ["u:1560806887-1e4cd0b6cbd6"] },
+    "Apples 1kg":        { "ar": "تفاح أحمر (1 كيلو)", "desc": "تفاح أحمر مقرمش، مقاسات مختلفة بنفس الطعم.", "price": 90, "img": ["u:1567306226416-28f0efdc88ce", "u:1560806887-1e4cd0b6cbd6"] },
+    "Bananas 1kg":       { "ar": "موز بلدي (1 كيلو)", "desc": "موز مستوي ومسكّر، مثالي للأكل أو العصير.", "price": 40, "img": ["u:1603833665858-e61d17a86224", "u:1571771894821-ce9b6c11b08e"] },
+    "Oranges 2kg":       { "ar": "برتقال بلدي (2 كيلو)", "desc": "برتقال عصير من الموسم.", "price": 50, "img": ["u:1582979512210-99b6a53386f9", "u:1547514701-42782101795e"] },
+    "Mangoes 1kg":       { "ar": "مانجة (1 كيلو)", "desc": "مانجة مستوية، لازم تتاكل خلال يومين.", "price": 80, "img": ["u:1601493700631-2b16ec4b4716"] },
+    "Grapes 500g":       { "ar": "عنب (نص كيلو)", "desc": "عنب طازة متغسّل وجاهز.", "price": 45, "img": ["u:1596363505729-4190a9506133"] },
+    "Strawberry Box":    { "ar": "علبة فراولة", "desc": "فراولة طازة من توريد الصبح.", "price": 60, "img": ["u:1464965911861-746a04b4bca6", "u:1587393855524-087f83d95bc9"] },
+
+    "Milk Pack":         { "ar": "لبن كامل الدسم (1 لتر)", "desc": "لبن طازة تاريخه قرّب، لازم يتشرب خلال يومين.", "price": 45, "img": ["u:1550583724-b2692b85b150"] },
+    "Milk 1L":           { "ar": "لبن كامل الدسم (1 لتر)", "desc": "لبن طازة تاريخه قرّب، لازم يتشرب خلال يومين.", "price": 45, "img": ["u:1563636619-e9143da7973b", "u:1550583724-b2692b85b150", "u:1559598467-f8b76c8155d0"] },
+    "Yogurt Pack":       { "ar": "زبادي (علبة 6 قطع)", "desc": "زبادي طبيعي، تاريخه قرّب بس حالته ممتازة.", "price": 60, "img": ["u:1488477181946-6428a0291777", "u:1571212515416-fef01fc43637"] },
+    "White Cheese 500g": { "ar": "جبنة بيضا (نص كيلو)", "desc": "جبنة بيضا طرية من إنتاج الأسبوع.", "price": 70, "img": ["u:1559561853-08451507cbe7"] },
+    "Labneh 500g":       { "ar": "لبنة (نص كيلو)", "desc": "لبنة كريمي بالنعناع، تتاكل خلال يومين.", "price": 80, "img": ["u:1571212515416-fef01fc43637"] },
+    "Cream Cheese":      { "ar": "جبنة كريمي (علبة)", "desc": "جبنة كريمي للفطار والسندوتشات.", "price": 55, "img": ["u:1634487359989-3e90c9432133"] },
+    "Butter 250g":       { "ar": "زبدة (250 جرام)", "desc": "زبدة طبيعي للخبيز والطبخ.", "price": 90, "img": ["c:8/84/Butter_block.JPG/960px-Butter_block.JPG"] }
+  },
+  "extra_images": {
+    "عيش": "u:1509440159596-0249088772ff"
+  },
+  "credits": [
+    { "img": "c:f/f2/Breakfast_in_Cairo.jpg", "title": "Breakfast in Cairo", "author": "H. Hakan Atik", "license": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Breakfast_in_Cairo.jpg" },
+    { "img": "c:6/63/Kaiser_roll.JPG", "title": "Kaiser roll", "author": "Glane23", "license": "CC BY-SA 3.0", "page": "https://commons.wikimedia.org/wiki/File:Kaiser_roll.JPG" },
+    { "img": "c:8/82/Basboosa.jpg", "title": "Basboosa", "author": "stu_spivack", "license": "CC BY-SA 2.0", "page": "https://commons.wikimedia.org/wiki/File:Basboosa.jpg" },
+    { "img": "c:2/26/Egyptian-food-16.jpg", "title": "Egyptian food 16", "author": "Mohamed Ouda", "license": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Egyptian-food-16.jpg" },
+    { "img": "c:8/84/Butter_block.JPG", "title": "Butter block", "author": "Meanos", "license": "Public domain", "page": "https://commons.wikimedia.org/wiki/File:Butter_block.JPG" }
+  ]
+}

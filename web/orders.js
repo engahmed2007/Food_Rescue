@@ -6,6 +6,7 @@
   "use strict";
 
   const $ = id => document.getElementById(id);
+  const icon = window.frIcon;
 
   const ordersModal = $("ordersModal");
   const ordersList = $("ordersList");
@@ -56,7 +57,7 @@
     const d = new Date(value);
     return isNaN(d)
       ? ""
-      : d.toLocaleString("ar-EG", { dateStyle: "medium", timeStyle: "short" });
+      : d.toLocaleString("ar-EG-u-nu-latn", { dateStyle: "medium", timeStyle: "short" });
   };
 
   // ---------- هوية المستخدم الحالي (user_id في جدول users) ----------
@@ -138,7 +139,7 @@
 
     if (!orders || !orders.length) {
       ordersList.innerHTML =
-        '<p class="orders-empty">لسه ما عملتش أي طلب. اختار منتج وابدأ! 🛒</p>';
+        '<p class="orders-empty">لسه ما عملتش أي طلب. اختار منتج وابدأ!</p>';
       return;
     }
 
@@ -182,7 +183,7 @@
       let deliveryLine = "";
       if (so.fulfillment_method === "Delivery") {
         const delivery = (so.deliveries || [])[0];
-        deliveryLine = `<div class="order-line">🚚 ${escapeHtml(
+        deliveryLine = `<div class="order-line">${icon("truck")} ${escapeHtml(
           label(DELIVERY_STATUS, delivery?.delivery_status || "Unassigned")
         )}</div>`;
       }
@@ -190,17 +191,17 @@
       let reviewHtml = "";
       if (order.order_status === "Completed" && so.fulfillment_status === "Completed") {
         reviewHtml = reviewed.has(`${order.order_id}:${so.seller_id}`)
-          ? '<span class="reviewed">✓ تم تقييم البائع</span>'
+          ? `<span class="reviewed">${icon("circle-check")} تم تقييم البائع</span>`
           : `<button class="button button-small button-outline" type="button"
                data-review data-order="${Number(order.order_id)}"
                data-seller="${Number(so.seller_id)}"
-               data-name="${escapeHtml(name)}">⭐ قيّم ${escapeHtml(name)}</button>`;
+               data-name="${escapeHtml(name)}">${icon("star")} قيّم ${escapeHtml(name)}</button>`;
       }
 
       return `
         <div class="order-seller">
           <div class="order-seller-head">
-            <strong>🏪 ${escapeHtml(name)}</strong>
+            <strong>${icon("store")} ${escapeHtml(name)}</strong>
             <span class="mini-status">${escapeHtml(label(FULFILLMENT_STATUS, so.fulfillment_status))}</span>
           </div>
           <div class="order-line">${escapeHtml(label(METHOD, so.fulfillment_method))}</div>
@@ -231,7 +232,7 @@
           <div>
             <div>الإجمالي: <b>${fmtMoney(order.total_amount)}</b></div>
             <small>الدفع: ${escapeHtml(label(PAYMENT_STATUS, order.payment_status))}</small>
-            ${saving > 0 ? `<small class="saving">وفّرت ${fmtMoney(saving)} 🌱</small>` : ""}
+            ${saving > 0 ? `<small class="saving">${icon("sprout")} وفّرت ${fmtMoney(saving)}</small>` : ""}
           </div>
           ${cancellable
             ? `<button class="button button-small button-danger" type="button"
@@ -279,7 +280,7 @@
 
     if (error) {
       console.error("Cancel order error:", error);
-      showToast(friendlyError(error, "تعذر إلغاء الطلب."));
+      showToast(friendlyError(error, "تعذر إلغاء الطلب."), "error");
       button.disabled = false;
       return;
     }
@@ -368,7 +369,7 @@
       if (error) throw error;
 
       closeReview();
-      showToast("شكرًا على تقييمك! ⭐");
+      showToast("شكرًا على تقييمك!", "ok");
       loadOrders();
 
     } catch (error) {

@@ -6,7 +6,7 @@ pydantic[email]>=2.7
 pydantic-settings>=2.3
 pytest>=8.0
 respx>=0.21
-scikit-learn>=1.4
+scikit-learn==1.9.1  # لازم نفس النسخة اللي اتحفظ بيها النموذج
 pandas>=2.2
 numpy>=1.26
 joblib>=1.3

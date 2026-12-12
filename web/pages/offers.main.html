@@ -1,0 +1,74 @@
+  <main id="main">
+    <!-- ============ رأس صفحة العروض ============ -->
+    <section class="offers-hero">
+      <div class="section-wrap">
+        <span class="section-kicker" data-reveal>كل العروض</span>
+        <h1 data-reveal>كل اللي فاضل النهارده، في مكان واحد</h1>
+        <p data-reveal>دوّر واختار حسب الصنف أو الأقرب ليك. العروض بتتحدّث لحظة بلحظة، واللي وقته يخلص بيختفي لوحده.</p>
+        <div class="offers-hero-stats" data-reveal aria-live="polite">
+          <span><b id="statOffers" data-count>0</b> عرض متاح</span>
+          <span><b id="statDiscount">—</b> متوسط الخصم</span>
+          <span><b id="statSellers" data-count>0</b> محل مشارك</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ الكتالوج ============ -->
+    <section class="catalog section-wrap" id="catalog">
+      <div class="catalog-bar" id="catalogBar">
+        <div class="toolbar">
+          <label class="search-box">
+            <svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>
+            <input id="searchInput" type="search" placeholder="دوّر على منتج أو محل أو منطقة…" aria-label="البحث عن المنتجات">
+          </label>
+          <div class="toolbar-side">
+            <div class="nearby-controls">
+              <button class="button button-outline button-small" id="nearbyButton" type="button"><svg class="ic" aria-hidden="true"><use href="#i-locate-fixed"/></svg> الأقرب ليّا</button>
+              <select class="hidden" id="radiusSelect" aria-label="المسافة">
+                <option value="0">كل المسافات</option>
+                <option value="3">حتى 3 كم</option>
+                <option value="5">حتى 5 كم</option>
+                <option value="10">حتى 10 كم</option>
+                <option value="25">حتى 25 كم</option>
+              </select>
+            </div>
+            <label class="sort-control">
+              <span>ترتيب</span>
+              <select id="sortSelect" aria-label="ترتيب العروض">
+                <option value="expiry">الأقرب للانتهاء</option>
+                <option value="discount">أكبر خصم</option>
+                <option value="price">الأرخص</option>
+              </select>
+            </label>
+          </div>
+        </div>
+        <!-- CATEGORY_CHIPS -->
+      </div>
+
+      <div class="catalog-head">
+        <p class="results-count" id="resultsCount" aria-live="polite"></p>
+        <a href="#catalog" class="view-all" id="showAll">مسح الفلاتر</a>
+      </div>
+
+      <div class="product-grid" id="productGrid" aria-live="polite" aria-busy="true">
+        <div class="product-card skeleton" aria-hidden="true"><div class="product-image"></div><div class="product-content"><i></i><i></i><i></i></div></div>
+        <div class="product-card skeleton" aria-hidden="true"><div class="product-image"></div><div class="product-content"><i></i><i></i><i></i></div></div>
+        <div class="product-card skeleton" aria-hidden="true"><div class="product-image"></div><div class="product-content"><i></i><i></i><i></i></div></div>
+        <div class="product-card skeleton" aria-hidden="true"><div class="product-image"></div><div class="product-content"><i></i><i></i><i></i></div></div>
+        <div class="product-card skeleton" aria-hidden="true"><div class="product-image"></div><div class="product-content"><i></i><i></i><i></i></div></div>
+        <div class="product-card skeleton" aria-hidden="true"><div class="product-image"></div><div class="product-content"><i></i><i></i><i></i></div></div>
+        <div class="product-card skeleton" aria-hidden="true"><div class="product-image"></div><div class="product-content"><i></i><i></i><i></i></div></div>
+        <div class="product-card skeleton" aria-hidden="true"><div class="product-image"></div><div class="product-content"><i></i><i></i><i></i></div></div>
+      </div>
+      <div class="empty-state hidden" id="emptyState">
+        <svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>
+        <h3>ملقيناش عروض بالشكل ده</h3>
+        <p>جرّب كلمة بحث تانية أو تصنيف تاني، أو امسح الفلاتر.</p>
+      </div>
+
+      <div class="load-more hidden">
+        <button class="button button-primary button-lg" id="loadMore" type="button">عرض المزيد (<span data-num>12</span>) <svg class="ic" aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
+        <small id="loadMoreNote"></small>
+      </div>
+    </section>
+  </main>
